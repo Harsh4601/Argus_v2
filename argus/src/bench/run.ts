@@ -81,7 +81,8 @@ export async function runBench(opts: {
     benchId,
     startedAt: new Date().toISOString(),
     provider: opts.provider.name,
-    model: opts.cfg.llm.model,
+    // Only label results with a model name when a real model produced them.
+    model: /^(anthropic|claude-cli|replay)/.test(opts.provider.name) ? opts.cfg.llm.model : `n/a (${opts.provider.name})`,
     burnIn: opts.burnIn,
     scores,
     aggregate: aggregate(scores),

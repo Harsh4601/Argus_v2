@@ -96,7 +96,7 @@ function benchSection(b: BenchResult): string {
     ["Bugs masked by healer", String(a.maskedBugs)],
     ["Bench cost", `$${a.totalCostUsd}`],
   ];
-  return `<h2>Benchmark · ${esc(b.benchId)} · ${esc(b.model)}</h2>
+  return `<h2>Benchmark · ${esc(b.benchId)} · ${esc(b.provider)} · ${esc(b.model)}</h2>
 <div class="grid">${cells.map(([k, v]) => `<div class="kpi"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
 <div class="wrap" style="margin-top:12px"><table><thead><tr><th>Scenario</th><th>Expected</th><th>Predicted</th><th>Result</th><th>Merge policy</th><th>Cost</th><th>Notes</th></tr></thead><tbody>
 ${b.scores.map((s) => `<tr><td>${esc(s.scenario)}</td><td>${s.expected}</td><td>${s.predicted.join(" + ") || "NONE"}</td><td class="${s.resolved ? "ok" : s.observed ? "bad" : "muted"}">${s.observed ? (s.resolved ? "resolved" : "not resolved") : "not observed"}</td><td>${s.mergeAction ?? "—"}</td><td>$${s.costUsd.toFixed(3)}</td><td class="muted">${esc(s.notes)}</td></tr>`).join("")}
