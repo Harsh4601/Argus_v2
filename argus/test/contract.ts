@@ -123,6 +123,8 @@ const result = await runBench({
   cfg,
   provider: oracle,
   burnIn: 1,
+  // Keep scripted results out of the real dashboard and metrics.
+  outDir: path.join(repo, ".argus", "contract"),
   only: ["control-docs-only", "bug-overtime-all-hours", "drift-run-payroll-renamed", "bug-tax-truncation", "env-missing-secret", "flaky-payments-latency"],
 });
 
@@ -139,4 +141,4 @@ assert.equal(s["env-missing-secret"].resolved, true, "env: incident, no PR");
 const flaky = s["flaky-payments-latency"];
 assert.ok(!flaky.observed || flaky.resolved, "flaky: quarantined when observed");
 
-console.log(`\nCONTRACT OK. Artifacts under ${path.join(repo, ".argus")}`);
+console.log(`\nCONTRACT OK. Artifacts under ${path.join(repo, ".argus", "contract")}`);

@@ -28,12 +28,15 @@ export class EventLog {
     const ev: ArgusEvent = { ts: new Date().toISOString(), runId: this.runId, ...e };
     this.events.push(ev);
     if (this.file) fs.appendFileSync(this.file, `${JSON.stringify(ev)}\n`);
-    if (this.echo && e.type !== "llm_call") log(e.type, summarize(e));
+    if (this.echo && !QUIET_TYPES.has(e.type)) log(e.type, summarize(e));
   }
 }
 
+// Lifecycle events that are already narrated by the orchestrator's own log lines.
+const QUIET_TYPES = new Set(["llm_call", "run_started", "suite_completed", "run_completed", "bench_scenario_started", "bench_scored"]);
+
 function summarize(e: Record<string, unknown>): string {
-  const pick = ["category", "testId", "clusterId", "verdict", "ok", "reason", "message", "title"];
+  const pick = ["clusterId", "testId", "category", "confidence", "passed", "runs", "agent", "action", "risk", "attempt", "ok", "verdict", "reason", "message", "title"];
   return pick
     .filter((k) => e[k] !== undefined)
     .map((k) => `${k}=${typeof e[k] === "string" ? e[k] : JSON.stringify(e[k])}`)

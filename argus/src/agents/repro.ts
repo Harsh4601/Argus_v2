@@ -18,12 +18,13 @@ const ReproProposal = z.object({
 });
 export type ReproProposal = z.infer<typeof ReproProposal>;
 
-const SYSTEM = `You are Argus Repro. Given a suspected product bug in PayFlow, write a minimal, deterministic reproduction as a Playwright API test (no browser). It must FAIL on the current code because of the bug, and PASS once the bug is fixed. It becomes a permanent regression test.
+const SYSTEM = `You are Argus Repro. Given a suspected product bug in PayFlow, write a minimal, deterministic reproduction as a Playwright test. It must FAIL on the current code because of the bug, and PASS once the bug is fixed. It becomes a permanent regression test.
 
 Rules:
-- Output a complete spec file. Import exactly: import { test, expect } from "../fixtures.ts";
+- Output a complete spec file importing from "../fixtures.ts" (exports: test, expect, login(page), openTab(page, name)).
   The database is reset to the seed data before every test automatically.
-- Use only the \`request\` fixture with relative URLs (e.g. request.post("/api/payroll/preview", { data: {...} })).
+- Prefer an API-level test: use the \`request\` fixture with relative URLs (e.g. request.post("/api/payroll/preview", { data: {...} })). It's faster and more deterministic.
+- Only if the API behaves correctly and the defect lives in the browser (e.g. the UI sends or renders the wrong value), write a UI test using \`page\`: call login(page) first and use role/label/test-id locators.
 - Exactly one test, at most 40 lines, no sleeps, no retries, no conditional logic.
 - Assert the CORRECT business behavior. Derive expected values from the domain rules, seed data and existing tests, never from the buggy output.
 - Make the assertion precise enough that a wrong fix still fails it (e.g. assert exact cents, exact counts, exact status codes).

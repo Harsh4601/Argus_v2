@@ -1,0 +1,77 @@
+name: argus
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *" # nightly benchmark
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm test
+      # Full pipeline with a scripted model: verifies orchestration, guardrails and
+      # verification logic on every PR without spending tokens.
+      - run: npm run test:contract
+
+  e2e-with-argus:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run suite; on failure Argus triages, heals or fixes
+        id: argus
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARGUS_MAX_USD: "2"
+          ARGUS_OPEN_PRS: "0" # flip to 1 to let Argus open PRs against this PR's branch
+        run: npm run argus -- run --base origin/${{ github.base_ref }} --burn-in 2
+      - name: Comment summary on the PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const runs = path.join('.argus', 'runs');
+            if (!fs.existsSync(runs)) return;
+            const latest = fs.readdirSync(runs).sort().pop();
+            const body = fs.readFileSync(path.join(runs, latest, 'summary.md'), 'utf8');
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: argus-artifacts, path: .argus, include-hidden-files: true }
+
+  nightly-bench:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Benchmark Argus against seeded scenarios
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run bench
+      - uses: actions/upload-artifact@v4
+        with: { name: argus-bench, path: .argus, include-hidden-files: true }

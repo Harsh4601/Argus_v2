@@ -47,5 +47,6 @@ export function loadConfig(repoRoot: string): ArgusConfig {
   if (process.env.ARGUS_LLM) cfg.llm.provider = ConfigSchema.shape.llm.shape.provider.parse(process.env.ARGUS_LLM);
   if (process.env.ARGUS_MODEL) cfg.llm.model = process.env.ARGUS_MODEL;
   if (process.env.ARGUS_MAX_USD) cfg.llm.maxUsdPerRun = Number(process.env.ARGUS_MAX_USD);
+  if (process.env.ARGUS_OPEN_PRS) cfg.pr.open = process.env.ARGUS_OPEN_PRS === "1";
   return cfg;
 }

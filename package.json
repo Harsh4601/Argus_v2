@@ -7,9 +7,12 @@
   "scripts": {
     "app": "tsx app/server/index.ts",
     "test:e2e": "playwright test",
+    "test": "tsx --test argus/test/*.test.ts",
+    "test:contract": "tsx argus/test/contract.ts",
     "typecheck": "tsc --noEmit",
-    "argus": "tsx argus/src/cli.ts",
-    "bench": "tsx argus/src/cli.ts bench"
+    "argus": "tsx --env-file-if-exists=.env argus/src/cli.ts",
+    "bench": "tsx --env-file-if-exists=.env argus/src/cli.ts bench",
+    "report": "tsx argus/src/cli.ts report"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
@@ -28,5 +31,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.3"
+  },
+  "engines": {
+    "node": ">=22.9"
   }
 }

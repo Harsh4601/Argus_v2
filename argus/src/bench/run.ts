@@ -48,9 +48,11 @@ export async function runBench(opts: {
   only?: string[];
   burnIn: number;
   keep?: boolean;
+  /** Where events, runs and results go. Defaults to <repo>/.argus. */
+  outDir?: string;
 }): Promise<BenchResult> {
   const benchId = `bench-${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}`;
-  const outDir = path.join(opts.mainRepo, ".argus");
+  const outDir = opts.outDir ?? path.join(opts.mainRepo, ".argus");
   const scenarios = SCENARIOS.filter((s) => !opts.only?.length || opts.only.includes(s.id));
   const scores: ScenarioScore[] = [];
 
