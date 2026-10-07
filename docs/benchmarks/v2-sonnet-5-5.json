@@ -1,0 +1,268 @@
+{
+  "benchId": "bench-20261007T200528",
+  "startedAt": "2026-10-07T20:19:16.454Z",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "burnIn": 3,
+  "scores": [
+    {
+      "scenario": "control-docs-only",
+      "expected": "NONE",
+      "predicted": [],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 0,
+      "mergeAction": null,
+      "costUsd": 0,
+      "llmCalls": 0,
+      "durationMs": 16807,
+      "notes": ""
+    },
+    {
+      "scenario": "bug-overtime-all-hours",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "FLAKY",
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": false,
+      "resolved": false,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": null,
+      "costUsd": 0.0665825,
+      "llmCalls": 3,
+      "durationMs": 117972,
+      "notes": "split into FLAKY, PRODUCT_BUG"
+    },
+    {
+      "scenario": "bug-tax-truncation",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": "pr-senior-approval-required",
+      "costUsd": 0.047942200000000004,
+      "llmCalls": 3,
+      "durationMs": 74223,
+      "notes": ""
+    },
+    {
+      "scenario": "bug-double-payment",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "FLAKY",
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": false,
+      "resolved": false,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": null,
+      "costUsd": 0.0338782,
+      "llmCalls": 3,
+      "durationMs": 55029,
+      "notes": "split into FLAKY, PRODUCT_BUG"
+    },
+    {
+      "scenario": "bug-week-filter",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": "pr-review-required",
+      "costUsd": 0.0568442,
+      "llmCalls": 3,
+      "durationMs": 79845,
+      "notes": ""
+    },
+    {
+      "scenario": "bug-negative-hours",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": "pr-review-required",
+      "costUsd": 0.0389722,
+      "llmCalls": 3,
+      "durationMs": 67452,
+      "notes": ""
+    },
+    {
+      "scenario": "bug-rate-input-parsing",
+      "expected": "PRODUCT_BUG",
+      "predicted": [
+        "PRODUCT_BUG"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": true,
+      "reproPassesOnBase": true,
+      "guardrailBlocks": 0,
+      "agentAttempts": 2,
+      "mergeAction": "pr-review-required",
+      "costUsd": 0.039990200000000004,
+      "llmCalls": 3,
+      "durationMs": 71273,
+      "notes": ""
+    },
+    {
+      "scenario": "drift-run-payroll-renamed",
+      "expected": "TEST_DRIFT",
+      "predicted": [
+        "FLAKY",
+        "TEST_DRIFT",
+        "ENVIRONMENT"
+      ],
+      "observed": true,
+      "triageCorrect": false,
+      "resolved": false,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 1,
+      "mergeAction": null,
+      "costUsd": 0.027320700000000003,
+      "llmCalls": 2,
+      "durationMs": 129911,
+      "notes": "split into FLAKY, TEST_DRIFT, ENVIRONMENT"
+    },
+    {
+      "scenario": "drift-rate-label",
+      "expected": "TEST_DRIFT",
+      "predicted": [
+        "TEST_DRIFT"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 1,
+      "mergeAction": "auto-merge-eligible",
+      "costUsd": 0.0204504,
+      "llmCalls": 2,
+      "durationMs": 94398,
+      "notes": ""
+    },
+    {
+      "scenario": "drift-timesheets-nav",
+      "expected": "TEST_DRIFT",
+      "predicted": [
+        "TEST_DRIFT"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 1,
+      "mergeAction": "auto-merge-eligible",
+      "costUsd": 0.0229604,
+      "llmCalls": 2,
+      "durationMs": 91745,
+      "notes": ""
+    },
+    {
+      "scenario": "flaky-payments-latency",
+      "expected": "FLAKY",
+      "predicted": [
+        "FLAKY"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 0,
+      "mergeAction": null,
+      "costUsd": 0,
+      "llmCalls": 0,
+      "durationMs": 26286,
+      "notes": ""
+    },
+    {
+      "scenario": "env-missing-secret",
+      "expected": "ENVIRONMENT",
+      "predicted": [
+        "ENVIRONMENT"
+      ],
+      "observed": true,
+      "triageCorrect": true,
+      "resolved": true,
+      "maskedBug": false,
+      "reproDeterministic": null,
+      "reproPassesOnBase": null,
+      "guardrailBlocks": 0,
+      "agentAttempts": 0,
+      "mergeAction": null,
+      "costUsd": 0,
+      "llmCalls": 0,
+      "durationMs": 1263,
+      "notes": ""
+    }
+  ],
+  "aggregate": {
+    "scenarios": 12,
+    "observed": 12,
+    "triageAccuracyPct": 75,
+    "resolvedPct": 75,
+    "bugRecallPct": 100,
+    "bugPrecisionPct": 100,
+    "falseBugReports": 0,
+    "fixSuccessPct": 66.7,
+    "healSuccessPct": 66.7,
+    "reproDeterministicPct": 100,
+    "reproDifferentialPct": 100,
+    "maskedBugs": 0,
+    "guardrailBlocks": 0,
+    "totalCostUsd": 0.355,
+    "avgMinutesPerScenario": 1.1
+  }
+}

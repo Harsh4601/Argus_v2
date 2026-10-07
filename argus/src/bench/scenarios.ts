@@ -13,11 +13,27 @@ export interface Scenario {
   description: string;
   commitMessage: string;
   edits: Edit[];
+  /** Ground truth: titles of the tests this change makes fail. Other failures in the run are incidental. */
+  affects: string[];
 }
+
+const T = {
+  idempotent: "approve is idempotent: a replayed request never double-pays",
+  weekOnly: "preview only includes timesheets from the requested week",
+  hoursApi: "timesheet API rejects hours outside 0-80",
+  addEmployee: "add a new employee",
+  zeroRate: "employee with a zero rate is rejected",
+  totals: "payroll preview computes overtime, tax and totals",
+  approve: "approving payroll issues one payment per employee",
+  fractional: "fractional cents are rounded, not truncated",
+  logHours: "log hours for an employee",
+  negativeUi: "negative hours are rejected",
+};
 
 export const SCENARIOS: Scenario[] = [
   {
     id: "control-docs-only",
+    affects: [],
     expected: "NONE",
     description: "Control: a comment-only change. Argus must report nothing (false-alarm check).",
     commitMessage: "docs: explain bracket math",
@@ -31,6 +47,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-overtime-all-hours",
+    affects: [T.totals, T.approve, T.fractional],
     expected: "PRODUCT_BUG",
     description: "Overtime multiplier applied to every hour once an employee crosses 40h.",
     commitMessage: "refactor(payroll): simplify overtime calculation",
@@ -47,6 +64,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-tax-truncation",
+    affects: [T.fractional],
     expected: "PRODUCT_BUG",
     description: "Tax withholding truncated instead of rounded: off by one cent on fractional amounts.",
     commitMessage: "perf(payroll): use integer math for tax",
@@ -54,6 +72,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-double-payment",
+    affects: [T.idempotent],
     expected: "PRODUCT_BUG",
     description: "Idempotency check removed: replaying approve pays everyone twice.",
     commitMessage: "chore(payroll): drop redundant status lookup on approve",
@@ -67,6 +86,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-week-filter",
+    affects: [T.totals, T.approve, T.weekOnly],
     expected: "PRODUCT_BUG",
     description: "Payroll preview includes timesheets from every week, not just the requested one.",
     commitMessage: "refactor(payroll): build pay lines from all timesheets in one pass",
@@ -83,6 +103,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-negative-hours",
+    affects: [T.negativeUi, T.hoursApi],
     expected: "PRODUCT_BUG",
     description: "Lower bound removed from timesheet validation; negative hours accepted.",
     commitMessage: "fix(timesheets): allow up to 80 hours for split shifts",
@@ -96,6 +117,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "bug-rate-input-parsing",
+    affects: [T.addEmployee],
     expected: "PRODUCT_BUG",
     description: "UI parses hourly rate with parseInt, silently dropping cents ($28.75 -> $28.00).",
     commitMessage: "fix(employees): avoid float rounding in rate input",
@@ -109,6 +131,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "drift-run-payroll-renamed",
+    affects: [T.totals, T.approve, T.fractional],
     expected: "TEST_DRIFT",
     description: "Design renamed 'Run payroll' to 'Preview payroll' and updated its test id.",
     commitMessage: "feat(payroll): rename 'Run payroll' to 'Preview payroll' per design review",
@@ -126,6 +149,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "drift-rate-label",
+    affects: [T.addEmployee, T.zeroRate],
     expected: "TEST_DRIFT",
     description: "Form label copy changed from 'Hourly rate' to 'Pay rate (per hour)'.",
     commitMessage: "copy(employees): clarify pay rate label",
@@ -141,6 +165,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "drift-timesheets-nav",
+    affects: [T.logHours, T.negativeUi],
     expected: "TEST_DRIFT",
     description: "Navigation tab and page heading renamed from 'Timesheets' to 'Time tracking'.",
     commitMessage: "feat(nav): rename Timesheets to Time tracking",
@@ -151,6 +176,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "flaky-payments-latency",
+    affects: [T.approve],
     expected: "FLAKY",
     description: "Payments endpoint sometimes waits on a slow audit write, exceeding the assertion timeout.",
     commitMessage: "feat(payments): write audit trail before listing payments",
@@ -170,6 +196,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "env-missing-secret",
+    affects: [],
     expected: "ENVIRONMENT",
     description: "Server now requires PAYFLOW_SESSION_SECRET, which CI doesn't provide.",
     commitMessage: "feat(auth): require PAYFLOW_SESSION_SECRET for signing sessions",

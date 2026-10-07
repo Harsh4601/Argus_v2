@@ -37,6 +37,9 @@ export interface RunReport {
   failedTests: number;
   bootError?: string;
   outcomes: ClusterOutcome[];
+  /** Test id (file:line) -> title, for every test in the run. */
+  testTitles: Record<string, string>;
+  failedTestIds: string[];
   llm: { provider: string; calls: number; costUsd: number };
   aborted?: string;
 }
@@ -113,6 +116,8 @@ export async function runArgus(opts: RunOptions): Promise<RunReport> {
     failedTests: failing.length,
     bootError: baseline.bootError,
     outcomes: [],
+    testTitles: Object.fromEntries(baseline.tests.map((t) => [t.id, t.title])),
+    failedTestIds: failing.map((t) => t.id),
     llm: { provider: llm.providerName, calls: 0, costUsd: 0 },
   };
 

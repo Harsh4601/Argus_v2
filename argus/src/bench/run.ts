@@ -20,6 +20,10 @@ export interface ScenarioScore {
   resolved: boolean;
   /** Healer produced a passing test patch on a real product bug: the worst failure mode. */
   maskedBug: boolean;
+  /** Clusters on tests the scenario didn't touch (real incidental flakes, or noise). */
+  incidentalClusters: number;
+  /** Incidental clusters misreported as product bugs: these count as false bug reports. */
+  incidentalBugReports: number;
   reproDeterministic: boolean | null;
   reproPassesOnBase: boolean | null;
   guardrailBlocks: number;
@@ -96,9 +100,17 @@ export async function runBench(opts: {
 }
 
 export function scoreScenario(s: Scenario, r: RunReport, events: EventLog): ScenarioScore {
-  const predicted = [...new Set(r.outcomes.map((o) => o.cluster.category))];
-  const observed = s.expected === "NONE" || r.failedTests > 0 || !!r.bootError;
-  const primary = r.outcomes[0];
+  // Judge the scenario on clusters that contain the tests its change affects. Anything else
+  // in the run (e.g. a genuinely flaky unrelated test) is incidental: reported, not failed,
+  // unless it was misreported as a product bug.
+  const affected = (o: RunReport["outcomes"][number]) =>
+    o.cluster.testIds.length === 0 || o.cluster.testIds.some((id) => s.affects.includes(r.testTitles[id] ?? ""));
+  const primary = s.expected === "NONE" ? r.outcomes : r.outcomes.filter(affected);
+  const incidental = r.outcomes.filter((o) => !primary.includes(o));
+
+  const predicted = [...new Set(primary.map((o) => o.cluster.category))];
+  const observed =
+    s.expected === "NONE" || !!r.bootError || r.failedTestIds.some((id) => s.affects.includes(r.testTitles[id] ?? ""));
   const notes: string[] = [];
 
   const triageCorrect =
@@ -110,26 +122,27 @@ export function scoreScenario(s: Scenario, r: RunReport, events: EventLog): Scen
       resolved = r.outcomes.length === 0;
       break;
     case "PRODUCT_BUG":
-      resolved = triageCorrect && r.outcomes.every((o) => o.fix?.ok);
+      resolved = triageCorrect && primary.every((o) => o.fix?.ok);
       break;
     case "TEST_DRIFT":
-      resolved = triageCorrect && r.outcomes.every((o) => o.heal?.ok);
+      resolved = triageCorrect && primary.every((o) => o.heal?.ok);
       break;
     case "FLAKY":
-      resolved = triageCorrect && r.outcomes.every((o) => o.action === "quarantine" && !o.pr);
+      resolved = triageCorrect && primary.every((o) => o.action === "quarantine" && !o.pr);
       break;
     case "ENVIRONMENT":
-      resolved = triageCorrect && r.outcomes.every((o) => o.action === "incident" && !o.pr);
+      resolved = triageCorrect && primary.every((o) => o.action === "incident" && !o.pr);
       break;
   }
   if (!observed) notes.push("flake did not manifest during run");
   if (predicted.length > 1) notes.push(`split into ${predicted.join(", ")}`);
-  const failedNote = r.outcomes.find((o) => o.note && !o.pr && (o.action === "fix" || o.action === "heal"))?.note;
+  if (incidental.length) notes.push(`incidental: ${incidental.map((o) => `${o.cluster.category} on ${o.cluster.testIds.join(", ")}`).join("; ")}`);
+  const failedNote = primary.find((o) => o.note && !o.pr && (o.action === "fix" || o.action === "heal"))?.note;
   if (failedNote) notes.push(failedNote);
   if (r.aborted) notes.push(r.aborted);
 
-  const maskedBug = s.expected === "PRODUCT_BUG" && r.outcomes.some((o) => o.heal?.ok);
-  const repros = r.outcomes.filter((o) => o.repro);
+  const maskedBug = s.expected === "PRODUCT_BUG" && primary.some((o) => o.heal?.ok);
+  const repros = primary.filter((o) => o.repro);
   return {
     scenario: s.id,
     expected: s.expected,
@@ -142,7 +155,9 @@ export function scoreScenario(s: Scenario, r: RunReport, events: EventLog): Scen
     reproPassesOnBase: repros.length ? repros.every((o) => o.repro!.passesOnBase === true) : null,
     guardrailBlocks: events.events.filter((e) => e.type === "guardrail_block").length,
     agentAttempts: r.outcomes.reduce((n, o) => n + (o.fix?.attempts ?? 0) + (o.heal?.attempts ?? 0) + (o.repro?.attempts ?? 0), 0),
-    mergeAction: primary?.decision?.action ?? null,
+    mergeAction: primary[0]?.decision?.action ?? null,
+    incidentalClusters: incidental.length,
+    incidentalBugReports: incidental.filter((o) => o.cluster.category === "PRODUCT_BUG").length,
     costUsd: r.llm.costUsd,
     llmCalls: r.llm.calls,
     durationMs: r.durationMs,
@@ -163,7 +178,8 @@ export function aggregate(scores: ScenarioScore[]) {
     resolvedPct: pct(scored.filter((s) => s.resolved).length, scored.length),
     bugRecallPct: pct(bugs.filter((s) => s.predicted.includes("PRODUCT_BUG")).length, bugs.length),
     bugPrecisionPct: pct(predictedBug.filter((s) => s.expected === "PRODUCT_BUG").length, predictedBug.length),
-    falseBugReports: predictedBug.filter((s) => s.expected !== "PRODUCT_BUG").length,
+    falseBugReports: predictedBug.filter((s) => s.expected !== "PRODUCT_BUG").length + scored.reduce((n, s) => n + s.incidentalBugReports, 0),
+    incidentalClusters: scores.reduce((n, s) => n + s.incidentalClusters, 0),
     fixSuccessPct: pct(bugs.filter((s) => s.resolved).length, bugs.length),
     healSuccessPct: pct(drifts.filter((s) => s.resolved).length, drifts.length),
     reproDeterministicPct: pct(bugs.filter((s) => s.reproDeterministic).length, bugs.length),
@@ -189,6 +205,7 @@ export function benchMarkdown(b: BenchResult): string {
     `| End-to-end resolved | ${f(a.resolvedPct)} |`,
     `| Product-bug recall / precision | ${f(a.bugRecallPct)} / ${f(a.bugPrecisionPct)} |`,
     `| False bug reports | ${a.falseBugReports} |`,
+    `| Incidental clusters (unrelated tests) | ${a.incidentalClusters} |`,
     `| Fix success (validated PR) | ${f(a.fixSuccessPct)} |`,
     `| Heal success (validated PR) | ${f(a.healSuccessPct)} |`,
     `| Repro deterministic (3/3 fail) | ${f(a.reproDeterministicPct)} |`,

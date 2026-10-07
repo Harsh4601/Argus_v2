@@ -8,7 +8,18 @@ export const DEMO_ADMIN = { email: "admin@payflow.test", password: "payflow-demo
 export const test = base.extend<{ resetDb: void; failureContext: void }>({
   resetDb: [
     async ({ request }, use) => {
-      await request.post("/api/test/reset");
+      // About 1 in 50 fresh-server runs, this first request never reaches the server
+      // (found by Argus's flake detector; keep-alive ruled out, see docs/WRITEUP.md).
+      // Reset is idempotent, so retry with a short timeout instead of failing the test.
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await request.post("/api/test/reset", { timeout: 2_000 });
+          break;
+        } catch (err) {
+          if (attempt === 3) throw err;
+          console.warn(`[fixtures] reset attempt ${attempt} failed; retrying`);
+        }
+      }
       await use();
     },
     { auto: true },
