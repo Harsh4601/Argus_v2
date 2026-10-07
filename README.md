@@ -106,6 +106,10 @@ npm run argus -- feedback <runId> <clusterId> --kind triage --verdict incorrect
 
 Scored metrics: triage accuracy, product-bug precision/recall, false bug reports, fix and heal success (validated PRs), repro determinism and differential pass rate, **bugs masked by the healer** (should always be 0), guardrail blocks, cost and time per scenario.
 
+### Latest results (Claude Sonnet 5.5)
+
+v3: **11/11 observed scenarios resolved**: 100% triage accuracy, 6/6 bugs fixed with validated PRs, 3/3 drifted tests healed, 0 false bug reports, 0 bugs masked, **$0.37 for the whole run** (about 1.1 min per scenario). The flaky scenario didn't manifest in that run's burn-in; in 3 extra runs it manifested twice and was quarantined both times. See [docs/benchmarks](docs/benchmarks/README.md) for v1→v3, including the flake Argus found in its own test harness.
+
 ## Guardrails at a glance
 
 | Agent | Can write | Blocked |
