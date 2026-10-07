@@ -9,3 +9,8 @@ blob-report/
 app/web/.vite/
 .DS_Store
 .claude/
+
+# Private application materials (kept locally, not published)
+docs/LOOM_SCRIPT.md
+docs/WRITEUP.md
+docs/Argus_Writeup_Harsh_Londhekar.pdf

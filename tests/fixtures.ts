@@ -9,7 +9,7 @@ export const test = base.extend<{ resetDb: void; failureContext: void }>({
   resetDb: [
     async ({ request }, use) => {
       // About 1 in 50 fresh-server runs, this first request never reaches the server
-      // (found by Argus's flake detector; keep-alive ruled out, see docs/Argus_Writeup_Harsh_Londhekar.pdf).
+      // (found by Argus's flake detector; keep-alive ruled out, see docs/benchmarks/README.md).
       // Reset is idempotent, so retry with a short timeout instead of failing the test.
       for (let attempt = 1; ; attempt++) {
         try {
