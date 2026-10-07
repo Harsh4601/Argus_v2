@@ -6,3 +6,4 @@ blob-report/
 .bench/
 *.log
 .env
+app/web/.vite/

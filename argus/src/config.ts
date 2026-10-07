@@ -1,0 +1,51 @@
+import fs from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+
+export const RiskLevel = z.enum(["low", "medium", "high", "critical"]);
+export type RiskLevel = z.infer<typeof RiskLevel>;
+export const RISK_ORDER: RiskLevel[] = ["low", "medium", "high", "critical"];
+
+const ConfigSchema = z.object({
+  llm: z.object({
+    provider: z.enum(["anthropic", "claude-cli", "replay"]).default("anthropic"),
+    model: z.string().default("claude-opus-5-5"),
+    maxUsdPerRun: z.number().default(3),
+  }),
+  runner: z.object({
+    flakeProbeRuns: z.number().int().min(2).default(5),
+    basePort: z.number().int().default(4400),
+  }),
+  agents: z.object({
+    maxAttempts: z.number().int().min(1).default(3),
+    minTriageConfidence: z.number().default(0.7),
+  }),
+  riskZones: z.array(z.object({ pattern: z.string(), risk: RiskLevel, reason: z.string() })),
+  guardrails: z.object({
+    healerWritableGlobs: z.array(z.string()),
+    fixerWritableGlobs: z.array(z.string()),
+    fixerForbiddenGlobs: z.array(z.string()),
+    maxChangedLinesPerPatch: z.number().int(),
+    autoMergeMaxRisk: RiskLevel,
+    autoMergeMinConfidence: z.number(),
+    humanApprovalAtOrAbove: RiskLevel,
+    requiredApprovalsCritical: z.number().int(),
+  }),
+  pr: z.object({ open: z.boolean(), labels: z.array(z.string()) }),
+  explorer: z.object({
+    maxSteps: z.number().int(),
+    credentials: z.object({ email: z.string(), password: z.string() }),
+  }),
+});
+
+export type ArgusConfig = z.infer<typeof ConfigSchema>;
+
+export function loadConfig(repoRoot: string): ArgusConfig {
+  const raw = JSON.parse(fs.readFileSync(path.join(repoRoot, "argus.config.json"), "utf8"));
+  const cfg = ConfigSchema.parse(raw);
+  // Environment overrides make CI wiring easy without editing the policy file.
+  if (process.env.ARGUS_LLM) cfg.llm.provider = ConfigSchema.shape.llm.shape.provider.parse(process.env.ARGUS_LLM);
+  if (process.env.ARGUS_MODEL) cfg.llm.model = process.env.ARGUS_MODEL;
+  if (process.env.ARGUS_MAX_USD) cfg.llm.maxUsdPerRun = Number(process.env.ARGUS_MAX_USD);
+  return cfg;
+}

@@ -13,6 +13,7 @@ export default defineConfig({
   reporter: [["list"], ["json", { outputFile: process.env.ARGUS_REPORT_FILE ?? "test-results/results.json" }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
+    actionTimeout: 5_000,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },

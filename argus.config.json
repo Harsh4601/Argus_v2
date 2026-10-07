@@ -1,0 +1,41 @@
+{
+  "$comment": "Argus policy. Risk zones decide how much autonomy agents get for a given file.",
+  "llm": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "maxUsdPerRun": 3.0
+  },
+  "runner": {
+    "flakeProbeRuns": 5,
+    "basePort": 4400
+  },
+  "agents": {
+    "maxAttempts": 3,
+    "minTriageConfidence": 0.7
+  },
+  "riskZones": [
+    { "pattern": "app/server/payroll.ts", "risk": "critical", "reason": "Money math: gross, overtime, tax withholding" },
+    { "pattern": "app/server/routes.ts", "risk": "high", "reason": "Payment issuance, validation, idempotency" },
+    { "pattern": "app/server/**", "risk": "high", "reason": "Backend" },
+    { "pattern": "app/web/**", "risk": "medium", "reason": "UI" },
+    { "pattern": "tests/**", "risk": "low", "reason": "Test code" }
+  ],
+  "guardrails": {
+    "healerWritableGlobs": ["tests/**"],
+    "fixerWritableGlobs": ["app/**"],
+    "fixerForbiddenGlobs": ["tests/**", "playwright.config.ts", "argus.config.json"],
+    "maxChangedLinesPerPatch": 40,
+    "autoMergeMaxRisk": "low",
+    "autoMergeMinConfidence": 0.9,
+    "humanApprovalAtOrAbove": "high",
+    "requiredApprovalsCritical": 2
+  },
+  "pr": {
+    "open": false,
+    "labels": ["argus", "ai-generated"]
+  },
+  "explorer": {
+    "maxSteps": 25,
+    "credentials": { "email": "admin@payflow.test", "password": "payflow-demo" }
+  }
+}
