@@ -71,11 +71,20 @@ export async function runArgus(opts: RunOptions): Promise<RunReport> {
   events.emit({ type: "suite_completed", tests: baseline.tests.length, failed: failing.length, bootError: !!baseline.bootError, durationMs: baseline.durationMs });
   log("run", baseline.bootError ? "app failed to boot" : `${baseline.tests.length} tests, ${failing.length} failing`);
 
-  // 2. Probe every consistently-failing test until it has `flakeProbeRuns` attempts.
+  // 2. Probe every consistently-failing test until it has enough attempts to call it
+  //    deterministic. If the change introduces nondeterminism (random, timers, races),
+  //    a test that is slow 60% of the time fails 5/5 runs ~8% of the time, so escalate
+  //    the budget for that change (10 runs: ~0.6%).
+  const change = await changeUnderTest(repo, opts.baseRef);
+  const probeRuns = change.nondeterminism.length ? cfg.runner.flakeProbeRunsEscalated : cfg.runner.flakeProbeRuns;
+  if (change.nondeterminism.length) {
+    events.emit({ type: "nondeterminism_detected", signals: change.nondeterminism, probeRuns });
+    log("probe", `change introduces nondeterminism (${change.nondeterminism.length} signal(s)); probe budget raised to ${probeRuns}`);
+  }
   const probes = new Map<string, TestCase>();
-  const needProbe = failing.filter((t) => passCount(t) === 0 && t.attempts.length < cfg.runner.flakeProbeRuns);
+  const needProbe = failing.filter((t) => passCount(t) === 0 && t.attempts.length < probeRuns);
   if (needProbe.length) {
-    const extra = cfg.runner.flakeProbeRuns - Math.min(...needProbe.map((t) => t.attempts.length));
+    const extra = probeRuns - Math.min(...needProbe.map((t) => t.attempts.length));
     log("probe", `re-running ${needProbe.length} failing test(s) x${extra} to separate flaky from deterministic`);
     const probe = await runPlaywright({
       cwd: repo,
@@ -113,7 +122,6 @@ export async function runArgus(opts: RunOptions): Promise<RunReport> {
   }
 
   // 3. Triage.
-  const change = await changeUnderTest(repo, opts.baseRef);
   let clusters: Cluster[] = [];
   try {
     clusters = await triage({ run: baseline, probes, change, repo, llm, cfg });

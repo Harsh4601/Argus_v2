@@ -7,6 +7,7 @@
   },
   "runner": {
     "flakeProbeRuns": 5,
+    "flakeProbeRunsEscalated": 10,
     "basePort": 4400
   },
   "agents": {

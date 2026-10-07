@@ -24,7 +24,7 @@ const LlmTriage = z.object({
   clusters: z.array(
     z.object({
       testIds: z.array(z.string()).describe("Ids (file:line) of the failures sharing this root cause"),
-      category: z.enum(["PRODUCT_BUG", "TEST_DRIFT", "ENVIRONMENT", "UNKNOWN"]),
+      category: z.enum(["PRODUCT_BUG", "TEST_DRIFT", "FLAKY", "ENVIRONMENT", "UNKNOWN"]),
       confidence: z.number().describe("Calibrated probability (0-1) that the category is correct"),
       title: z.string().describe("One-line headline, e.g. 'Overtime paid at 1.5x on all hours'"),
       rootCause: z.string().describe("What is wrong and why, in 1-3 sentences"),
@@ -37,11 +37,12 @@ const LlmTriage = z.object({
 
 const SYSTEM = `You are Argus Triage, a senior SDET triaging end-to-end test failures in CI for PayFlow, a payroll web app (React + Express, money stored as integer cents).
 
-Every failure you see was re-run several times and failed every time: it is deterministic. Flaky tests were already filtered out by a statistical check before reaching you.
+Every failure you see was re-run several times and failed every time. A statistical check already filtered out tests that passed at least once, but a flaky test that fails most of the time can still fail every probe run by chance.
 
 Group failures that share one root cause into a cluster, then classify each cluster:
 - PRODUCT_BUG: the application behaves incorrectly (wrong amounts/counts/statuses, missing validation, broken flow, server error). The test's expectation is correct.
 - TEST_DRIFT: the application changed intentionally (copy, labels, test ids, navigation, layout) and the test still targets the old UI. Business behavior is unchanged; only how the test finds or reaches elements is stale.
+- FLAKY: the outcome depends on timing, randomness, ordering or load rather than on the code's logic, e.g. variable latency racing a timeout, randomness, or unsynchronized async work. The right action is quarantine plus a reliability ticket, not a code patch.
 - ENVIRONMENT: infrastructure or configuration (service unreachable, missing env var or secret, browser crash) rather than app logic or test code.
 - UNKNOWN: evidence is insufficient or contradictory.
 
@@ -50,9 +51,10 @@ Decision rules:
 2. A locator timing out where the ARIA snapshot shows an equivalent element under a new name/label/test id, and the diff shows a deliberate rename, is TEST_DRIFT.
 3. A locator timing out because an element that should exist is missing entirely, with no deliberate rename in the diff, is a PRODUCT_BUG.
 4. The diff of the change under test is your primary evidence. Quote the specific lines.
-5. Confidence is a calibrated probability. Go below 0.7 when you are guessing; the pipeline escalates those to a human.
-6. suspectedFiles: app files for PRODUCT_BUG, test files (including shared helpers) for TEST_DRIFT.
-7. Every failure id must appear in exactly one cluster.`;
+5. Consider FLAKY when the failure is a timeout or wait and the change introduces nondeterminism (listed under "Nondeterminism signals"). Choose PRODUCT_BUG over FLAKY only when the failure would happen on every run regardless of timing (a fixed, always-exceeded delay, or wrong values).
+6. Confidence is a calibrated probability. Go below 0.7 when you are guessing; the pipeline escalates those to a human.
+7. suspectedFiles: app files for PRODUCT_BUG and FLAKY, test files (including shared helpers) for TEST_DRIFT.
+8. Every failure id must appear in exactly one cluster.`;
 
 export async function triage(input: {
   run: SuiteRun;
@@ -140,6 +142,9 @@ export async function triage(input: {
     "## Change under test",
     `Commits:\n${change.commits}`,
     change.diff ? `Diff (app/ and tests/):\n\`\`\`diff\n${change.diff}\n\`\`\`` : "(no diff available)",
+    `Nondeterminism signals (added lines using randomness, timers, clocks, races or network):\n${
+      change.nondeterminism.length ? change.nondeterminism.map((l) => `- ${l}`).join("\n") : "(none)"
+    }`,
     "",
     `## Deterministic failures (${deterministic.length})`,
     ...deterministic.map(describeFailure),

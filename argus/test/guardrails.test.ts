@@ -66,3 +66,17 @@ test("merge policy: low-risk confident test heal is auto-merge eligible; unvalid
   assert.equal(decideMerge({ files: ["tests/e2e/payroll.spec.ts"], confidence: 0.6, validated: true, cfg }).action, "pr-review-required");
   assert.equal(decideMerge({ files: ["tests/e2e/payroll.spec.ts"], confidence: 0.99, validated: false, cfg }).action, "report-only");
 });
+
+import { nondeterminismSignals } from "../src/context.ts";
+
+test("nondeterminism signals come only from added lines", () => {
+  const diff = [
+    "--- a/app/server/routes.ts",
+    "+++ b/app/server/routes.ts",
+    "-  const old = Math.random();",
+    "+  await new Promise((r) => setTimeout(r, Math.random() < 0.6 ? 3500 : 20));",
+    "+  res.json(db.payments);",
+    "   run.approvedAt = new Date().toISOString();",
+  ].join("\n");
+  assert.deepEqual(nondeterminismSignals(diff), ["await new Promise((r) => setTimeout(r, Math.random() < 0.6 ? 3500 : 20));"]);
+});

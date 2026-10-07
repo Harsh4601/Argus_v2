@@ -10,16 +10,29 @@ export interface ChangeUnderTest {
   commits: string;
   diff: string;
   changedFiles: string[];
+  /** Added lines that introduce nondeterminism: the usual source of new flakes. */
+  nondeterminism: string[];
+}
+
+const NONDETERMINISM_RE =
+  /Math\.random|crypto\.random|randomUUID|setTimeout|setInterval|Date\.now|new Date\(\)|performance\.now|process\.hrtime|Promise\.race|\bfetch\(|\bsleep\(|\bretry/;
+
+export function nondeterminismSignals(diff: string): string[] {
+  return diff
+    .split("\n")
+    .filter((l) => l.startsWith("+") && !l.startsWith("+++") && NONDETERMINISM_RE.test(l))
+    .map((l) => l.slice(1).trim())
+    .slice(0, 10);
 }
 
 export async function changeUnderTest(repo: string, baseRef: string | null): Promise<ChangeUnderTest> {
-  if (!baseRef) return { baseRef: null, commits: "(no base ref provided)", diff: "", changedFiles: [] };
+  if (!baseRef) return { baseRef: null, commits: "(no base ref provided)", diff: "", changedFiles: [], nondeterminism: [] };
   const commits = await git(repo, "log", "--format=%h %s%n%b", `${baseRef}..HEAD`).catch(() => "");
   const diff = await git(repo, "diff", baseRef, "HEAD", "--", "app", "tests").catch(() => "");
   const changedFiles = (await git(repo, "diff", "--name-only", baseRef, "HEAD").catch(() => ""))
     .split("\n")
     .filter(Boolean);
-  return { baseRef, commits: commits.trim() || "(none)", diff: truncate(diff, 12_000), changedFiles };
+  return { baseRef, commits: commits.trim() || "(none)", diff: truncate(diff, 12_000), changedFiles, nondeterminism: nondeterminismSignals(diff) };
 }
 
 export function readFiles(repo: string, files: string[], maxEach = 8_000): string {

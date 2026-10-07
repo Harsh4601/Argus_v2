@@ -14,6 +14,8 @@ const ConfigSchema = z.object({
   }),
   runner: z.object({
     flakeProbeRuns: z.number().int().min(2).default(5),
+    /** Probe budget when the change under test introduces nondeterminism (random, timers, races). */
+    flakeProbeRunsEscalated: z.number().int().min(2).default(10),
     basePort: z.number().int().default(4400),
   }),
   agents: z.object({
