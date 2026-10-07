@@ -7,3 +7,5 @@ blob-report/
 *.log
 .env
 app/web/.vite/
+.DS_Store
+.claude/
