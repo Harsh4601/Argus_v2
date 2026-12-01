@@ -41,6 +41,12 @@
     "maxSteps": 25,
     "credentials": { "email": "admin@payflow.test", "password": "payflow-demo" }
   },
+  "fallow": {
+    "$comment": "Static analysis of the clutter coding agents add. PRs: share of changed files that add no unused files/exports/types/dependencies or duplicated blocks. Argus's own patches: any clutter is rejected.",
+    "minCleanFilesPct": 90,
+    "maxIntroducedComplexity": 3,
+    "rejectPatchesWithClutter": true
+  },
   "evals": {
     "suite": "argus/evals/ask-payflow",
     "judgeModel": "claude-opus-5-5",

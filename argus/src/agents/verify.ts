@@ -3,7 +3,7 @@ import { failed, runPlaywright, testKey, titleGrep, type SuiteRun, type TestCase
 import { freePort } from "../util/exec.ts";
 import type { Workspace } from "../workspace.ts";
 
-export interface Verification {
+interface Verification {
   ok: boolean;
   /** Target tests that still fail. */
   stillFailing: TestCase[];

@@ -16,7 +16,7 @@ export function cassetteKey(req: LLMRequest<unknown>): string {
 }
 
 /** Cassette key for one tool-use turn: the whole conversation so far plus the tool list. */
-export function turnKey(req: TurnRequest): string {
+function turnKey(req: TurnRequest): string {
   return hash({ agent: req.agent, system: req.system, messages: req.messages, tools: req.tools });
 }
 

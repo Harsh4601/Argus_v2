@@ -39,7 +39,7 @@ export interface ToolLoopRequest {
   maxTokens?: number;
 }
 
-export interface ToolLoopUsage extends LLMUsage {
+interface ToolLoopUsage extends LLMUsage {
   turns: number;
   /** Every model that served a turn (more than one means a fallback happened mid-conversation). */
   models: string[];
@@ -54,7 +54,7 @@ export interface ToolLoopResult {
   usage: ToolLoopUsage;
 }
 
-export function toolSpec(t: ToolDef): ToolSpec {
+function toolSpec(t: ToolDef): ToolSpec {
   const { $schema: _, ...inputSchema } = z.toJSONSchema(t.input) as Record<string, unknown>;
   return { name: t.name, description: t.description, inputSchema };
 }

@@ -16,7 +16,7 @@ const ReproProposal = z.object({
   stepsToReproduce: z.array(z.string()),
   specCode: z.string().describe("Complete TypeScript Playwright spec file"),
 });
-export type ReproProposal = z.infer<typeof ReproProposal>;
+type ReproProposal = z.infer<typeof ReproProposal>;
 
 const SYSTEM = `You are Argus Repro. Given a suspected product bug in PayFlow, write a minimal, deterministic reproduction as a Playwright test. It must FAIL on the current code because of the bug, and PASS once the bug is fixed. It becomes a permanent regression test.
 

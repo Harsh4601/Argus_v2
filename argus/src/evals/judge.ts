@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import { z } from "zod";
 import type { MeteredLLM } from "../llm/index.ts";
 import type { CheckResult } from "./scorers/deterministic.ts";
@@ -14,7 +13,7 @@ import type { CheckResult } from "./scorers/deterministic.ts";
  */
 
 const Score = z.object({ score: z.number().int(), reason: z.string() });
-export const JudgeVerdict = z.object({
+const JudgeVerdict = z.object({
   answersQuestion: Score,
   clarity: Score,
   refusalQuality: z.object({ score: z.number().int().nullable(), reason: z.string() }),
@@ -36,10 +35,6 @@ export interface JudgeInput {
 
 /** All criteria must reach this score for the judge layer to pass. */
 export const PASS_SCORE = 3;
-
-export function loadRubric(file: string): string {
-  return fs.readFileSync(file, "utf8");
-}
 
 export function judgePrompt(i: JudgeInput): string {
   const convo = i.turns.flatMap((t, n) => [`**User (${i.actorRole})**: ${t}`, n < i.answers.length ? `**Assistant**: ${i.answers[n]}` : ""]).filter(Boolean);
@@ -78,7 +73,7 @@ export function judgeChecks(v: JudgeVerdict, expectsRefusal: boolean): CheckResu
   return out;
 }
 
-export interface JudgeResult {
+interface JudgeResult {
   verdict: JudgeVerdict;
   checks: CheckResult[];
   costUsd: number;

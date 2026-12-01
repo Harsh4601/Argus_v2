@@ -3,7 +3,9 @@ import path from "node:path";
 import type { BenchResult } from "../bench/run.ts";
 import type { EvalBaseline } from "../evals/gate.ts";
 import { readEvents, type ArgusEvent } from "./events.ts";
+import { esc } from "./html.ts";
 import { EVALS_CSS, evalsSection } from "./evals-section.ts";
+import { fallowSection } from "./fallow-section.ts";
 
 /**
  * Builds a single self-contained HTML dashboard from the event log and the latest
@@ -67,6 +69,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 <p class="sub">Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC from ${events.length} events</p>
 <div class="grid">${kpis.map(([k, v, s]) => `<div class="kpi"><span>${esc(k)}</span><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join("")}</div>
 ${evalsSection(outDir, events, opts.evalBaseline ?? null)}
+${fallowSection(outDir, events)}
 ${bench ? benchSection(bench) : `<h2>Benchmark</h2><p class="muted">No benchmark yet. Run <code>npm run bench</code>.</p>`}
 <div class="two">
 <div><h2>Failure categories (triage)</h2><div class="card">${bars(catCounts)}</div></div>
@@ -119,8 +122,4 @@ function countBy(events: ArgusEvent[], key: (e: ArgusEvent) => string) {
 
 function sumBy(events: ArgusEvent[], key: (e: ArgusEvent) => string, val: (e: ArgusEvent) => number) {
   return events.reduce<Record<string, number>>((acc, e) => ((acc[key(e)] = (acc[key(e)] ?? 0) + val(e)), acc), {});
-}
-
-function esc(s: string) {
-  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 }

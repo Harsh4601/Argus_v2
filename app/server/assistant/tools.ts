@@ -8,7 +8,7 @@ import { CURRENT_WEEK, db, nextId, type Employee } from "../store.ts";
 // integer cents and as a display string, so the model can quote amounts without doing any
 // arithmetic. Permissions are enforced here: a tool refuses, whatever the model intended.
 
-export class ToolDenied extends Error {
+class ToolDenied extends Error {
   constructor(message: string) {
     super(`permission denied: ${message}`);
   }

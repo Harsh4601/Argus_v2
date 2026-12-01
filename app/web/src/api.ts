@@ -13,7 +13,7 @@ export interface Timesheet {
   hours: number;
 }
 
-export interface PayLine {
+interface PayLine {
   employeeId: string;
   hours: number;
   regularCents: number;
@@ -38,7 +38,7 @@ export interface Payment {
   amountCents: number;
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
   }

@@ -7,7 +7,7 @@ import type { EvalRun } from "./runner.ts";
  * answers vary: some cases are known to fail and are being worked on. The question is
  * "did anything get worse than the last reviewed run?"
  */
-export const EvalBaseline = z.object({
+const EvalBaseline = z.object({
   /** The run these numbers come from (for humans). */
   basedOn: z.string(),
   model: z.string(),

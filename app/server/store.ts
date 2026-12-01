@@ -10,7 +10,7 @@ export interface Employee {
   hourlyRateCents: number;
 }
 
-export interface Timesheet {
+interface Timesheet {
   id: string;
   employeeId: string;
   weekStart: string; // ISO date (Monday)
@@ -26,14 +26,14 @@ export interface PayrollRun {
   approvedAt?: string;
 }
 
-export interface Payment {
+interface Payment {
   id: string;
   runId: string;
   employeeId: string;
   amountCents: number;
 }
 
-export interface Db {
+interface Db {
   employees: Employee[];
   timesheets: Timesheet[];
   runs: PayrollRun[];
@@ -42,7 +42,7 @@ export interface Db {
 }
 
 export const CURRENT_WEEK = "2026-10-05";
-export const PREVIOUS_WEEK = "2026-09-28";
+const PREVIOUS_WEEK = "2026-09-28";
 
 function seed(): Db {
   return {
@@ -89,7 +89,7 @@ function addEvalFixture(d: Db) {
   );
 }
 
-export type Fixture = "default" | "evals";
+type Fixture = "default" | "evals";
 
 export let db: Db = seed();
 

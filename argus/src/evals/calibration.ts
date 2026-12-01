@@ -19,7 +19,7 @@ const HumanScores = z.object({
 });
 type Scores = z.infer<typeof HumanScores>;
 
-export const CalibrationItem = z.object({
+const CalibrationItem = z.object({
   id: z.string(),
   designedAs: z.string(),
   actor: z.enum(["admin", "viewer", "employee"]),

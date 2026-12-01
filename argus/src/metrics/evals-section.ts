@@ -5,6 +5,7 @@ import type { EvalBaseline } from "../evals/gate.ts";
 import { VERDICT_ICON } from "../evals/report.ts";
 import type { CaseResult, EvalRun, TrialResult } from "../evals/runner.ts";
 import type { ArgusEvent } from "./events.ts";
+import { esc } from "./html.ts";
 
 // The AI-evals part of the dashboard. Status (pass / unstable / regression) always pairs
 // its color with an icon and a word; every mark has a hover title; exact numbers live in
@@ -104,7 +105,3 @@ const pp = (v: number) => `${Math.round(v * 1000) / 10} pts`;
 const num = (v: number | null) => (v === null ? "n/a" : v.toFixed(1));
 const money = (v: number) => (v === 0 ? "$0" : v < 0.01 ? `$${v.toFixed(4)}` : `$${v.toFixed(2)}`);
 const sec = (v: number | null) => (v === null ? "n/a" : `${(v / 1000).toFixed(1)}s`);
-
-function esc(s: string) {
-  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-}

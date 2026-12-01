@@ -3,7 +3,8 @@ import type { ArgusConfig } from "../config.ts";
 import { describeFailure, readFiles, type ChangeUnderTest } from "../context.ts";
 import { EditSchema, type Edit } from "../edits.ts";
 import { checkFixerPatch, riskOf, type Violation } from "../guardrails/policy.ts";
-import { editApplyFailed, feedbackFor, policyViolation } from "../llm/errors.ts";
+import { editApplyFailed, feedbackFor } from "../llm/errors.ts";
+import { guardPatch } from "./guard.ts";
 import type { MeteredLLM } from "../llm/index.ts";
 import type { EventLog } from "../metrics/events.ts";
 import type { SuiteRun, TestCase } from "../runner/playwright.ts";
@@ -97,11 +98,10 @@ export async function fix(input: {
 
     // The repro file is Argus's own validated artifact; the fixer's edits are judged without it.
     const changes = (await ws.changes()).filter((c) => c.file !== repro.file);
-    const violations = checkFixerPatch(changes, cfg);
-    if (violations.length) {
-      last.violations = violations;
-      feedback = feedbackFor(policyViolation(violations));
-      events.emit({ type: "guardrail_block", agent: "fixer", clusterId: cluster.id, attempt, violations });
+    const blocked = await guardPatch({ agent: "fixer", root: ws.root, cfg, policy: checkFixerPatch(changes, cfg), clusterId: cluster.id, attempt, events });
+    if (blocked) {
+      last.violations = blocked.violations;
+      feedback = blocked.feedback;
       continue;
     }
 

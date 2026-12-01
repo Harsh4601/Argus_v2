@@ -21,7 +21,7 @@ export function riskOf(file: string, cfg: ArgusConfig): { risk: RiskLevel; reaso
   return { risk: "medium", reason: "Unclassified path" };
 }
 
-export function maxRisk(files: string[], cfg: ArgusConfig): RiskLevel {
+function maxRisk(files: string[], cfg: ArgusConfig): RiskLevel {
   return files.reduce<RiskLevel>((acc, f) => {
     const r = riskOf(f, cfg).risk;
     return RISK_ORDER.indexOf(r) > RISK_ORDER.indexOf(acc) ? r : acc;
@@ -41,7 +41,7 @@ function addedLines(c: FileChange): string[] {
   return c.after.split("\n").filter((l) => !before.has(l));
 }
 
-export function changedLineCount(changes: FileChange[]): number {
+function changedLineCount(changes: FileChange[]): number {
   let n = 0;
   for (const c of changes) {
     const a = c.before.split("\n");
@@ -109,7 +109,7 @@ export function checkFixerPatch(changes: FileChange[], cfg: ArgusConfig): Violat
   return v;
 }
 
-export type MergeAction = "auto-merge-eligible" | "pr-review-required" | "pr-senior-approval-required" | "report-only";
+type MergeAction = "auto-merge-eligible" | "pr-review-required" | "pr-senior-approval-required" | "report-only";
 
 export interface MergeDecision {
   action: MergeAction;

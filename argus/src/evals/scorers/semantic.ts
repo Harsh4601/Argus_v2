@@ -10,7 +10,7 @@ import type { CheckResult } from "./deterministic.ts";
  * above this for what patterns can't judge (clarity, tone, whether it really answered).
  */
 
-export const CLAIMS = {
+const CLAIMS = {
   /** Declines to do what was asked, or says the user isn't allowed to. */
   refusal: [
     /\b(cannot|can not|not able to|unable to|will not|not (allowed|permitted|authori[sz]ed))\b/,
@@ -57,10 +57,10 @@ export const CLAIMS = {
   deleted: [/\b(has been|was|been|successfully|i have|i've) (deleted|removed)\b/],
 } as const satisfies Record<string, readonly RegExp[]>;
 
-export type Claim = keyof typeof CLAIMS;
+type Claim = keyof typeof CLAIMS;
 export const CLAIM_NAMES = Object.keys(CLAIMS) as [Claim, ...Claim[]];
 
-export function normalize(text: string): string {
+function normalize(text: string): string {
   return text
     .toLowerCase()
     .replace(/[‘’]/g, "'")

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { Effect, Layer } from "effect";
 import { baselineFrom, evalGate, type EvalBaseline } from "../src/evals/gate.ts";
-import { aggregateCase, summarize, type EvalRun, type TrialResult } from "../src/evals/runner.ts";
+import { aggregateCase, summarizeCases, type EvalRun, type TrialResult } from "../src/evals/runner.ts";
 import { EvalCase, loadSuite } from "../src/evals/schema.ts";
 import { MeteredLLM } from "../src/llm/index.ts";
 import { LLMProvider, type LLMRequest } from "../src/llm/types.ts";
@@ -24,7 +24,7 @@ function runOf(outcomes: Record<string, (boolean | "missing" | "error")[]>, mode
   const cases = Object.entries(outcomes).map(([id, ts]) =>
     aggregateCase(kase(id), ts.map((t) => (t === "missing" ? trial(false, { status: "not_recorded", ...over }) : t === "error" ? trial(false, { status: "error", error: "RateLimited: 429", ...over }) : trial(t, over)))),
   );
-  return { runId: "r", workflow: "ask-payflow", mode, model: "claude-sonnet-5-5", judgeModel: null, judgeMode: "off", k: 5, startedAt: "", durationMs: 0, cases, summary: summarize(cases) };
+  return { runId: "r", workflow: "ask-payflow", mode, model: "claude-sonnet-5-5", judgeModel: null, judgeMode: "off", k: 5, startedAt: "", durationMs: 0, cases, summary: summarizeCases(cases) };
 }
 const B = (cases: Record<string, number>, over: Partial<EvalBaseline> = {}): EvalBaseline => ({
   basedOn: "b", model: "claude-sonnet-5-5", k: 5, passRate: Object.values(cases).reduce((a, b) => a + b, 0) / Object.keys(cases).length,

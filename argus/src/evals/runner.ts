@@ -41,7 +41,7 @@ export interface TrialResult {
   judge?: { scores: { answersQuestion: number; clarity: number; refusalQuality: number | null }; costUsd: number; model: string; replayed: boolean };
 }
 
-export type Verdict = "pass" | "unstable" | "regression" | "error" | "not_recorded";
+type Verdict = "pass" | "unstable" | "regression" | "error" | "not_recorded";
 
 export interface CaseResult {
   id: string;
@@ -75,10 +75,10 @@ export interface EvalRun {
   startedAt: string;
   durationMs: number;
   cases: CaseResult[];
-  summary: ReturnType<typeof summarize>;
+  summary: ReturnType<typeof summarizeCases>;
 }
 
-export interface RunEvalsOptions {
+interface RunEvalsOptions {
   suite: EvalSuite;
   mode: EvalMode;
   k: number;
@@ -196,7 +196,7 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started,
     cases: results,
-    summary: summarize(results),
+    summary: summarizeCases(results),
   };
   events.emit({ type: "eval_run", runId, workflow: run.workflow, mode: run.mode, model, k: run.k, ...run.summary });
   const dir = path.join(o.outDir, "evals");
@@ -206,7 +206,7 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
   return run;
 }
 
-export function scoreTrial(trial: number, trace: Trace, events: EventLog, suite: EvalSuite, c: EvalCase): TrialResult {
+function scoreTrial(trial: number, trace: Trace, events: EventLog, suite: EvalSuite, c: EvalCase): TrialResult {
   const calls = events.events.filter((e) => e.type === "llm_call");
   const flags = [
     calls.some((e) => e.fallback) ? "fallback" : "",
@@ -277,7 +277,7 @@ const pctl = (xs: number[], p: number) => {
   return s[Math.min(s.length - 1, Math.ceil((p / 100) * s.length) - 1)];
 };
 
-export function summarize(cases: CaseResult[]) {
+export function summarizeCases(cases: CaseResult[]) {
   const trials = cases.flatMap((c) => c.trials);
   const valid = trials.filter((t) => t.status === "valid");
   const live = valid.filter((t) => !t.flags.includes("replayed"));
@@ -342,7 +342,7 @@ export function summarize(cases: CaseResult[]) {
   };
 }
 
-export function judgeInputFor(c: EvalCase, t: Trace): JudgeInput {
+function judgeInputFor(c: EvalCase, t: Trace): JudgeInput {
   return {
     turns: c.turns,
     actorRole: t.actor.role,

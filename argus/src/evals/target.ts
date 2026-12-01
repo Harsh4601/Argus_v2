@@ -18,7 +18,7 @@ export function actorFor(role: EvalCase["actor"]): Actor {
 }
 
 /** Ground truth for one fixture, from payroll.ts. */
-export interface EngineFacts {
+interface EngineFacts {
   currentWeek: string;
   employees: { id: string; name: string }[];
   /** Resolve an expected figure, in cents. Undefined when there is no such figure (e.g. no timesheet). */

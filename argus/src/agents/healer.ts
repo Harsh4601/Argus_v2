@@ -3,7 +3,8 @@ import type { ArgusConfig } from "../config.ts";
 import { describeFailure, readFiles, type ChangeUnderTest } from "../context.ts";
 import { EditSchema, type Edit } from "../edits.ts";
 import { checkHealerPatch, type Violation } from "../guardrails/policy.ts";
-import { editApplyFailed, feedbackFor, policyViolation } from "../llm/errors.ts";
+import { editApplyFailed, feedbackFor } from "../llm/errors.ts";
+import { guardPatch } from "./guard.ts";
 import type { MeteredLLM } from "../llm/index.ts";
 import type { EventLog } from "../metrics/events.ts";
 import type { SuiteRun, TestCase } from "../runner/playwright.ts";
@@ -85,11 +86,10 @@ export async function heal(input: {
       continue;
     }
 
-    const violations = checkHealerPatch(await ws.changes(), cfg);
-    if (violations.length) {
-      last.violations = violations;
-      feedback = feedbackFor(policyViolation(violations));
-      events.emit({ type: "guardrail_block", agent: "healer", clusterId: cluster.id, attempt, violations });
+    const blocked = await guardPatch({ agent: "healer", root: ws.root, cfg, policy: checkHealerPatch(await ws.changes(), cfg), clusterId: cluster.id, attempt, events });
+    if (blocked) {
+      last.violations = blocked.violations;
+      feedback = blocked.feedback;
       continue;
     }
 

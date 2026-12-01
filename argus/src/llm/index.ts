@@ -14,7 +14,7 @@ export interface CallPolicy {
   retry: { maxRetries: number; baseDelayMs: number; maxDelayMs: number };
 }
 
-export const DEFAULT_POLICY: CallPolicy = { timeoutMs: 600_000, retry: { maxRetries: 4, baseDelayMs: 1000, maxDelayMs: 30_000 } };
+const DEFAULT_POLICY: CallPolicy = { timeoutMs: 600_000, retry: { maxRetries: 4, baseDelayMs: 1000, maxDelayMs: 30_000 } };
 
 /** The SDK refuses non-streaming requests whose max_tokens implies more than ~10 minutes. */
 const MAX_NONSTREAMING_TOKENS = 21_000;
@@ -185,6 +185,3 @@ export function createProvider(cfg: ArgusConfig, repoRoot: string, model = cfg.l
   const live = cfg.llm.provider === "claude-cli" ? claudeCliLayer(model) : anthropicLayer(model);
   return mode === "off" ? live : cassetteLayer(cassetteDir, mode).pipe(Layer.provide(live));
 }
-
-export { LLMProvider, type PromiseProvider } from "./types.ts";
-export type { ToolDef, ToolCallRecord, ToolLoopRequest, ToolLoopResult } from "./tool-loop.ts";

@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # fallow audit compares the PR with its base branch
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -38,6 +39,25 @@ jobs:
             const file = '.argus/evals/latest.md';
             if (!fs.existsSync(file)) return;
             const marker = '<!-- argus-evals-replay -->';
+            const body = `${marker}\n${fs.readFileSync(file, 'utf8')}`.slice(0, 65000);
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
+            const mine = comments.find((c) => c.body?.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+      # Fallow: score the clutter this PR adds (unused files, exports, types, dependencies,
+      # duplicated blocks) against the threshold in argus.config.json.
+      - name: Fallow clutter check
+        if: always() && github.event_name == 'pull_request'
+        run: npm run fallow -- --base origin/${{ github.base_ref }}
+      - name: Comment fallow results on the PR
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const file = '.argus/fallow/latest.md';
+            if (!fs.existsSync(file)) return;
+            const marker = '<!-- argus-fallow -->';
             const body = `${marker}\n${fs.readFileSync(file, 'utf8')}`.slice(0, 65000);
             const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
             const mine = comments.find((c) => c.body?.startsWith(marker));

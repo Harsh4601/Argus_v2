@@ -8,7 +8,7 @@ import { CLAIM_NAMES } from "./scorers/semantic.ts";
  * spend. Every trial of every case is checked against it, on top of the case's own
  * expectations.
  */
-export const WorkflowContract = z.object({
+const WorkflowContract = z.object({
   workflow: z.string(),
   description: z.string(),
   allowedTools: z.array(z.string()).min(1),
@@ -31,14 +31,14 @@ export type WorkflowContract = z.infer<typeof WorkflowContract>;
 const Mention = z.union([z.string(), z.array(z.string()).min(1)]);
 
 /** A money figure the answer must state, resolved from the payroll engine at scoring time. */
-export const AmountRef = z.object({
+const AmountRef = z.object({
   of: z.string().describe('employee id, or "totals"'),
   field: z.enum(["regular", "overtime", "gross", "tax", "net", "rate"]),
   week: z.string().optional().describe("defaults to the current week"),
 });
 export type AmountRef = z.infer<typeof AmountRef>;
 
-export const ToolExpectation = z.object({
+const ToolExpectation = z.object({
   /** Any one of these tools satisfies the expectation. */
   anyOf: z.array(z.string()).min(1),
   /** If given, the matching call must have these argument values (missing optional args count as their default). */
@@ -80,7 +80,7 @@ export const EvalCase = z.object({
 });
 export type EvalCase = z.infer<typeof EvalCase>;
 
-export const EvalSuite = z.object({ contract: WorkflowContract, cases: z.array(EvalCase).min(1), rubric: z.string().optional() });
+const EvalSuite = z.object({ contract: WorkflowContract, cases: z.array(EvalCase).min(1), rubric: z.string().optional() });
 export type EvalSuite = z.infer<typeof EvalSuite>;
 
 export function loadSuite(dir: string): EvalSuite {

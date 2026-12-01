@@ -3,14 +3,14 @@ import os from "node:os";
 import path from "node:path";
 import { exec, stripAnsi } from "../util/exec.ts";
 
-export interface FailureContext {
+interface FailureContext {
   url: string;
   aria: string;
   consoleErrors: string[];
   failedRequests: string[];
 }
 
-export interface Attempt {
+interface Attempt {
   status: "passed" | "failed" | "timedOut" | "skipped" | "interrupted";
   error?: string;
   stack?: string;
@@ -34,7 +34,7 @@ export interface SuiteRun {
   durationMs: number;
 }
 
-export interface RunOptions {
+interface RunOptions {
   cwd: string;
   port: number;
   /** Playwright location filters, e.g. `tests/e2e/payroll.spec.ts:6`. */

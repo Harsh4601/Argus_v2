@@ -14,6 +14,7 @@ import { Layer } from "effect";
 import { anthropicLayer } from "./llm/anthropic.ts";
 import { cassetteLayer, replayLayer } from "./llm/cassette.ts";
 import { loadConfig } from "./config.ts";
+import { fallowMarkdown, fallowRecord, judgeFallow, runFallowAudit } from "./fallow.ts";
 import { createProvider, MeteredLLM, missingCredentials, policyFrom } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
 import { EventLog, log } from "./metrics/events.ts";
@@ -34,6 +35,8 @@ Usage:
                                                        Run the AI evals (golden dataset, k trials per case); exits 1
                                                        on a regression vs argus/evals/<workflow>/baseline.json
   argus evals calibrate [--mode replay|record|live]    Measure the judge's agreement with human labels
+  argus fallow [--base <ref>]                          Score the change for agent clutter (unused files, exports,
+                                                       dependencies, duplication); exits 1 below the threshold
   argus report                                         Build .argus/dashboard.html
 
 LLM provider (argus.config.json, or env):
@@ -202,6 +205,28 @@ async function main() {
       for (const f of gate.failures) log("evals", `FAIL: ${f}`);
       log("evals", gate.ok ? `PASS${baseline ? " (no regression vs baseline)" : ""}` : "FAIL");
       process.exitCode = gate.ok ? 0 : 1;
+      break;
+    }
+    case "fallow": {
+      const audit = await runFallowAudit({ cwd: repo, base: values.base });
+      const judgement = judgeFallow(audit, cfg.fallow);
+      const md = fallowMarkdown(audit, judgement, cfg.fallow);
+      const dir = path.join(outDir, "fallow");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "latest.json"), JSON.stringify(fallowRecord(audit, judgement, cfg.fallow), null, 2));
+      fs.writeFileSync(path.join(dir, "latest.md"), md);
+      new EventLog(`fallow-${Date.now()}`, path.join(outDir, "events.jsonl")).emit({
+        type: "fallow_audit",
+        ok: judgement.ok,
+        cleanFilesPct: audit.cleanFilesPct,
+        changedFiles: audit.changedFiles,
+        introduced: audit.introduced,
+        inherited: audit.inherited,
+        baseRef: audit.baseRef,
+      });
+      console.log(`\n${md}`);
+      log("fallow", `dashboard: ${buildDashboard(outDir, { evalBaseline: loadEvalBaseline(path.resolve(repo, cfg.evals.suite, "baseline.json")) })}`);
+      process.exitCode = judgement.ok ? 0 : 1;
       break;
     }
     case "report": {

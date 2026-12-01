@@ -64,13 +64,13 @@ export class MissingCassette extends Schema.TaggedError<MissingCassette>()("Miss
 export type LLMError = BudgetExceeded | RateLimited | Refusal | MaxTokens | SchemaMismatch | LLMTimeout | ProviderError | MissingCassette;
 
 /** Agent-level: the model's search/replace edits did not apply to the files. */
-export class EditApplyFailed extends Schema.TaggedError<EditApplyFailed>()("EditApplyFailed", {
+class EditApplyFailed extends Schema.TaggedError<EditApplyFailed>()("EditApplyFailed", {
   message: Schema.String,
   errors: Schema.Array(Schema.String),
 }) {}
 
 /** Agent-level: a patch broke a guardrail (e.g. the healer changed an expected value). */
-export class PolicyViolation extends Schema.TaggedError<PolicyViolation>()("PolicyViolation", {
+class PolicyViolation extends Schema.TaggedError<PolicyViolation>()("PolicyViolation", {
   message: Schema.String,
   violations: Schema.Array(Schema.Struct({ rule: Schema.String, file: Schema.optional(Schema.String), detail: Schema.String })),
 }) {}

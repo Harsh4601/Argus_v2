@@ -4,7 +4,7 @@
 /** "$1,530.00", "$1530", "$ 64.9875", "-$5" -> cents (may be fractional, which is itself a finding). */
 const MONEY = /(-)?\$\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)/g;
 
-export interface MoneyMention {
+interface MoneyMention {
   text: string;
   cents: number;
 }

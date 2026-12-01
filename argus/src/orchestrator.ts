@@ -14,9 +14,9 @@ import { failed, passCount, runPlaywright, testKey, titleGrep, type TestCase } f
 import { exec, freePort, git } from "./util/exec.ts";
 import { Workspace } from "./workspace.ts";
 
-export type Action = "heal" | "fix" | "quarantine" | "incident" | "escalate";
+type Action = "heal" | "fix" | "quarantine" | "incident" | "escalate";
 
-export interface ClusterOutcome {
+interface ClusterOutcome {
   cluster: Cluster;
   action: Action;
   heal?: HealResult;
@@ -44,7 +44,7 @@ export interface RunReport {
   aborted?: string;
 }
 
-export interface RunOptions {
+interface RunOptions {
   repo: string;
   baseRef: string | null;
   outDir: string;

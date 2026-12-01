@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 
-export const RiskLevel = z.enum(["low", "medium", "high", "critical"]);
+const RiskLevel = z.enum(["low", "medium", "high", "critical"]);
 export type RiskLevel = z.infer<typeof RiskLevel>;
 export const RISK_ORDER: RiskLevel[] = ["low", "medium", "high", "critical"];
 
@@ -48,6 +48,16 @@ const ConfigSchema = z.object({
     maxSteps: z.number().int(),
     credentials: z.object({ email: z.string(), password: z.string() }),
   }),
+  fallow: z
+    .object({
+      /** PR gate: share of changed files that add no clutter (unused files/exports/types/deps, duplicated blocks). */
+      minCleanFilesPct: z.number().min(0).max(100).default(90),
+      /** New high-complexity functions a PR may add (reported, gated above this). */
+      maxIntroducedComplexity: z.number().int().min(0).default(3),
+      /** Reject a healer/fixer patch that adds any clutter, like a guardrail violation. */
+      rejectPatchesWithClutter: z.boolean().default(true),
+    })
+    .prefault({}),
   evals: z
     .object({
       /** Directory holding contract.json + cases.json for the workflow under test. */

@@ -2,7 +2,7 @@
 // Permissions are enforced in the tool layer, so the assistant can't exceed them even if
 // the model tries to.
 
-export type Permission = "payroll:read" | "payroll:approve" | "self:read";
+type Permission = "payroll:read" | "payroll:approve" | "self:read";
 
 export interface Actor {
   userId: string;

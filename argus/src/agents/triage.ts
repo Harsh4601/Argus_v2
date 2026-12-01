@@ -4,7 +4,7 @@ import { describeFailure, readFiles, type ChangeUnderTest } from "../context.ts"
 import type { MeteredLLM } from "../llm/index.ts";
 import { failed, passCount, type SuiteRun, type TestCase } from "../runner/playwright.ts";
 
-export const Category = z.enum(["PRODUCT_BUG", "TEST_DRIFT", "FLAKY", "ENVIRONMENT", "UNKNOWN"]);
+const Category = z.enum(["PRODUCT_BUG", "TEST_DRIFT", "FLAKY", "ENVIRONMENT", "UNKNOWN"]);
 export type Category = z.infer<typeof Category>;
 
 export interface Cluster {

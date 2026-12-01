@@ -14,7 +14,7 @@ export const EditSchema = z.object({
 });
 export type Edit = z.infer<typeof EditSchema>;
 
-export interface ApplyResult {
+interface ApplyResult {
   ok: boolean;
   errors: string[];
   files: string[];

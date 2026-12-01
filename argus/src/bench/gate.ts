@@ -7,7 +7,7 @@ import type { BenchResult } from "./run.ts";
  * an aborted scenario (no API key, budget exhausted, triage crash) was never scored, and a
  * drop in accuracy is a regression even when every scenario ran.
  */
-export const BenchBaseline = z.object({
+const BenchBaseline = z.object({
   /** Which recorded run these numbers come from (for humans; not used by the gate). */
   basedOn: z.string(),
   triageAccuracyPct: z.number().min(0).max(100),
@@ -23,7 +23,7 @@ export const BenchBaseline = z.object({
 });
 export type BenchBaseline = z.infer<typeof BenchBaseline>;
 
-export interface GateResult {
+interface GateResult {
   ok: boolean;
   failures: string[];
 }

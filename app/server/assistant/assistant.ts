@@ -14,9 +14,9 @@ import { scriptedModel } from "./scripted.ts";
 import { makeTools } from "./tools.ts";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-export const ASSISTANT_CASSETTES = path.join(repoRoot, "argus", "cassettes", "assistant");
+const ASSISTANT_CASSETTES = path.join(repoRoot, "argus", "cassettes", "assistant");
 
-export interface AssistantConfig {
+interface AssistantConfig {
   /** anthropic: live Claude. replay: recorded cassettes only. scripted: offline test double. */
   provider: "anthropic" | "replay" | "scripted";
   model: string;
@@ -49,7 +49,7 @@ export function assistantProvider(cfg: AssistantConfig, cassetteDir = ASSISTANT_
 // A chat answer should take seconds, not the 10 minutes the Argus agents are allowed.
 export const ASSISTANT_POLICY: CallPolicy = { timeoutMs: 60_000, retry: { maxRetries: 2, baseDelayMs: 500, maxDelayMs: 5000 } };
 
-export interface AskOptions {
+interface AskOptions {
   llm: MeteredLLM;
   actor: Actor;
   message: string;

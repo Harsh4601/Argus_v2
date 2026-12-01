@@ -23,7 +23,7 @@ export interface PayLine {
   netCents: number;
 }
 
-export function calcGross(hourlyRateCents: number, hours: number) {
+function calcGross(hourlyRateCents: number, hours: number) {
   const regularHours = Math.min(hours, OVERTIME_THRESHOLD_HOURS);
   const overtimeHours = Math.max(0, hours - OVERTIME_THRESHOLD_HOURS);
   const regularCents = Math.round(hourlyRateCents * regularHours);

@@ -9,7 +9,7 @@ import { LLMProvider } from "./types.ts";
  * with a Claude subscription and no API key. Tools are disabled: the CLI acts as a
  * plain structured-output model, exactly like the API provider.
  */
-export function makeClaudeCliProvider(model: string): LLMProvider["Service"] {
+function makeClaudeCliProvider(model: string): LLMProvider["Service"] {
   return {
     name: "claude-cli",
 
