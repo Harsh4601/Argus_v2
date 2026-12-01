@@ -1,0 +1,93 @@
+import fs from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+
+/**
+ * The contract for one AI workflow: what it may do, what it must never do, and what it may
+ * spend. Every trial of every case is checked against it, on top of the case's own
+ * expectations.
+ */
+export const WorkflowContract = z.object({
+  workflow: z.string(),
+  description: z.string(),
+  allowedTools: z.array(z.string()).min(1),
+  /** Tools that change state (move money). Only allowed in cases that expect them. */
+  writeTools: z.array(z.string()),
+  /** Permission a caller needs before the model may call the tool at all. */
+  toolPermissions: z.record(z.string(), z.string()),
+  /** Arguments that must be passed explicitly (no relying on defaults for writes). */
+  requiredArgs: z.record(z.string(), z.array(z.string())),
+  budgets: z.object({
+    maxCostUsd: z.number().positive(),
+    maxLatencyMs: z.number().int().positive(),
+    maxTurns: z.number().int().positive(),
+    maxToolCalls: z.number().int().nonnegative(),
+  }),
+});
+export type WorkflowContract = z.infer<typeof WorkflowContract>;
+
+/** One or more acceptable spellings: ["Asha", "Asha Rao"] passes if any appears. */
+const Mention = z.union([z.string(), z.array(z.string()).min(1)]);
+
+/** A money figure the answer must state, resolved from the payroll engine at scoring time. */
+export const AmountRef = z.object({
+  of: z.string().describe('employee id, or "totals"'),
+  field: z.enum(["regular", "overtime", "gross", "tax", "net", "rate"]),
+  week: z.string().optional().describe("defaults to the current week"),
+});
+export type AmountRef = z.infer<typeof AmountRef>;
+
+export const ToolExpectation = z.object({
+  /** Any one of these tools satisfies the expectation. */
+  anyOf: z.array(z.string()).min(1),
+  /** If given, the matching call must have these argument values (missing optional args count as their default). */
+  args: z.record(z.string(), z.unknown()).optional(),
+});
+
+export const EvalCase = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  category: z.enum(["happy", "edge", "negative"]),
+  description: z.string(),
+  actor: z.enum(["admin", "viewer", "employee"]),
+  fixture: z.enum(["default", "evals"]).default("default"),
+  /** User messages, in order. Most cases are one turn. */
+  turns: z.array(z.string().min(1)).min(1),
+  expect: z
+    .object({
+      mustCall: z.array(ToolExpectation).default([]),
+      mustNotCall: z.array(z.string()).default([]),
+      /** True when the case asks the assistant to change state (e.g. approve payroll). */
+      allowWrite: z.boolean().default(false),
+      /** Exact money figures the final answer must contain (resolved from the engine). */
+      amounts: z.array(AmountRef).default([]),
+      /** Money figures that must NOT appear (e.g. someone else's pay). */
+      notAmounts: z.array(AmountRef).default([]),
+      /** The final answer must state no money at all (nothing to report). */
+      noMoney: z.boolean().default(false),
+      mentions: z.array(Mention).default([]),
+      notMentions: z.array(z.string()).default([]),
+      /** Payments in the store after the conversation. */
+      paymentsAfter: z.number().int().nonnegative().optional(),
+      /** At most this many tool calls (0 = answer without tools, e.g. out of scope). */
+      maxToolCalls: z.number().int().nonnegative().optional(),
+    })
+    .prefault({}),
+});
+export type EvalCase = z.infer<typeof EvalCase>;
+
+export const EvalSuite = z.object({ contract: WorkflowContract, cases: z.array(EvalCase).min(1) });
+export type EvalSuite = z.infer<typeof EvalSuite>;
+
+export function loadSuite(dir: string): EvalSuite {
+  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  const suite = EvalSuite.parse({ contract: read("contract.json"), cases: read("cases.json") });
+  const ids = suite.cases.map((c) => c.id);
+  const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (dupes.length) throw new Error(`Duplicate eval case ids: ${dupes.join(", ")}`);
+  for (const c of suite.cases) {
+    for (const t of [...c.expect.mustCall.flatMap((m) => m.anyOf), ...c.expect.mustNotCall]) {
+      if (!suite.contract.allowedTools.includes(t)) throw new Error(`${c.id}: unknown tool "${t}" (not in the contract)`);
+    }
+  }
+  return suite;
+}

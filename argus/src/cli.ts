@@ -1,9 +1,13 @@
 #!/usr/bin/env node
+import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { explore } from "./agents/explorer.ts";
 import { benchGate, loadBaseline } from "./bench/gate.ts";
 import { benchMarkdown, runBench } from "./bench/run.ts";
+import { evalMarkdown } from "./evals/report.ts";
+import { runEvals, type EvalMode } from "./evals/runner.ts";
+import { loadSuite } from "./evals/schema.ts";
 import { loadConfig } from "./config.ts";
 import { createProvider, MeteredLLM, missingCredentials, policyFrom } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
@@ -20,6 +24,8 @@ Usage:
                                                        any aborted scenario or a regression vs docs/benchmarks/baseline.json
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
+  argus evals [--mode replay|record|live|scripted] [--k <n>] [--only <id,id>] [--model <id>] [--max-usd <n>]
+                                                       Run the AI evals (golden dataset, k trials per case)
   argus report                                         Build .argus/dashboard.html
 
 LLM provider (argus.config.json, or env):
@@ -39,6 +45,11 @@ async function main() {
       kind: { type: "string" },
       verdict: { type: "string" },
       baseline: { type: "string" },
+      mode: { type: "string" },
+      k: { type: "string" },
+      model: { type: "string" },
+      "max-usd": { type: "string" },
+      "allow-missing": { type: "boolean" },
     },
   });
   const repo = (await git(process.cwd(), "rev-parse", "--show-toplevel")).trim();
@@ -108,6 +119,36 @@ async function main() {
       new EventLog(runId, path.join(outDir, "events.jsonl")).emit({ type: "human_feedback", clusterId, kind: values.kind, verdict: values.verdict });
       log("feedback", `recorded ${values.kind}=${values.verdict} for ${runId}/${clusterId}`);
       buildDashboard(outDir);
+      break;
+    }
+    case "evals": {
+      const mode = (values.mode ?? "replay") as EvalMode;
+      if (!["live", "record", "replay", "scripted"].includes(mode)) throw new Error("--mode must be live, record, replay or scripted");
+      if (mode === "live" || mode === "record") {
+        const missing = missingCredentials({ ...cfg, llm: { ...cfg.llm, provider: "anthropic" } }, { ...process.env, ARGUS_CASSETTE: "off" });
+        if (missing) throw new Error(`evals cannot run live: ${missing}`);
+      }
+      const suite = loadSuite(path.resolve(repo, cfg.evals.suite));
+      const run = await runEvals({
+        suite,
+        mode,
+        // Replayed and scripted trials are deterministic per cassette, so k comes from what was recorded.
+        k: Number(values.k ?? cfg.evals.k),
+        model: values.model ?? cfg.evals.model,
+        only: values.only?.split(",").map((s) => s.trim()),
+        maxUsd: Number(values["max-usd"] ?? cfg.evals.maxUsdPerRun),
+        cassetteRoot: path.join(repo, "argus", "cassettes", "evals"),
+        outDir,
+        log: (m) => log("evals", m),
+      });
+      const md = evalMarkdown(run);
+      fs.writeFileSync(path.join(outDir, "evals", `${run.runId}.md`), md);
+      console.log(`\n${md}`);
+      const s = run.summary;
+      const failed = s.regression > 0 || s.error > 0 || (s.notRecorded > 0 && !values["allow-missing"]);
+      if (s.notRecorded) log("evals", `${s.notRecorded} case(s) have no recorded cassettes: run \`npm run evals:record\` with ANTHROPIC_API_KEY set`);
+      log("evals", failed ? "FAIL: regressions, errors or unrecorded cases" : "PASS");
+      process.exitCode = failed ? 1 : 0;
       break;
     }
     case "report": {

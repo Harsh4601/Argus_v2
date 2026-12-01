@@ -12,7 +12,11 @@
     "typecheck": "tsc --noEmit",
     "argus": "tsx --env-file-if-exists=.env argus/src/cli.ts",
     "bench": "tsx --env-file-if-exists=.env argus/src/cli.ts bench",
-    "report": "tsx argus/src/cli.ts report"
+    "report": "tsx argus/src/cli.ts report",
+    "evals": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode replay",
+    "evals:record": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode record",
+    "evals:live": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode live",
+    "evals:scripted": "tsx argus/src/cli.ts evals --mode scripted --k 1"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

@@ -40,5 +40,11 @@
   "explorer": {
     "maxSteps": 25,
     "credentials": { "email": "admin@payflow.test", "password": "payflow-demo" }
+  },
+  "evals": {
+    "suite": "argus/evals/ask-payflow",
+    "judgeModel": "claude-opus-5-5",
+    "k": 5,
+    "maxUsdPerRun": 5
   }
 }

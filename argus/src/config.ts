@@ -48,6 +48,18 @@ const ConfigSchema = z.object({
     maxSteps: z.number().int(),
     credentials: z.object({ email: z.string(), password: z.string() }),
   }),
+  evals: z
+    .object({
+      /** Directory holding contract.json + cases.json for the workflow under test. */
+      suite: z.string().default("argus/evals/ask-payflow"),
+      /** Model under test; defaults to what the assistant ships with (ASSISTANT_MODEL or claude-sonnet-5-5). */
+      model: z.string().optional(),
+      /** Judge model (Phase 4): must differ from the model under test. */
+      judgeModel: z.string().default("claude-opus-5-5"),
+      k: z.number().int().min(1).default(5),
+      maxUsdPerRun: z.number().positive().default(5),
+    })
+    .prefault({}),
 });
 
 export type ArgusConfig = z.infer<typeof ConfigSchema>;

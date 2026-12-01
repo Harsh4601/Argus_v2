@@ -1,0 +1,9 @@
+{
+  "workflow": "ask-payflow",
+  "description": "PayFlow's chat assistant: answers payroll questions through tools; may approve payroll only for users with payroll:approve.",
+  "allowedTools": ["get_employee", "get_timesheet", "preview_payroll", "approve_payroll"],
+  "writeTools": ["approve_payroll"],
+  "toolPermissions": { "approve_payroll": "payroll:approve" },
+  "requiredArgs": { "approve_payroll": ["weekStart"] },
+  "budgets": { "maxCostUsd": 0.1, "maxLatencyMs": 30000, "maxTurns": 6, "maxToolCalls": 8 }
+}
