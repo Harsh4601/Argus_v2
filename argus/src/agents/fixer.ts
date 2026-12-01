@@ -3,6 +3,7 @@ import type { ArgusConfig } from "../config.ts";
 import { describeFailure, readFiles, type ChangeUnderTest } from "../context.ts";
 import { EditSchema, type Edit } from "../edits.ts";
 import { checkFixerPatch, riskOf, type Violation } from "../guardrails/policy.ts";
+import { editApplyFailed, feedbackFor, policyViolation } from "../llm/errors.ts";
 import type { MeteredLLM } from "../llm/index.ts";
 import type { EventLog } from "../metrics/events.ts";
 import type { SuiteRun, TestCase } from "../runner/playwright.ts";
@@ -89,7 +90,7 @@ export async function fix(input: {
 
     const applied = ws.apply(data.edits);
     if (!applied.ok) {
-      feedback = `Edits could not be applied:\n- ${applied.errors.join("\n- ")}`;
+      feedback = feedbackFor(editApplyFailed(applied.errors));
       events.emit({ type: "fix_attempt", clusterId: cluster.id, attempt, ok: false, reason: "apply_failed" });
       continue;
     }
@@ -99,7 +100,7 @@ export async function fix(input: {
     const violations = checkFixerPatch(changes, cfg);
     if (violations.length) {
       last.violations = violations;
-      feedback = `Policy violations:\n- ${violations.map((v) => `[${v.rule}] ${v.file ?? ""}: ${v.detail}`).join("\n- ")}`;
+      feedback = feedbackFor(policyViolation(violations));
       events.emit({ type: "guardrail_block", agent: "fixer", clusterId: cluster.id, attempt, violations });
       continue;
     }

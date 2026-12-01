@@ -5,7 +5,7 @@ import { explore } from "./agents/explorer.ts";
 import { benchGate, loadBaseline } from "./bench/gate.ts";
 import { benchMarkdown, runBench } from "./bench/run.ts";
 import { loadConfig } from "./config.ts";
-import { createProvider, MeteredLLM, missingCredentials } from "./llm/index.ts";
+import { createProvider, MeteredLLM, missingCredentials, policyFrom } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
 import { EventLog, log } from "./metrics/events.ts";
 import { runArgus, summarize } from "./orchestrator.ts";
@@ -49,7 +49,7 @@ async function main() {
   switch (cmd) {
     case "run": {
       const events = new EventLog(newRunId(), path.join(outDir, "events.jsonl"), true);
-      const llm = new MeteredLLM(createProvider(cfg, repo), cfg.llm.maxUsdPerRun, events);
+      const llm = new MeteredLLM(createProvider(cfg, repo), cfg.llm.maxUsdPerRun, events, policyFrom(cfg));
       const base = values.base ?? (await git(repo, "rev-parse", "--verify", "-q", "HEAD~1").then(() => "HEAD~1").catch(() => null));
       const report = await runArgus({
         repo,
@@ -95,7 +95,7 @@ async function main() {
       const goal = positionals.join(" ");
       if (!goal) throw new Error('Usage: argus explore "<goal>"');
       const events = new EventLog(newRunId(), path.join(outDir, "events.jsonl"), true);
-      const llm = new MeteredLLM(createProvider(cfg, repo), cfg.llm.maxUsdPerRun, events);
+      const llm = new MeteredLLM(createProvider(cfg, repo), cfg.llm.maxUsdPerRun, events, policyFrom(cfg));
       const name = values.name ?? goal.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
       const res = await explore({ goal, name, repoRoot: repo, cfg, llm, events });
       log("explore", res.ok ? `stable test written: ${res.file}` : `no stable test (${res.outcome}); see ${res.file ?? "log above"}`);

@@ -14,7 +14,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { runBench } from "../src/bench/run.ts";
 import { loadConfig } from "../src/config.ts";
-import type { LLMProvider, LLMRequest, LLMResponse } from "../src/llm/types.ts";
+import { LLMProvider, type LLMRequest, type LLMResponse, type PromiseProvider } from "../src/llm/types.ts";
 import { git } from "../src/util/exec.ts";
 
 const usage = { model: "oracle", inputTokens: 0, outputTokens: 0, costUsd: 0, latencyMs: 0, replayed: false };
@@ -104,7 +104,7 @@ function cluster(prompt: string, category: string, suspectedFiles: string[], tit
   };
 }
 
-const oracle: LLMProvider = {
+const oracle: PromiseProvider = {
   name: "scripted-oracle",
   async complete<T>(req: LLMRequest<T>): Promise<LLMResponse<T>> {
     const commit = Object.keys(SCRIPTS).find((c) => req.prompt.includes(c));
@@ -121,7 +121,7 @@ cfg.agents.maxAttempts = 2;
 const result = await runBench({
   mainRepo: repo,
   cfg,
-  provider: oracle,
+  provider: LLMProvider.fromPromise(oracle),
   burnIn: 1,
   // Keep scripted results out of the real dashboard and metrics.
   outDir: path.join(repo, ".argus", "contract"),

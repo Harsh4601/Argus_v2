@@ -8,7 +8,7 @@ import type { ArgusConfig } from "./config.ts";
 import { changeUnderTest } from "./context.ts";
 import { decideMerge, type MergeDecision } from "./guardrails/policy.ts";
 import type { MeteredLLM } from "./llm/index.ts";
-import { BudgetExceededError } from "./llm/types.ts";
+import { BudgetExceeded } from "./llm/errors.ts";
 import { log, type EventLog } from "./metrics/events.ts";
 import { failed, passCount, runPlaywright, testKey, titleGrep, type TestCase } from "./runner/playwright.ts";
 import { exec, freePort, git } from "./util/exec.ts";
@@ -190,7 +190,7 @@ export async function runArgus(opts: RunOptions): Promise<RunReport> {
         events.emit({ type: "pr_proposed", clusterId: cluster.id, agent: outcome.action, action: outcome.decision.action, risk: outcome.decision.risk, branch: outcome.pr?.branch });
       }
     } catch (err) {
-      if (err instanceof BudgetExceededError) {
+      if (err instanceof BudgetExceeded) {
         report.aborted = err.message;
         outcome.note = err.message;
         events.emit({ type: "run_aborted", reason: err.message });

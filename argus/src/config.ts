@@ -11,6 +11,16 @@ const ConfigSchema = z.object({
     provider: z.enum(["anthropic", "claude-cli", "replay"]).default("anthropic"),
     model: z.string().default("claude-opus-5-5"),
     maxUsdPerRun: z.number().default(3),
+    /** Per-call time limit. A timed-out call is retried like a rate limit. */
+    timeoutMs: z.number().int().positive().default(600_000),
+    /** Retry policy for transient failures (rate limits, overload, timeouts, 5xx): capped, jittered exponential backoff. */
+    retry: z
+      .object({
+        maxRetries: z.number().int().min(0).default(4),
+        baseDelayMs: z.number().int().min(0).default(1000),
+        maxDelayMs: z.number().int().min(0).default(30_000),
+      })
+      .prefault({}),
   }),
   runner: z.object({
     flakeProbeRuns: z.number().int().min(2).default(5),

@@ -1,9 +1,10 @@
 import fs from "node:fs";
+import type { Layer } from "effect";
 import path from "node:path";
 import type { Category } from "../agents/triage.ts";
 import type { ArgusConfig } from "../config.ts";
-import { MeteredLLM } from "../llm/index.ts";
-import type { LLMProvider } from "../llm/types.ts";
+import { MeteredLLM, policyFrom } from "../llm/index.ts";
+import { providerName, type LLMProvider } from "../llm/types.ts";
 import { EventLog, log } from "../metrics/events.ts";
 import { runArgus, type RunReport } from "../orchestrator.ts";
 import { Workspace } from "../workspace.ts";
@@ -50,7 +51,7 @@ export interface BenchResult {
 export async function runBench(opts: {
   mainRepo: string;
   cfg: ArgusConfig;
-  provider: LLMProvider;
+  provider: Layer.Layer<LLMProvider>;
   only?: string[];
   burnIn: number;
   keep?: boolean;
@@ -72,7 +73,7 @@ export async function runBench(opts: {
 
       const events = new EventLog(`${benchId}-${s.id}`, path.join(outDir, "events.jsonl"), true);
       events.emit({ type: "bench_scenario_started", scenario: s.id, expected: s.expected });
-      const llm = new MeteredLLM(opts.provider, opts.cfg.llm.maxUsdPerRun, events);
+      const llm = new MeteredLLM(opts.provider, opts.cfg.llm.maxUsdPerRun, events, policyFrom(opts.cfg));
       const report = await runArgus({ repo: ws.root, baseRef: "HEAD~1", outDir, cfg: opts.cfg, llm, events, burnIn: opts.burnIn, branches: false });
       const score = scoreScenario(s, report, events);
       scores.push(score);
@@ -83,12 +84,13 @@ export async function runBench(opts: {
     }
   }
 
+  const provider = providerName(opts.provider);
   const result: BenchResult = {
     benchId,
     startedAt: new Date().toISOString(),
-    provider: opts.provider.name,
+    provider,
     // Only label results with a model name when a real model produced them.
-    model: /^(anthropic|claude-cli|replay)/.test(opts.provider.name) ? opts.cfg.llm.model : `n/a (${opts.provider.name})`,
+    model: /^(anthropic|claude-cli|replay)/.test(provider) ? opts.cfg.llm.model : `n/a (${provider})`,
     burnIn: opts.burnIn,
     scores,
     aggregate: aggregate(scores),
