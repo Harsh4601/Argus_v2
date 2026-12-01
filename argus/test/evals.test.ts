@@ -191,7 +191,8 @@ test("record then replay: each trial has its own cassette, so replay preserves t
         }),
     });
   const dir = (trial: number) => path.join(root, "cassettes", `t${trial}`);
-  const opts = { suite: { ...suite, cases: one }, k: 3, maxUsd: 1, cassetteRoot: root, outDir: path.join(root, "out") };
+  // This test is about the assistant's cassettes; the judge's are covered in judge.test.ts.
+  const opts = { suite: { ...suite, cases: one }, k: 3, maxUsd: 1, cassetteRoot: root, outDir: path.join(root, "out"), judge: "off" as const };
 
   const recorded = await runEvals({ ...opts, mode: "record", providerFor: (_c, t) => cassetteLayer(dir(t), "record").pipe(Layer.provide(flaky(t))) });
   const liveCalls = n;

@@ -6,8 +6,12 @@ import { explore } from "./agents/explorer.ts";
 import { benchGate, loadBaseline } from "./bench/gate.ts";
 import { benchMarkdown, runBench } from "./bench/run.ts";
 import { evalMarkdown } from "./evals/report.ts";
-import { runEvals, type EvalMode } from "./evals/runner.ts";
+import { calibrate, calibrationCassetteDir, calibrationMarkdown, loadCalibration } from "./evals/calibration.ts";
+import { runEvals, type EvalMode, type JudgeMode } from "./evals/runner.ts";
 import { loadSuite } from "./evals/schema.ts";
+import { Layer } from "effect";
+import { anthropicLayer } from "./llm/anthropic.ts";
+import { cassetteLayer, replayLayer } from "./llm/cassette.ts";
 import { loadConfig } from "./config.ts";
 import { createProvider, MeteredLLM, missingCredentials, policyFrom } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
@@ -25,7 +29,8 @@ Usage:
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
   argus evals [--mode replay|record|live|scripted] [--k <n>] [--only <id,id>] [--model <id>] [--max-usd <n>]
-                                                       Run the AI evals (golden dataset, k trials per case)
+              [--judge gated|always|off]               Run the AI evals (golden dataset, k trials per case)
+  argus evals calibrate [--mode replay|record|live]    Measure the judge's agreement with human labels
   argus report                                         Build .argus/dashboard.html
 
 LLM provider (argus.config.json, or env):
@@ -50,6 +55,7 @@ async function main() {
       model: { type: "string" },
       "max-usd": { type: "string" },
       "allow-missing": { type: "boolean" },
+      judge: { type: "string" },
     },
   });
   const repo = (await git(process.cwd(), "rev-parse", "--show-toplevel")).trim();
@@ -128,7 +134,39 @@ async function main() {
         const missing = missingCredentials({ ...cfg, llm: { ...cfg.llm, provider: "anthropic" } }, { ...process.env, ARGUS_CASSETTE: "off" });
         if (missing) throw new Error(`evals cannot run live: ${missing}`);
       }
-      const suite = loadSuite(path.resolve(repo, cfg.evals.suite));
+      const suiteDir = path.resolve(repo, cfg.evals.suite);
+      const suite = loadSuite(suiteDir);
+      const cassetteRoot = path.join(repo, "argus", "cassettes", "evals");
+
+      if (positionals[0] === "calibrate") {
+        if (mode === "scripted") throw new Error("calibrate needs the real judge: use --mode replay, record or live");
+        const items = loadCalibration(path.join(suiteDir, "calibration.json"));
+        if (!items.some((i) => i.human)) {
+          log("evals", `0/${items.length} calibration answers are labelled. Score each one in ${path.relative(repo, path.join(suiteDir, "calibration.json"))} (see $instructions), then rerun.`);
+          process.exitCode = 1;
+          break;
+        }
+        const report = await calibrate({
+          items,
+          rubric: suite.rubric ?? "",
+          judgeModel: cfg.evals.judgeModel,
+          maxUsd: Number(values["max-usd"] ?? 1),
+          providerFor: (item) => {
+            const dir = calibrationCassetteDir(cassetteRoot, suite.contract.workflow, item);
+            if (mode === "replay") return replayLayer(dir);
+            const live = anthropicLayer(cfg.evals.judgeModel);
+            return mode === "record" ? cassetteLayer(dir, "record").pipe(Layer.provide(live)) : live;
+          },
+          log: (m) => log("calibrate", m),
+        });
+        const md = calibrationMarkdown(report);
+        fs.mkdirSync(path.join(outDir, "evals"), { recursive: true });
+        fs.writeFileSync(path.join(outDir, "evals", "calibration.json"), JSON.stringify(report, null, 2));
+        fs.writeFileSync(path.join(outDir, "evals", "calibration.md"), md);
+        console.log(`\n${md}`);
+        break;
+      }
+
       const run = await runEvals({
         suite,
         mode,
@@ -137,8 +175,10 @@ async function main() {
         model: values.model ?? cfg.evals.model,
         only: values.only?.split(",").map((s) => s.trim()),
         maxUsd: Number(values["max-usd"] ?? cfg.evals.maxUsdPerRun),
-        cassetteRoot: path.join(repo, "argus", "cassettes", "evals"),
+        cassetteRoot,
         outDir,
+        judge: (values.judge ?? "gated") as JudgeMode,
+        judgeModel: cfg.evals.judgeModel,
         log: (m) => log("evals", m),
       });
       const md = evalMarkdown(run);

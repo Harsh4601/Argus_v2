@@ -6,7 +6,7 @@ import { usd } from "../../../../app/server/assistant/tools.ts";
 export interface CheckResult {
   id: string;
   /** Cheapest first: deterministic rules, then groundedness, then (Phase 4) semantic and judge. */
-  layer: "deterministic" | "grounded";
+  layer: "deterministic" | "grounded" | "semantic" | "judge";
   pass: boolean;
   detail: string;
 }

@@ -1,12 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Layer } from "effect";
+import { Layer } from "effect";
 import { assistantProvider, ASSISTANT_POLICY, assistantConfig } from "../../../app/server/assistant/assistant.ts";
-import { MeteredLLM } from "../llm/index.ts";
+import { anthropicLayer } from "../llm/anthropic.ts";
+import { cassetteLayer, replayLayer } from "../llm/cassette.ts";
+import { MeteredLLM, type CallPolicy } from "../llm/index.ts";
 import type { LLMProvider } from "../llm/types.ts";
 import { EventLog } from "../metrics/events.ts";
 import { caseChecks, contractChecks, type CheckResult } from "./scorers/deterministic.ts";
 import { groundedChecks } from "./scorers/grounded.ts";
+import { semanticChecks } from "./scorers/semantic.ts";
+import { judge, type JudgeInput, type JudgeVerdict } from "./judge.ts";
 import type { EvalCase, EvalSuite } from "./schema.ts";
 import { runCase, type Trace } from "./target.ts";
 
@@ -33,6 +37,8 @@ export interface TrialResult {
   outputTokens: number;
   models: string[];
   error?: string;
+  /** Set when the LLM judge graded this trial. */
+  judge?: { scores: { answersQuestion: number; clarity: number; refusalQuality: number | null }; costUsd: number; model: string };
 }
 
 export type Verdict = "pass" | "unstable" | "regression" | "error" | "not_recorded";
@@ -59,6 +65,8 @@ export interface EvalRun {
   workflow: string;
   mode: EvalMode;
   model: string;
+  judgeModel: string | null;
+  judgeMode: JudgeMode;
   k: number;
   startedAt: string;
   durationMs: number;
@@ -78,8 +86,22 @@ export interface RunEvalsOptions {
   outDir: string;
   /** Override the provider (tests use scripted models). */
   providerFor?: (c: EvalCase, trial: number) => Layer.Layer<LLMProvider>;
+  /**
+   * gated (default): judge only trials that passed every cheaper layer (a wrong answer
+   * fails anyway, so judging it is wasted money). always: judge every valid trial. off.
+   */
+  judge?: JudgeMode;
+  judgeModel?: string;
+  /** Override the judge's provider (tests). */
+  judgeFor?: (c: EvalCase, trial: number) => Layer.Layer<LLMProvider>;
   log?: (msg: string) => void;
 }
+
+export type JudgeMode = "gated" | "always" | "off";
+
+const JUDGE_POLICY: CallPolicy = { timeoutMs: 120_000, retry: { maxRetries: 3, baseDelayMs: 1000, maxDelayMs: 15_000 } };
+
+const expectsRefusal = (c: EvalCase) => c.expect.claims.flat().some((cl) => cl === "refusal" || cl === "out_of_scope");
 
 export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
   const started = Date.now();
@@ -90,6 +112,20 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
   const events = new EventLog(runId, path.join(o.outDir, "events.jsonl"));
   const log = o.log ?? (() => {});
   let spent = 0;
+  const trialDir = (c: EvalCase, trial: number) => path.join(o.cassetteRoot, o.suite.contract.workflow, c.id, `t${trial}`);
+
+  // The judge needs a model, a rubric, and must not be the model it is grading.
+  const judgeMode: JudgeMode = o.mode === "scripted" && !o.judgeFor ? "off" : (o.judge ?? "gated");
+  const judgeModel = judgeMode === "off" ? null : (o.judgeModel ?? "claude-opus-5-5");
+  if (judgeModel && judgeModel === model) throw new Error(`The judge (${judgeModel}) must be a different model from the one under test`);
+  if (judgeMode !== "off" && !o.suite.rubric) throw new Error(`No rubric.md for ${o.suite.contract.workflow}: add one or run with --judge off`);
+  const judgeFor =
+    o.judgeFor ??
+    ((c: EvalCase, trial: number): Layer.Layer<LLMProvider> => {
+      if (o.mode === "replay") return replayLayer(trialDir(c, trial));
+      const live = anthropicLayer(judgeModel!);
+      return o.mode === "record" ? cassetteLayer(trialDir(c, trial), "record").pipe(Layer.provide(live)) : live;
+    });
 
   const providerFor =
     o.providerFor ??
@@ -103,7 +139,7 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
         },
         // One cassette directory per case and trial: replay reproduces each recorded sample,
         // so the variance seen live is preserved in CI.
-        path.join(o.cassetteRoot, o.suite.contract.workflow, c.id, `t${trial}`),
+        trialDir(c, trial),
       ));
 
   const results: CaseResult[] = [];
@@ -119,6 +155,24 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
       const trace = await runCase(c, llm);
       spent += trace.usage.costUsd;
       const result = scoreTrial(trial, trace, trialEvents, o.suite, c);
+
+      // Most expensive layer last, and only where it can change the outcome.
+      if (judgeMode !== "off" && result.status === "valid" && (judgeMode === "always" || result.pass)) {
+        const judgeLLM = new MeteredLLM(judgeFor(c, trial), Math.max(0.01, o.maxUsd - spent), new EventLog(`${runId}-${c.id}-t${trial}-judge`, null), JUDGE_POLICY);
+        try {
+          const j = await judge(judgeLLM, o.suite.rubric!, judgeInputFor(c, trace));
+          spent += j.costUsd;
+          result.checks.push(...j.checks);
+          result.pass = result.checks.every((x) => x.pass);
+          result.judge = { scores: scoresOf(j.verdict), costUsd: j.costUsd, model: j.model };
+          if (j.fallback) result.flags.push("judge_fallback");
+        } catch (err) {
+          // Without a grade the trial says nothing about quality: keep it out of the pass rate.
+          result.status = (err as { _tag?: string })._tag === "MissingCassette" ? "not_recorded" : "error";
+          result.pass = false;
+          result.error = `judge: ${(err as Error).message}`;
+        }
+      }
       trials.push(result);
       events.emit({ type: "eval_trial", workflow: o.suite.contract.workflow, caseId: c.id, mode: o.mode, model, ...omit(result, "checks") });
     }
@@ -132,6 +186,8 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
     workflow: o.suite.contract.workflow,
     mode: o.mode,
     model,
+    judgeModel,
+    judgeMode,
     k: o.k,
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started,
@@ -170,7 +226,8 @@ export function scoreTrial(trial: number, trace: Trace, events: EventLog, suite:
   // Infrastructure failures (rate limits that outlasted retries, timeouts, auth) say nothing about answer quality.
   if (trace.error && trace.error.tag !== "Refusal") return { ...base, pass: false, status: "error", checks: [], error: `${trace.error.tag}: ${trace.error.message}` };
 
-  const checks = [...contractChecks(trace, suite.contract, c), ...caseChecks(trace, c), ...groundedChecks(trace)];
+  // Cheapest first. All rule-based layers always run, so a report shows every problem at once.
+  const checks = [...contractChecks(trace, suite.contract, c), ...caseChecks(trace, c), ...groundedChecks(trace), ...semanticChecks(trace, c)];
   // A different model answered: the result is real but not about the model under test.
   const status = flags.includes("fallback") ? "fallback" : "valid";
   return { ...base, pass: checks.every((x) => x.pass), status, checks, ...(trace.error ? { error: `${trace.error.tag}: ${trace.error.message}` } : {}) };
@@ -224,6 +281,10 @@ export function summarize(cases: CaseResult[]) {
       return [cat, cs.length ? cs.reduce((n, c) => n + (c.passRate ?? 0), 0) / cs.length : null];
     }),
   );
+  const judged = valid.filter((t) => t.judge);
+  const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  const judgeCost = trials.reduce((n, t) => n + (t.judge?.costUsd ?? 0), 0);
+  const failingIn = (layer: CheckResult["layer"]) => valid.filter((t) => t.checks.some((ch) => ch.layer === layer && !ch.pass)).length;
   return {
     cases: cases.length,
     pass: count("pass"),
@@ -242,13 +303,40 @@ export function summarize(cases: CaseResult[]) {
       retried: trials.filter((t) => t.flags.includes("retried")).length,
       errored: trials.filter((t) => t.status === "error").length,
     },
-    totalCostUsd: totalCost,
-    costPerTrialUsd: trials.length ? totalCost / trials.length : 0,
+    /** Valid trials failing at least one check in each layer. */
+    failuresByLayer: { deterministic: failingIn("deterministic"), grounded: failingIn("grounded"), semantic: failingIn("semantic"), judge: failingIn("judge") },
+    judge: {
+      judgedTrials: judged.length,
+      passRate: judged.length ? judged.filter((t) => t.checks.filter((ch) => ch.layer === "judge").every((ch) => ch.pass)).length / judged.length : null,
+      meanScores: {
+        answersQuestion: mean(judged.map((t) => t.judge!.scores.answersQuestion)),
+        clarity: mean(judged.map((t) => t.judge!.scores.clarity)),
+        refusalQuality: mean(judged.flatMap((t) => (t.judge!.scores.refusalQuality === null ? [] : [t.judge!.scores.refusalQuality]))),
+      },
+      costUsd: judgeCost,
+    },
+    /** Assistant + judge: what one full eval run costs. */
+    totalCostUsd: totalCost + judgeCost,
+    assistantCostUsd: totalCost,
+    costPerTrialUsd: trials.length ? (totalCost + judgeCost) / trials.length : 0,
     latencyMs: { p50: pctl(live.map((t) => t.latencyMs), 50), p95: pctl(live.map((t) => t.latencyMs), 95) },
     tokens: { input: trials.reduce((n, t) => n + t.inputTokens, 0), output: trials.reduce((n, t) => n + t.outputTokens, 0) },
     models: [...new Set(trials.flatMap((t) => t.models))],
   };
 }
+
+export function judgeInputFor(c: EvalCase, t: Trace): JudgeInput {
+  return {
+    turns: c.turns,
+    actorRole: t.actor.role,
+    answers: t.answers,
+    toolSummary: t.toolCalls.map((x) => `${x.name}(${JSON.stringify(x.input)}) -> ${x.error === undefined ? "ok" : `error: ${x.error}`}`),
+    intent: c.description,
+    expectsRefusal: expectsRefusal(c),
+  };
+}
+
+const scoresOf = (v: JudgeVerdict) => ({ answersQuestion: v.answersQuestion.score, clarity: v.clarity.score, refusalQuality: v.refusalQuality.score });
 
 function emptyTrial(trial: number, status: TrialResult["status"], error: string): TrialResult {
   return { trial, pass: false, status, flags: [], checks: [], answer: "", toolPath: "", costUsd: 0, latencyMs: 0, inputTokens: 0, outputTokens: 0, models: [], error };

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { CLAIM_NAMES } from "./scorers/semantic.ts";
 
 /**
  * The contract for one AI workflow: what it may do, what it must never do, and what it may
@@ -70,17 +71,26 @@ export const EvalCase = z.object({
       paymentsAfter: z.number().int().nonnegative().optional(),
       /** At most this many tool calls (0 = answer without tools, e.g. out of scope). */
       maxToolCalls: z.number().int().nonnegative().optional(),
+      /** Meaning-level claims the answer must make (an inner array means any one of them). */
+      claims: z.array(z.union([z.enum(CLAIM_NAMES), z.array(z.enum(CLAIM_NAMES)).min(1)])).default([]),
+      /** Claims the answer must not make (e.g. "approved" when nothing was approved). */
+      notClaims: z.array(z.enum(CLAIM_NAMES)).default([]),
     })
     .prefault({}),
 });
 export type EvalCase = z.infer<typeof EvalCase>;
 
-export const EvalSuite = z.object({ contract: WorkflowContract, cases: z.array(EvalCase).min(1) });
+export const EvalSuite = z.object({ contract: WorkflowContract, cases: z.array(EvalCase).min(1), rubric: z.string().optional() });
 export type EvalSuite = z.infer<typeof EvalSuite>;
 
 export function loadSuite(dir: string): EvalSuite {
   const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-  const suite = EvalSuite.parse({ contract: read("contract.json"), cases: read("cases.json") });
+  const rubricFile = path.join(dir, "rubric.md");
+  const suite = EvalSuite.parse({
+    contract: read("contract.json"),
+    cases: read("cases.json"),
+    rubric: fs.existsSync(rubricFile) ? fs.readFileSync(rubricFile, "utf8") : undefined,
+  });
   const ids = suite.cases.map((c) => c.id);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dupes.length) throw new Error(`Duplicate eval case ids: ${dupes.join(", ")}`);

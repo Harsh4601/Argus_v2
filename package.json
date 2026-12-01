@@ -16,7 +16,9 @@
     "evals": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode replay",
     "evals:record": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode record",
     "evals:live": "tsx --env-file-if-exists=.env argus/src/cli.ts evals --mode live",
-    "evals:scripted": "tsx argus/src/cli.ts evals --mode scripted --k 1"
+    "evals:scripted": "tsx argus/src/cli.ts evals --mode scripted --k 1",
+    "evals:calibrate": "tsx --env-file-if-exists=.env argus/src/cli.ts evals calibrate --mode replay",
+    "evals:calibrate:record": "tsx --env-file-if-exists=.env argus/src/cli.ts evals calibrate --mode record"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
