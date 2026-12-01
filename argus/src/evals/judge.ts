@@ -84,6 +84,8 @@ export interface JudgeResult {
   costUsd: number;
   model: string;
   fallback: boolean;
+  /** Served from a cassette: costUsd is what it cost when recorded, not spend now. */
+  replayed: boolean;
 }
 
 export async function judge(llm: MeteredLLM, rubric: string, input: JudgeInput): Promise<JudgeResult> {
@@ -94,5 +96,6 @@ export async function judge(llm: MeteredLLM, rubric: string, input: JudgeInput):
     costUsd: res.usage.costUsd,
     model: res.usage.model,
     fallback: !!res.usage.fallbackFrom,
+    replayed: res.usage.replayed,
   };
 }

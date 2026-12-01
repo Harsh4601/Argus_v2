@@ -38,7 +38,7 @@ export interface TrialResult {
   models: string[];
   error?: string;
   /** Set when the LLM judge graded this trial. */
-  judge?: { scores: { answersQuestion: number; clarity: number; refusalQuality: number | null }; costUsd: number; model: string };
+  judge?: { scores: { answersQuestion: number; clarity: number; refusalQuality: number | null }; costUsd: number; model: string; replayed: boolean };
 }
 
 export type Verdict = "pass" | "unstable" | "regression" | "error" | "not_recorded";
@@ -57,6 +57,10 @@ export interface CaseResult {
   toolPathConsistency: number | null;
   /** Check id -> number of valid trials it failed in. */
   failingChecks: Record<string, number>;
+  /** Mean cost of one trial of this case (assistant + judge), as measured live or when recorded. */
+  costPerTrialUsd: number;
+  /** Median latency of live trials (null when replayed). */
+  latencyP50Ms: number | null;
   trials: TrialResult[];
 }
 
@@ -153,7 +157,7 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
       const trialEvents = new EventLog(`${runId}-${c.id}-t${trial}`, null);
       const llm = new MeteredLLM(providerFor(c, trial), Math.min(o.maxUsd - spent, o.suite.contract.budgets.maxCostUsd * 5), trialEvents, ASSISTANT_POLICY);
       const trace = await runCase(c, llm);
-      spent += trace.usage.costUsd;
+      if (!trace.usage.replayed) spent += trace.usage.costUsd;
       const result = scoreTrial(trial, trace, trialEvents, o.suite, c);
 
       // Most expensive layer last, and only where it can change the outcome.
@@ -161,10 +165,10 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
         const judgeLLM = new MeteredLLM(judgeFor(c, trial), Math.max(0.01, o.maxUsd - spent), new EventLog(`${runId}-${c.id}-t${trial}-judge`, null), JUDGE_POLICY);
         try {
           const j = await judge(judgeLLM, o.suite.rubric!, judgeInputFor(c, trace));
-          spent += j.costUsd;
+          if (!j.replayed) spent += j.costUsd;
           result.checks.push(...j.checks);
           result.pass = result.checks.every((x) => x.pass);
-          result.judge = { scores: scoresOf(j.verdict), costUsd: j.costUsd, model: j.model };
+          result.judge = { scores: scoresOf(j.verdict), costUsd: j.costUsd, model: j.model, replayed: j.replayed };
           if (j.fallback) result.flags.push("judge_fallback");
         } catch (err) {
           // Without a grade the trial says nothing about quality: keep it out of the pass rate.
@@ -258,9 +262,14 @@ export function aggregateCase(c: EvalCase, trials: TrialResult[]): CaseResult {
     consistency: valid.length ? Math.max(passes, valid.length - passes) / valid.length : null,
     toolPathConsistency: valid.length ? modal / valid.length : null,
     failingChecks,
+    costPerTrialUsd: trials.length ? trials.reduce((n, t) => n + t.costUsd + (t.judge?.costUsd ?? 0), 0) / trials.length : 0,
+    latencyP50Ms: pctl(valid.filter((t) => !t.flags.includes("replayed")).map((t) => t.latencyMs), 50),
     trials,
   };
 }
+
+/** Cost of running every case k times at its measured cost per trial. */
+const perCase = (cases: CaseResult[], k: number) => cases.reduce((n, c) => n + c.costPerTrialUsd * k, 0);
 
 const pctl = (xs: number[], p: number) => {
   if (!xs.length) return null;
@@ -315,10 +324,18 @@ export function summarize(cases: CaseResult[]) {
       },
       costUsd: judgeCost,
     },
-    /** Assistant + judge: what one full eval run costs. */
+    /** Assistant + judge: what one full eval run costs live (for a replay: what the recorded run cost). */
     totalCostUsd: totalCost + judgeCost,
     assistantCostUsd: totalCost,
     costPerTrialUsd: trials.length ? (totalCost + judgeCost) / trials.length : 0,
+    /** Money actually spent by this run: replayed calls are free. */
+    actualSpendUsd: trials.reduce((n, t) => n + (t.flags.includes("replayed") ? 0 : t.costUsd) + (t.judge && !t.judge.replayed ? t.judge.costUsd : 0), 0),
+    /** What each CI tier costs at the measured cost per trial (the brief asks for cost per run). */
+    projectedCostUsd: {
+      everyPr: 0,
+      promptOrModelChange: perCase(cases, 3),
+      nightly: perCase(cases, 5),
+    },
     latencyMs: { p50: pctl(live.map((t) => t.latencyMs), 50), p95: pctl(live.map((t) => t.latencyMs), 95) },
     tokens: { input: trials.reduce((n, t) => n + t.inputTokens, 0), output: trials.reduce((n, t) => n + t.outputTokens, 0) },
     models: [...new Set(trials.flatMap((t) => t.models))],

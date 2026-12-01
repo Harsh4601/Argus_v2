@@ -4,7 +4,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "30 2 * * *" # nightly benchmark
+    - cron: "30 2 * * *" # nightly: benchmark + full live evals
 
 permissions:
   contents: write
@@ -24,6 +24,79 @@ jobs:
       # Full pipeline with a scripted model: verifies orchestration, guardrails and
       # verification logic on every PR without spending tokens.
       - run: npm run test:contract
+      # Tier 1 of the AI evals, on every PR: replay the recorded golden set (assistant and
+      # judge) from cassettes. $0, deterministic, and gated against the stored baseline.
+      - name: AI evals (replayed, $0)
+        id: evals
+        run: npm run evals
+      - name: Comment eval results on the PR
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const file = '.argus/evals/latest.md';
+            if (!fs.existsSync(file)) return;
+            const marker = '<!-- argus-evals-replay -->';
+            const body = `${marker}\n${fs.readFileSync(file, 'utf8')}`.slice(0, 65000);
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
+            const mine = comments.find((c) => c.body?.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: argus-evals-replay, path: .argus, include-hidden-files: true }
+
+  # Tier 2: a PR that touches the assistant's prompt/tools, the model settings, the eval
+  # suite or the LLM layer gets a live run including the judge (k=3).
+  evals-live-on-change:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Did this PR change the prompt, model, tools or evals?
+        id: changed
+        run: |
+          files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "$files"
+          if echo "$files" | grep -qE '^(app/server/assistant/|app/server/payroll\.ts|argus/evals/|argus/src/evals/|argus/src/llm/|argus\.config\.json)'; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "live=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.live == 'true'
+        with: { node-version: 22, cache: npm }
+      - if: steps.changed.outputs.live == 'true'
+        run: npm ci
+      - name: Live evals with the judge (k=3)
+        if: steps.changed.outputs.live == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY is not set: skipping the live eval tier (replay still ran in 'checks')"
+            exit 0
+          fi
+          npm run evals:live -- --k 3 --max-usd 3
+      - name: Comment live eval results on the PR
+        if: always() && steps.changed.outputs.live == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const file = '.argus/evals/latest.md';
+            if (!fs.existsSync(file)) return;
+            const marker = '<!-- argus-evals-live -->';
+            const body = `${marker}\n**Live run (this PR changes the prompt, model, tools or evals)**\n\n${fs.readFileSync(file, 'utf8')}`.slice(0, 65000);
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
+            const mine = comments.find((c) => c.body?.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.changed.outputs.live == 'true'
+        with: { name: argus-evals-live, path: .argus, include-hidden-files: true, if-no-files-found: ignore }
 
   e2e-with-argus:
     if: github.event_name == 'pull_request'
@@ -74,4 +147,27 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: npm run bench
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: argus-bench, path: .argus, include-hidden-files: true }
+
+  # Tier 3: the full golden set, live, k=5, with the judge. Fails on a regression against
+  # the stored baseline; the dashboard and per-trial results are kept as an artifact.
+  nightly-evals:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Live evals, full set (k=5) with the judge
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run evals:live -- --k 5
+      - name: Publish the summary to the job page
+        if: always()
+        run: test -f .argus/evals/latest.md && cat .argus/evals/latest.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: argus-evals-nightly, path: .argus, include-hidden-files: true }

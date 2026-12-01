@@ -5,7 +5,8 @@ import { parseArgs } from "node:util";
 import { explore } from "./agents/explorer.ts";
 import { benchGate, loadBaseline } from "./bench/gate.ts";
 import { benchMarkdown, runBench } from "./bench/run.ts";
-import { evalMarkdown } from "./evals/report.ts";
+import { baselineFrom, evalGate, loadEvalBaseline } from "./evals/gate.ts";
+import { evalMarkdown, gateMarkdown } from "./evals/report.ts";
 import { calibrate, calibrationCassetteDir, calibrationMarkdown, loadCalibration } from "./evals/calibration.ts";
 import { runEvals, type EvalMode, type JudgeMode } from "./evals/runner.ts";
 import { loadSuite } from "./evals/schema.ts";
@@ -29,7 +30,9 @@ Usage:
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
   argus evals [--mode replay|record|live|scripted] [--k <n>] [--only <id,id>] [--model <id>] [--max-usd <n>]
-              [--judge gated|always|off]               Run the AI evals (golden dataset, k trials per case)
+              [--judge gated|always|off] [--update-baseline]
+                                                       Run the AI evals (golden dataset, k trials per case); exits 1
+                                                       on a regression vs argus/evals/<workflow>/baseline.json
   argus evals calibrate [--mode replay|record|live]    Measure the judge's agreement with human labels
   argus report                                         Build .argus/dashboard.html
 
@@ -54,7 +57,7 @@ async function main() {
       k: { type: "string" },
       model: { type: "string" },
       "max-usd": { type: "string" },
-      "allow-missing": { type: "boolean" },
+      "update-baseline": { type: "boolean" },
       judge: { type: "string" },
     },
   });
@@ -181,18 +184,29 @@ async function main() {
         judgeModel: cfg.evals.judgeModel,
         log: (m) => log("evals", m),
       });
-      const md = evalMarkdown(run);
+      const baselineFile = path.join(suiteDir, "baseline.json");
+      const baseline = loadEvalBaseline(baselineFile);
+      const gate = evalGate(run, baseline);
+      const md = `${evalMarkdown(run, baseline)}\n\n${gateMarkdown(gate, !!baseline)}`;
       fs.writeFileSync(path.join(outDir, "evals", `${run.runId}.md`), md);
+      fs.writeFileSync(path.join(outDir, "evals", "latest.md"), md);
       console.log(`\n${md}`);
-      const s = run.summary;
-      const failed = s.regression > 0 || s.error > 0 || (s.notRecorded > 0 && !values["allow-missing"]);
-      if (s.notRecorded) log("evals", `${s.notRecorded} case(s) have no recorded cassettes: run \`npm run evals:record\` with ANTHROPIC_API_KEY set`);
-      log("evals", failed ? "FAIL: regressions, errors or unrecorded cases" : "PASS");
-      process.exitCode = failed ? 1 : 0;
+      log("evals", `dashboard: ${buildDashboard(outDir, { evalBaseline: baseline })}`);
+
+      if (values["update-baseline"]) {
+        const next = baselineFrom(run, baseline);
+        fs.writeFileSync(baselineFile, `${JSON.stringify(next, null, 2)}\n`);
+        log("evals", `baseline written to ${path.relative(repo, baselineFile)}: review the diff, then commit it`);
+      }
+      for (const w of gate.warnings) log("evals", `warning: ${w}`);
+      for (const f of gate.failures) log("evals", `FAIL: ${f}`);
+      log("evals", gate.ok ? `PASS${baseline ? " (no regression vs baseline)" : ""}` : "FAIL");
+      process.exitCode = gate.ok ? 0 : 1;
       break;
     }
     case "report": {
-      log("report", buildDashboard(outDir));
+      const evalBaseline = loadEvalBaseline(path.resolve(repo, cfg.evals.suite, "baseline.json"));
+      log("report", buildDashboard(outDir, { evalBaseline }));
       break;
     }
     default:

@@ -97,7 +97,8 @@ export class MeteredLLM {
       const res = yield* once.pipe(
         Effect.tapError((e) => Effect.sync(() => self.events.emit({ type: "llm_error", agent, kind, error: e._tag, message: e.message, attempts, rateLimited }))),
       );
-      self.spentUsd += res.usage.costUsd;
+      // A replayed call cost money once, when it was recorded; replaying it is free.
+      if (!res.usage.replayed) self.spentUsd += res.usage.costUsd;
       self.calls += 1;
       self.events.emit({
         type: "llm_call",

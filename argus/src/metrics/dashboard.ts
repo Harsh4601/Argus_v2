@@ -1,14 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { BenchResult } from "../bench/run.ts";
+import type { EvalBaseline } from "../evals/gate.ts";
 import { readEvents, type ArgusEvent } from "./events.ts";
+import { EVALS_CSS, evalsSection } from "./evals-section.ts";
 
 /**
  * Builds a single self-contained HTML dashboard from the event log and the latest
  * benchmark. Production metrics (AI-PR merge rate, human-confirmed false positives)
  * come from `argus feedback` events recorded when humans act on Argus's output.
  */
-export function buildDashboard(outDir: string): string {
+export function buildDashboard(outDir: string, opts: { evalBaseline?: EvalBaseline | null } = {}): string {
   const events = readEvents(path.join(outDir, "events.jsonl"));
   const benchFile = path.join(outDir, "bench", "latest.json");
   const bench: BenchResult | null = fs.existsSync(benchFile) ? JSON.parse(fs.readFileSync(benchFile, "utf8")) : null;
@@ -48,7 +50,7 @@ export function buildDashboard(outDir: string): string {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Argus Dashboard</title>
-<style>
+<style>${EVALS_CSS}
 :root{--bg:#f7f8fa;--card:#fff;--ink:#141a26;--muted:#5d6678;--line:#e3e6ec;--accent:#3355e0;--ok:#11845b;--bad:#c23b2e;--warn:#a86400}
 @media (prefers-color-scheme:dark){:root{--bg:#0f131a;--card:#171c25;--ink:#e7eaf0;--muted:#98a1b3;--line:#2a313d;--accent:#7d97ff;--ok:#4cc38a;--bad:#ff7b6e;--warn:#e0a54a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -61,9 +63,10 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 .bar em{font-style:normal;color:var(--muted);min-width:110px}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.two{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
 </style></head><body><main>
-<h1>Argus: autonomous QA</h1>
+<h1>Argus: autonomous QA and AI evals</h1>
 <p class="sub">Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC from ${events.length} events</p>
 <div class="grid">${kpis.map(([k, v, s]) => `<div class="kpi"><span>${esc(k)}</span><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+${evalsSection(outDir, events, opts.evalBaseline ?? null)}
 ${bench ? benchSection(bench) : `<h2>Benchmark</h2><p class="muted">No benchmark yet. Run <code>npm run bench</code>.</p>`}
 <div class="two">
 <div><h2>Failure categories (triage)</h2><div class="card">${bars(catCounts)}</div></div>
