@@ -1,0 +1,9 @@
+{
+  "$comment": "Regression gate for `npm run bench`. A run fails if any scenario aborts, or if a metric falls below these numbers (percentages may drop by up to tolerancePct). Update only from a real, reviewed benchmark run.",
+  "basedOn": "v3-sonnet-5-5.json",
+  "triageAccuracyPct": 100,
+  "resolvedPct": 100,
+  "falseBugReports": 0,
+  "maskedBugs": 0,
+  "tolerancePct": 10
+}

@@ -32,6 +32,8 @@ export interface ScenarioScore {
   costUsd: number;
   llmCalls: number;
   durationMs: number;
+  /** Why the run stopped early (triage failed, budget exhausted, ...). An aborted scenario was never really scored. */
+  aborted: string | null;
   notes: string;
 }
 
@@ -161,6 +163,7 @@ export function scoreScenario(s: Scenario, r: RunReport, events: EventLog): Scen
     costUsd: r.llm.costUsd,
     llmCalls: r.llm.calls,
     durationMs: r.durationMs,
+    aborted: r.aborted ?? null,
     notes: notes.join("; "),
   };
 }
@@ -174,6 +177,7 @@ export function aggregate(scores: ScenarioScore[]) {
   return {
     scenarios: scores.length,
     observed: scored.length,
+    aborted: scores.filter((s) => s.aborted).length,
     triageAccuracyPct: pct(scored.filter((s) => s.triageCorrect).length, scored.length),
     resolvedPct: pct(scored.filter((s) => s.resolved).length, scored.length),
     bugRecallPct: pct(bugs.filter((s) => s.predicted.includes("PRODUCT_BUG")).length, bugs.length),
@@ -197,7 +201,7 @@ export function benchMarkdown(b: BenchResult): string {
   return [
     `# Argus benchmark ${b.benchId}`,
     "",
-    `Provider: ${b.provider} · Model: ${b.model} · Burn-in: x${b.burnIn} · Scenarios: ${a.scenarios} (${a.observed} observed)`,
+    `Provider: ${b.provider} · Model: ${b.model} · Burn-in: x${b.burnIn} · Scenarios: ${a.scenarios} (${a.observed} observed, ${a.aborted} aborted)`,
     "",
     "| Metric | Value |",
     "|---|---|",

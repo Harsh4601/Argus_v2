@@ -2,9 +2,10 @@
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { explore } from "./agents/explorer.ts";
+import { benchGate, loadBaseline } from "./bench/gate.ts";
 import { benchMarkdown, runBench } from "./bench/run.ts";
 import { loadConfig } from "./config.ts";
-import { createProvider, MeteredLLM } from "./llm/index.ts";
+import { createProvider, MeteredLLM, missingCredentials } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
 import { EventLog, log } from "./metrics/events.ts";
 import { runArgus, summarize } from "./orchestrator.ts";
@@ -14,7 +15,9 @@ const HELP = `argus: autonomous QA engine
 
 Usage:
   argus run [--base <ref>] [--burn-in <n>] [--keep]   Run the suite, triage failures, heal/fix, prepare PRs
-  argus bench [--only <id,id>] [--burn-in <n>] [--keep] Score Argus against seeded ground-truth scenarios
+  argus bench [--only <id,id>] [--burn-in <n>] [--keep] [--baseline <file>]
+                                                       Score Argus against seeded ground-truth scenarios; exits 1 on
+                                                       any aborted scenario or a regression vs docs/benchmarks/baseline.json
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
   argus report                                         Build .argus/dashboard.html
@@ -35,6 +38,7 @@ async function main() {
       name: { type: "string" },
       kind: { type: "string" },
       verdict: { type: "string" },
+      baseline: { type: "string" },
     },
   });
   const repo = (await git(process.cwd(), "rev-parse", "--show-toplevel")).trim();
@@ -60,10 +64,16 @@ async function main() {
       });
       console.log(`\n${summarize(report)}\n\nArtifacts: ${path.join(outDir, "runs", report.runId)}`);
       buildDashboard(outDir);
-      process.exitCode = report.outcomes.some((o) => o.cluster.category === "PRODUCT_BUG" || o.cluster.category === "ENVIRONMENT") ? 1 : 0;
+      // An aborted run (e.g. triage could not reach the model) left failing tests unexplained: never green.
+      const blocking = report.outcomes.some((o) => o.cluster.category === "PRODUCT_BUG" || o.cluster.category === "ENVIRONMENT");
+      process.exitCode = blocking || report.aborted ? 1 : 0;
       break;
     }
     case "bench": {
+      const missing = missingCredentials(cfg);
+      if (missing) throw new Error(`bench cannot run: ${missing}`);
+      const baselineFile = path.resolve(repo, values.baseline ?? "docs/benchmarks/baseline.json");
+      const baseline = loadBaseline(baselineFile);
       const result = await runBench({
         mainRepo: repo,
         cfg,
@@ -74,6 +84,11 @@ async function main() {
       });
       console.log(`\n${benchMarkdown(result)}`);
       log("bench", `dashboard: ${buildDashboard(outDir)}`);
+      const gate = benchGate(result, baseline);
+      if (!baseline) log("bench", `no baseline at ${baselineFile}; checking aborts only`);
+      if (gate.ok) log("bench", "PASS: no aborted scenarios, no regression vs baseline");
+      else for (const f of gate.failures) log("bench", `FAIL: ${f}`);
+      process.exitCode = gate.ok ? 0 : 1;
       break;
     }
     case "explore": {

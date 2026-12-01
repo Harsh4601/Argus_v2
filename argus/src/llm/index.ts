@@ -37,6 +37,20 @@ export class MeteredLLM {
   }
 }
 
+/**
+ * Returns why a live run can't work before it starts, or null if it can. The Anthropic SDK
+ * accepts a missing key and only fails on the first call, which used to surface as an
+ * "aborted" triage deep inside a long run.
+ */
+export function missingCredentials(cfg: ArgusConfig, env: NodeJS.ProcessEnv = process.env): string | null {
+  const cassette = env.ARGUS_CASSETTE ?? "off";
+  const live = cfg.llm.provider === "anthropic" && cassette !== "replay";
+  if (live && !env.ANTHROPIC_API_KEY && !env.ANTHROPIC_AUTH_TOKEN) {
+    return "ANTHROPIC_API_KEY is not set (provider=anthropic). Set it, or use ARGUS_LLM=replay / ARGUS_CASSETTE=replay for an offline run.";
+  }
+  return null;
+}
+
 export function createProvider(cfg: ArgusConfig, repoRoot: string): LLMProvider {
   const cassetteDir = path.join(repoRoot, "argus", "cassettes");
   const mode = (process.env.ARGUS_CASSETTE ?? "off") as CassetteMode;
