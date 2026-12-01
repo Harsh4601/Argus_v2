@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { db, nextId, reset, type PayrollRun } from "./store.ts";
 import { calcPayLine, sumLines } from "./payroll.ts";
+import { authenticate } from "./auth.ts";
+import { assistantRoutes, clearConversations } from "./assistant/routes.ts";
 
 export const api = Router();
-
-const DEMO_USER = { email: "admin@payflow.test", password: "payflow-demo" };
 
 api.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -12,9 +12,8 @@ api.get("/health", (_req, res) => {
 
 api.post("/login", (req, res) => {
   const { email, password } = req.body ?? {};
-  if (email === DEMO_USER.email && password === DEMO_USER.password) {
-    return res.json({ token: "demo-token", name: "Payroll Admin" });
-  }
+  const user = authenticate(email, password);
+  if (user) return res.json({ token: user.token, name: user.name, role: user.role });
   res.status(401).json({ error: "Invalid email or password" });
 });
 
@@ -103,7 +102,13 @@ api.get("/payments", (_req, res) => {
 
 // ---- Test support ------------------------------------------------------
 
-api.post("/test/reset", (_req, res) => {
-  reset();
-  res.json({ ok: true });
+api.post("/test/reset", (req, res) => {
+  const fixture = req.body?.fixture === "evals" ? "evals" : "default";
+  reset(fixture);
+  clearConversations();
+  res.json({ ok: true, fixture });
 });
+
+// ---- Ask PayFlow assistant ---------------------------------------------
+
+api.use(assistantRoutes);

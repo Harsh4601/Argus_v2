@@ -4,12 +4,14 @@ import { Employees } from "./pages/Employees.tsx";
 import { Timesheets } from "./pages/Timesheets.tsx";
 import { Payroll } from "./pages/Payroll.tsx";
 import { Payments } from "./pages/Payments.tsx";
+import { Assistant } from "./pages/Assistant.tsx";
 
 const TABS = [
   { id: "employees", label: "Employees", Component: Employees },
   { id: "timesheets", label: "Timesheets", Component: Timesheets },
   { id: "payroll", label: "Payroll", Component: Payroll },
   { id: "payments", label: "Payments", Component: Payments },
+  { id: "assistant", label: "Assistant", Component: Assistant },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];

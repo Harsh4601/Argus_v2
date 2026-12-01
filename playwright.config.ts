@@ -21,7 +21,8 @@ export default defineConfig({
   webServer: {
     command: "npx tsx app/server/index.ts",
     url: `http://localhost:${PORT}/api/health`,
-    env: { PORT: String(PORT) },
+    // The assistant runs on the scripted test double in E2E: no API key, $0, deterministic.
+    env: { PORT: String(PORT), ASSISTANT_PROVIDER: process.env.ASSISTANT_PROVIDER ?? "scripted" },
     reuseExistingServer: !process.env.CI && !process.env.ARGUS_FRESH_SERVER,
     timeout: 30_000,
   },

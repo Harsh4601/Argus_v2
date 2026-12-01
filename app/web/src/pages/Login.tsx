@@ -10,7 +10,8 @@ export function Login({ onLogin }: { onLogin: (name: string) => void }) {
     e.preventDefault();
     setError(null);
     try {
-      const res = await api<{ name: string }>("/login", { method: "POST", body: { email, password } });
+      const res = await api<{ name: string; token: string }>("/login", { method: "POST", body: { email, password } });
+      sessionStorage.setItem("payflow.token", res.token);
       onLogin(res.name);
     } catch (err) {
       setError((err as Error).message);

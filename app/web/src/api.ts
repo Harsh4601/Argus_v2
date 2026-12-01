@@ -45,13 +45,14 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  const token = sessionStorage.getItem("payflow.token");
   const res = await fetch(`/api${path}`, {
     method: init?.method ?? "GET",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
   });
   const data = await res.json();
-  if (!res.ok) throw new ApiError(res.status, data.error ?? `Request failed (${res.status})`);
+  if (!res.ok) throw new ApiError(res.status, data.message ?? data.error ?? `Request failed (${res.status})`);
   return data as T;
 }
 

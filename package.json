@@ -7,7 +7,7 @@
   "scripts": {
     "app": "tsx app/server/index.ts",
     "test:e2e": "playwright test",
-    "test": "tsx --test argus/test/*.test.ts",
+    "test": "tsx --test argus/test/*.test.ts app/test/*.test.ts",
     "test:contract": "tsx argus/test/contract.ts",
     "typecheck": "tsc --noEmit",
     "argus": "tsx --env-file-if-exists=.env argus/src/cli.ts",

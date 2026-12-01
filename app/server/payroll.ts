@@ -58,3 +58,18 @@ export function sumLines(lines: PayLine[]) {
     { grossCents: 0, taxCents: 0, netCents: 0 },
   );
 }
+
+/**
+ * How much of a gross amount falls into each tax bracket (integer cents). Used to explain a
+ * pay line, never to compute it: the tax itself always comes from calcTax.
+ */
+export function taxBracketPortions(grossCents: number) {
+  const portions: { rate: number; fromCents: number; toCents: number | null; taxableCents: number }[] = [];
+  for (let i = 0; i < TAX_BRACKETS.length; i++) {
+    const { fromCents, rate } = TAX_BRACKETS[i];
+    const toCents = TAX_BRACKETS[i + 1]?.fromCents ?? null;
+    if (grossCents <= fromCents) break;
+    portions.push({ rate, fromCents, toCents, taxableCents: Math.min(grossCents, toCents ?? Infinity) - fromCents });
+  }
+  return portions;
+}
