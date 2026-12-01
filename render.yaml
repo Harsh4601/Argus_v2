@@ -1,0 +1,26 @@
+# PayFlow on Render (Blueprint). PayFlow is one long-running Express process with an
+# in-memory store, which suits a web service, not serverless functions.
+# Data resets on every restart and deploy: it is a demo testbed.
+services:
+  - type: web
+    name: payflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npx tsx app/server/index.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Live Claude for the Ask PayFlow assistant. Without a key it falls back to the
+      # scripted offline test double (and says so in the UI).
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ASSISTANT_MODEL
+        value: claude-sonnet-5-5
+      # Spend controls for a public link: dollars per UTC day across all users, and
+      # questions per client per 10 minutes.
+      - key: ASSISTANT_DAILY_USD
+        value: "3"
+      - key: ASSISTANT_RATE_LIMIT
+        value: "20"

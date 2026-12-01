@@ -38,6 +38,10 @@ export function Login({ onLogin }: { onLogin: (name: string) => void }) {
         <button type="submit" className="primary">
           Sign in
         </button>
+        <p className="muted demo-accounts">
+          Demo accounts (password <code>payflow-demo</code>): <code>admin@payflow.test</code> can approve payroll ·{" "}
+          <code>viewer@payflow.test</code> can only read · <code>ben@payflow.test</code> is an employee who sees only his own pay.
+        </p>
       </form>
     </div>
   );

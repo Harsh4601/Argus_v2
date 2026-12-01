@@ -15,6 +15,7 @@ import { anthropicLayer } from "./llm/anthropic.ts";
 import { cassetteLayer, replayLayer } from "./llm/cassette.ts";
 import { loadConfig } from "./config.ts";
 import { fallowMarkdown, fallowRecord, judgeFallow, runFallowAudit } from "./fallow.ts";
+import { publishSite, resultsMarkdown, updateReadme } from "./release.ts";
 import { createProvider, MeteredLLM, missingCredentials, policyFrom } from "./llm/index.ts";
 import { buildDashboard } from "./metrics/dashboard.ts";
 import { EventLog, log } from "./metrics/events.ts";
@@ -38,6 +39,8 @@ Usage:
   argus fallow [--base <ref>]                          Score the change for agent clutter (unused files, exports,
                                                        dependencies, duplication); exits 1 below the threshold
   argus report                                         Build .argus/dashboard.html
+  argus readme                                         Write the latest eval results into README.md
+  argus site                                           Build the dashboard into site/index.html (static hosting)
 
 LLM provider (argus.config.json, or env):
   ARGUS_LLM=anthropic|claude-cli|replay   ARGUS_MODEL=claude-opus-5-5   ARGUS_CASSETTE=off|record|replay|auto`;
@@ -227,6 +230,16 @@ async function main() {
       console.log(`\n${md}`);
       log("fallow", `dashboard: ${buildDashboard(outDir, { evalBaseline: loadEvalBaseline(path.resolve(repo, cfg.evals.suite, "baseline.json")) })}`);
       process.exitCode = judgement.ok ? 0 : 1;
+      break;
+    }
+    case "readme": {
+      updateReadme(path.join(repo, "README.md"), resultsMarkdown(outDir));
+      log("readme", "results block updated in README.md: review the diff, then commit");
+      break;
+    }
+    case "site": {
+      const dashboard = buildDashboard(outDir, { evalBaseline: loadEvalBaseline(path.resolve(repo, cfg.evals.suite, "baseline.json")) });
+      log("site", `${publishSite(dashboard, path.join(repo, "site"))} (deploy with Vercel; see vercel.json)`);
       break;
     }
     case "report": {

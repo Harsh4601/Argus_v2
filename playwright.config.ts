@@ -22,7 +22,8 @@ export default defineConfig({
     command: "npx tsx app/server/index.ts",
     url: `http://localhost:${PORT}/api/health`,
     // The assistant runs on the scripted test double in E2E: no API key, $0, deterministic.
-    env: { PORT: String(PORT), ASSISTANT_PROVIDER: process.env.ASSISTANT_PROVIDER ?? "scripted" },
+    // Tests chat from one IP many times over; the per-client rate limit is for public deploys.
+    env: { PORT: String(PORT), ASSISTANT_PROVIDER: process.env.ASSISTANT_PROVIDER ?? "scripted", ASSISTANT_RATE_LIMIT: "100000" },
     reuseExistingServer: !process.env.CI && !process.env.ARGUS_FRESH_SERVER,
     timeout: 30_000,
   },

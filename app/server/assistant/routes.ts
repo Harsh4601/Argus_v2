@@ -4,6 +4,7 @@ import { Router } from "express";
 import { isLLMError } from "../../../argus/src/llm/errors.ts";
 import { actorForToken } from "../auth.ts";
 import { askAssistant, assistantConfig, newAssistantLLM } from "./assistant.ts";
+import { limitsFromEnv, SpendGuard } from "./limits.ts";
 
 // Conversations live on the server, keyed by id and owned by one user. The browser only
 // sends new text, so it can never forge earlier tool results or assistant turns.
@@ -12,6 +13,8 @@ const conversations = new Map<string, { userId: string; messages: Anthropic.Beta
 export function clearConversations() {
   conversations.clear();
 }
+
+const guard = new SpendGuard(limitsFromEnv());
 
 const STATUS: Record<string, number> = { BudgetExceeded: 402, RateLimited: 429, LLMTimeout: 504, Refusal: 422, MissingCassette: 503 };
 
@@ -35,11 +38,15 @@ assistantRoutes.post("/assistant/chat", async (req, res) => {
   if (id && (!existing || existing.userId !== actor.userId)) return res.status(404).json({ error: "Conversation not found" });
   id ??= crypto.randomUUID();
 
+  const blocked = guard.check(req.ip ?? "unknown");
+  if (blocked) return res.status(blocked.status).json({ error: "LimitReached", message: blocked.error });
+
   const cfg = assistantConfig();
   const llm = newAssistantLLM(cfg, `chat-${id}`);
   try {
     const result = await askAssistant({ llm, actor, message: message.trim(), history: existing?.messages ?? [], cfg });
     conversations.set(id, { userId: actor.userId, messages: result.messages });
+    guard.record(llm.spentUsd);
     res.json({
       conversationId: id,
       answer: result.answer || "(no answer)",
@@ -57,6 +64,7 @@ assistantRoutes.post("/assistant/chat", async (req, res) => {
       },
     });
   } catch (err) {
+    guard.record(llm.spentUsd);
     if (isLLMError(err)) return res.status(STATUS[err._tag] ?? 502).json({ error: err._tag, message: err.message });
     res.status(500).json({ error: "AssistantError", message: (err as Error).message });
   }

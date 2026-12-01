@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["app", "argus/src", "argus/test", "tests", "playwright.config.ts"]
+  "include": ["app", "argus/src", "argus/test", "scripts", "tests", "playwright.config.ts"]
 }

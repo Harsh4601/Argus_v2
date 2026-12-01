@@ -254,3 +254,8 @@ select {
 .composer input {
   flex: 1;
 }
+
+.demo-accounts {
+  font-size: 12px;
+  line-height: 1.6;
+}

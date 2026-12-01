@@ -8,6 +8,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 4310);
 
 const app = express();
+// Behind a hosting proxy (Render), the client IP for rate limiting is in X-Forwarded-For.
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use("/api", api);
 

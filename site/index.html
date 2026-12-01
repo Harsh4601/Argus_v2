@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argus Dashboard</title>
+<style>
+.pill{display:inline-flex;gap:4px;align-items:center;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.pass{color:var(--ok)}.pill.regression,.pill.error{color:var(--bad)}.pill.unstable{color:var(--warn)}.pill.not_recorded{color:var(--muted)}
+.dots{display:flex;gap:3px}.dot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;font-size:11px;border:1px solid var(--line);cursor:default}
+.dot.ok{color:var(--ok)}.dot.bad{color:var(--bad)}.dot.na{color:var(--muted)}
+.delta{font-size:12px}.cases td{font-size:13px}.cases .desc{color:var(--muted);font-size:12px}
+.cases td:first-child{min-width:260px;max-width:320px}.cases td:last-child{min-width:220px}
+.checks{display:grid;gap:2px}.checks code{font-size:12px;overflow-wrap:anywhere}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--muted)}
+:root{--bg:#f7f8fa;--card:#fff;--ink:#141a26;--muted:#5d6678;--line:#e3e6ec;--accent:#3355e0;--ok:#11845b;--bad:#c23b2e;--warn:#a86400}
+@media (prefers-color-scheme:dark){:root{--bg:#0f131a;--card:#171c25;--ink:#e7eaf0;--muted:#98a1b3;--line:#2a313d;--accent:#7d97ff;--ok:#4cc38a;--bad:#ff7b6e;--warn:#e0a54a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.kpi b{display:block;font-size:24px;margin:2px 0}.kpi span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:600}
+.wrap{overflow-x:auto}.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.bar i{display:block;height:10px;border-radius:5px;background:var(--accent)}
+.bar em{font-style:normal;color:var(--muted);min-width:110px}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.two{grid-template-columns:1fr}}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+</style></head><body><main>
+<h1>Argus: autonomous QA and AI evals</h1>
+<p class="sub">Generated 2026-12-01 03:06 UTC from 0 events</p>
+<div class="grid"><div class="kpi"><span>Runs</span><b>0</b><span>Argus pipeline executions</span></div><div class="kpi"><span>Bug clusters caught</span><b>0</b><span>0 with validated repro</span></div><div class="kpi"><span>PRs proposed</span><b>0</b><span>—</span></div><div class="kpi"><span>AI-PR merge rate</span><b>—</b><span>0/0 with human verdict</span></div><div class="kpi"><span>Triage false positives</span><b>—</b><span>0/0 marked incorrect</span></div><div class="kpi"><span>Guardrail blocks</span><b>0</b><span>Unsafe patches rejected</span></div><div class="kpi"><span>LLM spend</span><b>$0.00</b><span>0 calls, p50 0.0s</span></div></div>
+<h2>AI evals</h2><p class="note">No eval run yet. <code>npm run evals:record</code> runs the golden dataset live and records it; <code>npm run evals</code> replays it for $0.</p>
+<h2>Fallow: agent clutter</h2><p class="note">No fallow audit yet. <code>npm run fallow</code> scores the current change.</p>
+<h2>Benchmark</h2><p class="muted">No benchmark yet. Run <code>npm run bench</code>.</p>
+<div class="two">
+<div><h2>Failure categories (triage)</h2><div class="card"><p class="muted">No data yet</p></div></div>
+<div><h2>LLM cost by agent</h2><div class="card"><p class="muted">No data yet</p></div></div>
+</div>
+<h2>Recent runs</h2>
+<div class="wrap"><table><thead><tr><th>Run</th><th>When</th><th>Clusters</th><th>Duration</th><th>Cost</th></tr></thead><tbody>
+<tr><td colspan="5" class="muted">No runs yet</td></tr>
+</tbody></table></div>
+<h2>Guardrail interventions</h2>
+<div class="wrap"><table><thead><tr><th>Run</th><th>Agent</th><th>Rule</th><th>Detail</th></tr></thead><tbody>
+<tr><td colspan="4" class="muted">None recorded</td></tr>
+</tbody></table></div>
+</main></body></html>
