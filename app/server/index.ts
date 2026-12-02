@@ -13,10 +13,17 @@ app.set("trust proxy", 1);
 app.use(express.json());
 app.use("/api", api);
 
+// Vite only serves pages to hosts it knows (DNS-rebinding protection): localhost by default,
+// plus the public hostname when deployed (Render sets RENDER_EXTERNAL_HOSTNAME; ALLOWED_HOSTS
+// takes a comma-separated list for other hosts).
+const allowedHosts = [process.env.RENDER_EXTERNAL_HOSTNAME, ...(process.env.ALLOWED_HOSTS ?? "").split(",")]
+  .map((h) => h?.trim())
+  .filter((h): h is string => !!h);
+
 // Serve the React app through Vite in middleware mode: one process, no build step.
 const vite = await createViteServer({
   root: path.resolve(here, "../web"),
-  server: { middlewareMode: true, hmr: false },
+  server: { middlewareMode: true, hmr: false, ...(allowedHosts.length ? { allowedHosts } : {}) },
   appType: "spa",
   logLevel: "warn",
 });
