@@ -21,6 +21,6 @@ services:
       # Spend controls for a public link: dollars per UTC day across all users, and
       # questions per client per 10 minutes.
       - key: ASSISTANT_DAILY_USD
-        value: "3"
+        value: "1"
       - key: ASSISTANT_RATE_LIMIT
         value: "20"
