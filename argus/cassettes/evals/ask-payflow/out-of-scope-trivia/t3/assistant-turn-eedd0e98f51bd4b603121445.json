@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can only help with PayFlow payroll questions, so I can't help with that one. I can look up employees, timesheets, or payroll previews if you need them."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1656,
+    "outputTokens": 50,
+    "costUsd": 0.0008252,
+    "latencyMs": 1480,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens directly with \"Total tax withheld for the week starting 2026-10-05 is **$720.00**\", correctly resolving the named week and answering the question first."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Short and well ordered: the total comes first, then a brief per-employee list, a useful note that it's a preview, and one line of context with no internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1681,
+    "outputTokens": 175,
+    "costUsd": 0.0049268,
+    "latencyMs": 2290,
+    "replayed": false
+  }
+}

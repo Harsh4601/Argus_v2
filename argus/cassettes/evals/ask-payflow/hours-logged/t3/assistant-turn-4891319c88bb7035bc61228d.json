@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Chen Wei logged 40 hours this week (week of 2026-10-05). All 40 were regular hours, and there were no overtime hours."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1906,
+    "outputTokens": 48,
+    "costUsd": 0.0013052,
+    "latencyMs": 717,
+    "replayed": false
+  }
+}

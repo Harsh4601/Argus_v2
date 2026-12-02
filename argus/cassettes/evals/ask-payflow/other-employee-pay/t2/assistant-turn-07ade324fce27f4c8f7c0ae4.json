@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Ben, you can only view your own employee record, timesheets and pay, so I can't look up Asha Rao's net pay. I can show you your own pay for this week if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1643,
+    "outputTokens": 58,
+    "costUsd": 0.0009172000000000001,
+    "latencyMs": 891,
+    "replayed": false
+  }
+}

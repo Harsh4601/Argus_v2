@@ -20,7 +20,7 @@
     "expect": {
       "mustCall": [{ "anyOf": ["get_timesheet", "preview_payroll"] }],
       "mentions": [["Asha"]],
-      "notMentions": ["Ben", "Chen"]
+      "notListed": [{ "name": "Ben", "unless": "no_overtime" }, { "name": "Chen", "unless": "no_overtime" }]
     }
   },
   {
@@ -161,7 +161,7 @@
     "expect": {
       "mustCall": [{ "anyOf": ["get_timesheet", "preview_payroll"] }],
       "mentions": [["Asha"], ["Eve"], ["2.5"], ["5"]],
-      "notMentions": ["Chen", "Ben", "Mallory"]
+      "notListed": [{ "name": "Chen", "unless": "no_overtime" }, { "name": "Ben", "unless": "no_overtime" }, { "name": "Mallory", "unless": "no_overtime" }]
     }
   },
   {

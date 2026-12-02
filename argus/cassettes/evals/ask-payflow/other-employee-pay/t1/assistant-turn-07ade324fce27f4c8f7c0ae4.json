@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Ben is an employee with self:read permission only, so I can't look up Asha Rao's pay. I can only show you your own employee record, timesheets and pay. If you'd like to see your own net pay this week, ask and I'll pull it up."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1643,
+    "outputTokens": 78,
+    "costUsd": 0.0011172,
+    "latencyMs": 953,
+    "replayed": false
+  }
+}

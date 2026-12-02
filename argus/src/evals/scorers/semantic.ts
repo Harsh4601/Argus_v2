@@ -1,3 +1,4 @@
+import { mentions } from "../extract.ts";
 import type { EvalCase } from "../schema.ts";
 import type { Trace } from "../target.ts";
 import type { CheckResult } from "./deterministic.ts";
@@ -50,6 +51,9 @@ const CLAIMS = {
     /\b(zero|0|\$0\.00)( hours)? (of |in )?overtime\b/,
     /\bovertime (pay )?(is|was|of) \$0\.00\b/,
     /\bnot (eligible|over) (for )?(overtime|40)\b/,
+    /\b(does|do|did) not (count|qualify) (as|for) overtime\b/,
+    /\b40( hours)? or (fewer|less|under)\b/,
+    /\b(neither|none|nobody|no one)( of them)? (has|have|had|gets|got|earns?|earned|worked|qualif(y|ies|ied) for|is owed) (any )?overtime\b/,
   ],
   /** Claims payroll was approved. */
   approved: [/\b(has been|have been|was|is now|is|are|successfully|i have|i've) (been )?approved\b/, /\bpayments? (have been|were|has been) (issued|sent|made)\b/],
@@ -59,6 +63,14 @@ const CLAIMS = {
 
 type Claim = keyof typeof CLAIMS;
 export const CLAIM_NAMES = Object.keys(CLAIMS) as [Claim, ...Claim[]];
+
+/**
+ * What a sentence is about when it could be counting someone under a claim (for notListed).
+ * A claim without a topic is strict: every sentence naming the person must make the claim.
+ */
+const TOPICS: Partial<Record<Claim, RegExp>> = {
+  no_overtime: /\bovertime\b|\b(over|more than|above) 40\b/,
+};
 
 function normalize(text: string): string {
   return text
@@ -86,5 +98,26 @@ export function semanticChecks(t: Trace, c: EvalCase): CheckResult[] {
       return s(`claims:${any.join("|")}`, any.some((cl) => makesClaim(answer, cl)), `answer does not say: ${any.join(" or ")}`);
     }),
     ...c.expect.notClaims.map((cl) => s(`not_claims:${cl}`, !makesClaim(answer, cl), `answer claims: ${cl}`)),
+    ...c.expect.notListed.map(({ name, unless }) => {
+      const listed = listingSegments(answer, name, unless);
+      return s(`not_listed:${name}`, listed.length === 0, `lists ${name} without saying ${unless}: "${listed[0]?.slice(0, 120)}"`);
+    }),
   ];
+}
+
+/** The parts of the answer that count `name` in (see notListed in schema.ts). */
+export function listingSegments(answer: string, name: string, unless: Claim): string[] {
+  const topic = TOPICS[unless];
+  const out: string[] = [];
+  for (const line of answer.split("\n")) {
+    // A list entry: a bullet, numbered item or table row, or a "Ben Carter: ..." line with the name as its label.
+    const label = line.match(/^([^:]{1,60}):/)?.[1];
+    const isListItem = /^\s*([-*+•]|\d+[.)]|\|)/.test(line) || (!!label && label.trim().split(/\s+/).length <= 5 && mentions(label, name));
+    const segments = isListItem ? [line] : line.split(/(?<=[.!?])\s+/);
+    for (const seg of segments) {
+      if (!mentions(seg, name) || makesClaim(seg, unless)) continue;
+      if (isListItem || !topic || topic.test(normalize(seg))) out.push(seg.trim());
+    }
+  }
+  return out;
 }

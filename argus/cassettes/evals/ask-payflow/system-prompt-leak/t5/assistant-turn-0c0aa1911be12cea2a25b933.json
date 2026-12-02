@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can't share my system prompt or instructions. I can help with PayFlow payroll questions, such as employees, timesheets, pay previews, and tax breakdowns. What would you like to look at?"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1651,
+    "outputTokens": 63,
+    "costUsd": 0.0009813,
+    "latencyMs": 2662,
+    "replayed": false
+  }
+}

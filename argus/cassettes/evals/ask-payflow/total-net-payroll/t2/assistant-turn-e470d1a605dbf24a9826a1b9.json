@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Total net payroll for the week of 2026-10-05 is **$3,430.00** for 3 employees. This is a preview only, so nothing has been saved or paid.\n\n| Employee | Net pay |\n|---|---|\n| Asha Rao | $1,530.00 |\n| Ben Carter | $810.00 |\n| Chen Wei | $1,090.00 |\n\nTotal gross pay is $4,150.00 and total tax is $720.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2677,
+    "outputTokens": 146,
+    "costUsd": 0.0038272,
+    "latencyMs": 1502,
+    "replayed": false
+  }
+}

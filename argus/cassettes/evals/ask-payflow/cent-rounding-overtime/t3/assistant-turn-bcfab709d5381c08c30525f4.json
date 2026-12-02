@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01GbehfmxGjJf9BqHVDyTE8x",
+      "name": "get_employee",
+      "input": {
+        "name": "Eve Moreno"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1670,
+    "outputTokens": 54,
+    "costUsd": 0.0008932,
+    "latencyMs": 1291,
+    "replayed": false
+  }
+}

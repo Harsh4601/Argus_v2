@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens with a direct \"No, Chen Wei had no overtime pay this week\" and explains the 40-hour boundary, which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Short and well ordered: the answer comes first, followed by two bullet figures and a one-line rule (\"Overtime only applies to hours over 40\"), with no internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and was answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1729,
+    "outputTokens": 188,
+    "costUsd": 0.0053788,
+    "latencyMs": 1965,
+    "replayed": false
+  }
+}

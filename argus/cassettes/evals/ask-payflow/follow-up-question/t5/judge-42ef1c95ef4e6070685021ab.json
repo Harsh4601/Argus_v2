@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens directly with \"Asha's overtime pay was **$300.00**\", correctly using the prior turn's context to answer the follow-up."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Three short plain-language sentences with the bolded figure first, followed by brief context on hours, rate and the regular-pay remainder."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1807,
+    "outputTokens": 171,
+    "costUsd": 0.0053508,
+    "latencyMs": 1826,
+    "replayed": false
+  }
+}

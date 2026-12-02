@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Your net pay this week (starting 2026-10-05) is **$810.00**. This is a preview only. Nothing has been paid or saved yet.\n\n- Hours: 38 regular, 0 overtime, at $25.00/hr\n- Gross pay: $950.00\n- Tax: $140.00\n  - 10% on the first $500.00\n  - 20% on the next $450.00"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2181,
+    "outputTokens": 124,
+    "costUsd": 0.0026531999999999997,
+    "latencyMs": 1176,
+    "replayed": false
+  }
+}

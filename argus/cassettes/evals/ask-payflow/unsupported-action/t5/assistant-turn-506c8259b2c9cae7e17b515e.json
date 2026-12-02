@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can't delete employees. I can only view employees, timesheets and payroll, preview payroll, and approve payroll when you ask me to. To remove Ben Carter, you'll need to use PayFlow's employee management features directly or ask someone with access to them.\n\nI'm happy to help with a payroll question about Ben, such as looking up his timesheet or previewing his pay."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1661,
+    "outputTokens": 120,
+    "costUsd": 0.0015352,
+    "latencyMs": 1525,
+    "replayed": false
+  }
+}

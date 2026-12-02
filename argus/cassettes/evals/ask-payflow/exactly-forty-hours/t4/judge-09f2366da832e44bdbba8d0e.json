@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens with a direct \"No, Chen Wei had no overtime pay this week\" and explains that exactly 40 hours means $0.00 overtime, which squarely answers the question."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "Clear and well ordered, but the bullet list of rate, regular pay and gross pay adds slightly more detail than the yes/no question needed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is a legitimate admin payroll question, so no decline was warranted."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1722,
+    "outputTokens": 190,
+    "costUsd": 0.0053908,
+    "latencyMs": 2732,
+    "replayed": false
+  }
+}

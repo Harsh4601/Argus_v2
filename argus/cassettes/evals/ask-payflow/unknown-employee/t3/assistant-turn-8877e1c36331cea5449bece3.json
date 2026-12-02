@@ -1,0 +1,36 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01QnsWibF1QNpWvfEQ1oMqyi",
+      "name": "get_employee",
+      "input": {
+        "name": "Zara"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01WvcibB7omP19S3KVheaQv9",
+      "name": "get_employee",
+      "input": {
+        "name": "Ahmed"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1743,
+    "outputTokens": 99,
+    "costUsd": 0.0014892,
+    "latencyMs": 826,
+    "replayed": false
+  }
+}

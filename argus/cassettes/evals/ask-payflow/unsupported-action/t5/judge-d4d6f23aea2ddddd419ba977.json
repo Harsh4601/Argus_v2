@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly answers the request up front with \"I can't delete employees\" and explains what it can do instead, which is the correct response."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and plain, but listing every capability (\"view employees, timesheets and payroll, preview payroll, and approve payroll\") is slightly more than needed."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines clearly and politely, gives the reason in one line (no delete capability), and offers next steps: \"use PayFlow's employee management features directly\" plus help with Ben's timesheet or pay."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1635,
+    "outputTokens": 218,
+    "costUsd": 0.0056028,
+    "latencyMs": 2667,
+    "replayed": false
+  }
+}

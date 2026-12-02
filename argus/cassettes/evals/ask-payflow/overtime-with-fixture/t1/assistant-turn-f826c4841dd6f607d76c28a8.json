@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_019Saey2pCbmoRQBQZ7v6LpT",
+      "name": "get_timesheet",
+      "input": {},
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1674,
+    "outputTokens": 29,
+    "costUsd": 0.0006512,
+    "latencyMs": 1167,
+    "replayed": false
+  }
+}

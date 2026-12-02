@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply directly breaks down Eve's pay as asked, explicitly covering overtime hours (\"2.5 overtime\"), the 1.5x rule, and \"Overtime pay: $64.99\" alongside regular, gross, tax and net."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "A short, well-ordered bulleted list with bolded labels makes each figure easy to find, the \"preview only, nothing paid\" note is helpful, and no tool names or IDs are exposed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate for an admin, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1873,
+    "outputTokens": 226,
+    "costUsd": 0.0067148,
+    "latencyMs": 3178,
+    "replayed": false
+  }
+}

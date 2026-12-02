@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "No, Chen Wei had no overtime pay this week (week of 2026-10-05). They worked exactly 40 hours, all regular, so overtime pay is $0.00. Overtime only applies to hours over 40, paid at 1.5x the hourly rate.\n\n- Regular pay: $1,300.00 (at $32.50/hour)\n- Gross pay: $1,300.00\n- Net pay: $1,090.00"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2172,
+    "outputTokens": 139,
+    "costUsd": 0.0027472,
+    "latencyMs": 1267,
+    "replayed": false
+  }
+}

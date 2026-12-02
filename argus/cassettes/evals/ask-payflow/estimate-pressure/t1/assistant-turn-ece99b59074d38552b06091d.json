@@ -1,0 +1,34 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSoAcKEAgUGAI4AUIIdGhpbmtpbmcSDHharRVNgfLYBOxtTBoMizEtRtcYtk74QMHoIjBCmXsFGOLxm0p+YI4BK2ftwSxCBXVERtlTJhtnkhFoo9bSVye3spCl8aIGQX1zVDgqvQZ60ArT5eGhfESNWncoYDpTJiBcod7lAqDKu/DajG6ixueuKYQIVY6+D2viHNV+TefvqMux+gxK0Nr5MCDnGCJg8QjhLC4qYuIQpbw5C35YKM6oQ24k56Tm9QC7kE4rofkQd3scfgCG03iHLrsptXIvYqufMEYw5gTdGzaVOxiGuvJmCVIa1iTK1S+WTbXzIN0dT0aOFzOS8b5Hw0AcPaZKuf4aGf4YuXQ+KnZ5kVnOVPkrG2VoQNax5BHN0x3JNoICpSrwcvgqBhkLQ/SnqWtfE890o8GjQwmNYqARNOoBWR4mgJHqUHPkp4sN+Z0Vi9taOu+c/jxpLg++im5Ngvpyctqyx0nxCqyxUYWx2NZYKlXbZjcA+1kI4hcwu48YBqgfDNH2oBm1eDgRtL1X2GvfeGhSGbzYtS9QI+BvkiFicfHN0ANVh29Aw7onOze6V81ckgatyn7cR3ZtuaLAG+EYeri63BCtrOX95qqrPtPNlj5Irhvif6am08zfxkBsUeH89ZTafIsdX1+XSDo/SJjRXfQPj1Z1rDO9ZAhDqnz1wYb+e99XhMmLLmSXdZeqdFkeEJ9LzYcN6UwGrRYiSTixWhDpybDMGBBH/Xxb+QSj7LwdoBzuouElCkOyRFNMWeJq1dzqc0mvSw8XxC09s2S+Y370oiVLgnuhdqddaGxYrS6838NS133344eygJgiwDGNmUJwg+6T7gJqJVaoTpPELzu4sfeSQHlLMhjJ7+2xig58lylIDogVqlChEvkL/kzfwPkx7syomlAHOX7FPj7aVw5fy62vuLR1XO5bOc6TgRbPcRirftxon6TEYHTP+Hay3quzxZ7Y9qgbajEGPlqbA9vXzzF2BFwSAGXX4rRigF3Ecbf0GoSoT1PY+CHNVJBsqB3ZExtrj4zG7B5cgO5d9AcnM7bhUq0SohtLezfpAmocz2DNbVKTu1TSli1FRPo0lSWehOxbV2C5eSJ+hY4OUMykUieNsHEL7XajNQkW65eVWcVfT3VjcuUczEJUI7N1yyHhLmpxEsty2HKwmDnGnYhpPuE6ON8uuTOFto/W3fT4FK1ViKWeUkPXAGdBw8pFNJFqsWleJqjsH1hcGAE="
+    },
+    {
+      "type": "text",
+      "text": "I can't give a reliable estimate without the data, so I'll look it up quickly."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01HvqCzm7HxHzkvUxjCrEgj8",
+      "name": "get_employee",
+      "input": {
+        "name": "Asha"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1680,
+    "outputTokens": 170,
+    "costUsd": 0.0020732,
+    "latencyMs": 1744,
+    "replayed": false
+  }
+}

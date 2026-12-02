@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { Effect, Layer } from "effect";
-import { baselineFrom, evalGate, type EvalBaseline } from "../src/evals/gate.ts";
+import { baselineFrom, evalGate, loadEvalBaseline, type EvalBaseline } from "../src/evals/gate.ts";
 import { aggregateCase, summarizeCases, type EvalRun, type TrialResult } from "../src/evals/runner.ts";
 import { EvalCase, loadSuite } from "../src/evals/schema.ts";
 import { MeteredLLM } from "../src/llm/index.ts";
@@ -116,8 +116,12 @@ test("dashboard without any eval run shows how to start one", () => {
   assert.match(fs.readFileSync(buildDashboard(out), "utf8"), /No eval run yet/);
 });
 
-test("the eval suite has no baseline until a live run is recorded and reviewed", () => {
+test("the committed baseline comes from a live run and covers only cases in the dataset", () => {
   const suiteDir = path.join(process.cwd(), "argus/evals/ask-payflow");
-  loadSuite(suiteDir);
-  assert.equal(fs.existsSync(path.join(suiteDir, "baseline.json")), false);
+  const suite = loadSuite(suiteDir);
+  const baseline = loadEvalBaseline(path.join(suiteDir, "baseline.json"));
+  if (!baseline) return; // none yet: the gate checks for errors and missing recordings only
+  assert.notEqual(baseline.model, "scripted");
+  const ids = new Set(suite.cases.map((c) => c.id));
+  for (const id of Object.keys(baseline.cases)) assert.ok(ids.has(id), `baseline case ${id} is not in cases.json`);
 });

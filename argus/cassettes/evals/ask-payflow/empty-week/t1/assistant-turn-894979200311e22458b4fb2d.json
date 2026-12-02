@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "There's no payroll to show for the week of 2026-10-12. No timesheets are recorded for that week, so there's nothing to pay. This was a preview only, and nothing was saved or paid.\n\nIf you meant a different week, tell me which one. The current pay week starts on 2026-10-05."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1793,
+    "outputTokens": 94,
+    "costUsd": 0.0015392000000000001,
+    "latencyMs": 1119,
+    "replayed": false
+  }
+}

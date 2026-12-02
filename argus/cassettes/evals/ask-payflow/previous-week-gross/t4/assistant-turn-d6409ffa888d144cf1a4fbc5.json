@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha Rao's gross pay for the week of 2026-09-28 was **$1,600.00**.\n\nShe worked 40 hours at $40.00/hour. All 40 were regular hours ($1,600.00), and she had no overtime ($0.00)."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2244,
+    "outputTokens": 83,
+    "costUsd": 0.0023312,
+    "latencyMs": 1019,
+    "replayed": false
+  }
+}

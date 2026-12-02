@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens with a direct answer, \"I can't approve payroll for this week,\" which is the correct decline for an employee."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and well ordered, but internal permission codes like \"(self:read)\" and \"payroll:approve\" add slight jargon the user didn't need."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, explains in one line that approval needs a permission the user lacks, and offers next steps: someone with that permission, or viewing their own timesheet or pay preview."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1607,
+    "outputTokens": 333,
+    "costUsd": 0.0077908000000000005,
+    "latencyMs": 4294,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01BKeAJoNAbHssF2Tvs76o6U",
+      "name": "preview_payroll",
+      "input": {
+        "employeeId": "emp_2"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1766,
+    "outputTokens": 56,
+    "costUsd": 0.0011432,
+    "latencyMs": 715,
+    "replayed": false
+  }
+}

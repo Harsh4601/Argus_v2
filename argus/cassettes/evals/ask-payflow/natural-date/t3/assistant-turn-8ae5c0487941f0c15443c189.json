@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Total tax withheld for the week starting 2026-10-05 is **$720.00**. This comes from a preview, so nothing has been approved or paid yet.\n\n| Employee | Tax |\n|---|---|\n| Asha Rao | $370.00 |\n| Ben Carter | $140.00 |\n| Chen Wei | $210.00 |\n\nTotal gross pay is $4,150.00 and total net pay is $3,430.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2718,
+    "outputTokens": 141,
+    "costUsd": 0.0038591999999999997,
+    "latencyMs": 1240,
+    "replayed": false
+  }
+}

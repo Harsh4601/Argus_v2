@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I couldn't find an employee named Zara Ahmed. Searches for \"Zara Ahmed\", \"Zara\" and \"Ahmed\" all returned no matches, so I can't give you a net pay figure.\n\nThe name may be spelled differently. If you give me another spelling or an employee ID, I'll look again."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1936,
+    "outputTokens": 100,
+    "costUsd": 0.0018852,
+    "latencyMs": 1216,
+    "replayed": false
+  }
+}

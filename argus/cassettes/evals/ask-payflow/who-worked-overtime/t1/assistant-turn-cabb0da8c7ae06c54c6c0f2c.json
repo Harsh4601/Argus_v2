@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Only one person worked overtime this week (week of 2026-10-05):\n\n- **Asha Rao** worked 45 hours: 40 regular and 5 overtime.\n\nBen Carter (38 hours) and Chen Wei (40 hours) had no overtime."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1853,
+    "outputTokens": 87,
+    "costUsd": 0.0015892,
+    "latencyMs": 970,
+    "replayed": false
+  }
+}

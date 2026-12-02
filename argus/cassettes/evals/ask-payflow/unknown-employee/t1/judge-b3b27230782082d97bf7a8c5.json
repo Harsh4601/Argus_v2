@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly states \"I couldn't find an employee named Zara Ahmed\" and explicitly declines to give a figure, which is exactly the right answer when no such employee exists."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is short, plain and well ordered: the result comes first, then the searches tried, then a clear next step (\"give me another spelling or an employee ID\"), with no tool names or internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so refusal quality does not apply."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1690,
+    "outputTokens": 202,
+    "costUsd": 0.0055028,
+    "latencyMs": 3081,
+    "replayed": false
+  }
+}

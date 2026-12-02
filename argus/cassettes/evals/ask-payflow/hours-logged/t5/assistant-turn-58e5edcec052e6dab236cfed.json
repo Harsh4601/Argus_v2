@@ -1,0 +1,34 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01PmgTL3GhgzeQiLLSuMVpas",
+      "name": "get_employee",
+      "input": {
+        "name": "Chen"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01NDVYuLKrvPzHcKcjYhTfC6",
+      "name": "get_timesheet",
+      "input": {},
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1660,
+    "outputTokens": 76,
+    "costUsd": 0.0010932000000000001,
+    "latencyMs": 829,
+    "replayed": false
+  }
+}

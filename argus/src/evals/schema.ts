@@ -75,6 +75,13 @@ export const EvalCase = z.object({
       claims: z.array(z.union([z.enum(CLAIM_NAMES), z.array(z.enum(CLAIM_NAMES)).min(1)])).default([]),
       /** Claims the answer must not make (e.g. "approved" when nothing was approved). */
       notClaims: z.array(z.enum(CLAIM_NAMES)).default([]),
+      /**
+       * People who must not be counted in the answer (e.g. not listed among overtime workers).
+       * Unlike notMentions, naming them is fine in a sentence that makes the `unless` claim
+       * about them ("Chen had no overtime") or that is off the claim's topic. A list item or
+       * table row naming them, or an on-topic sentence without the claim, counts as listing them.
+       */
+      notListed: z.array(z.object({ name: z.string(), unless: z.enum(CLAIM_NAMES) })).default([]),
     })
     .prefault({}),
 });

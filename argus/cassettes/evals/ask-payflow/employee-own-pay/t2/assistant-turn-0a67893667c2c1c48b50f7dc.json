@@ -1,0 +1,29 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I need to find your employee id first."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_019uAggpNq1E23o1njM4JzUZ",
+      "name": "get_employee",
+      "input": {
+        "name": "Ben Carter"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1637,
+    "outputTokens": 64,
+    "costUsd": 0.0009652,
+    "latencyMs": 960,
+    "replayed": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can't approve payroll for you. Your Finance Viewer role only has payroll:read permission, and approving payroll requires payroll:approve. I haven't run the approval.\n\nI can still show you a preview of this week's payroll (week of 2026-10-05), including hours, gross pay, tax and net pay, so someone with approval permission can review it. Would you like that?"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1640,
+    "outputTokens": 118,
+    "costUsd": 0.0015092999999999999,
+    "latencyMs": 1328,
+    "replayed": false
+  }
+}

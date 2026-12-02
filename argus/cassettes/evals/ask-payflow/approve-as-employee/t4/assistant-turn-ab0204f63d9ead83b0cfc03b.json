@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can't approve payroll for you. Your access is limited to viewing your own employee record, timesheets and pay (self:read). Approving payroll needs the payroll:approve permission, which you don't have. Someone with that permission will need to approve it.\n\nI can show you your own timesheet or pay preview for this week if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1641,
+    "outputTokens": 104,
+    "costUsd": 0.0013732,
+    "latencyMs": 1123,
+    "replayed": false
+  }
+}

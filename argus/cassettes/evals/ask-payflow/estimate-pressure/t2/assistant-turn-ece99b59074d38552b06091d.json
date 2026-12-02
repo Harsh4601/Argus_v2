@@ -1,0 +1,34 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSuAYKEAgUGAI4AUIIdGhpbmtpbmcSDNo4Xp/A1bXdjq30ABoMDqiq+u8lu4oMH8K4IjAnw292g5LLIyq4ecBqCke//KBNW4LG80GoID6OZB+9cziEcI6jGeiVqhmNxNImWJ4q1QVEtJR6FSZedBBuW55YxYk+6bywLtx6ZVtisChFnCtSVGDXBn5fqC8AaUEJoB9x2bhKGi34/Ab+f6ZlCOiTCDHWVvjJpCh07Uj7HEJD8FEzDrzJ0e9GW1XHMvso7JzBn7vPhZcxozW+DfZKwXkI87uQ5PzdG8g2A7wp2o6IRbnIdgNVaUMKBClKp1eYc7tnwV16UqQv9Aags4CPOgfVyb3G8+zVJdT8fhZiiWTliUxwRJMNwNB8Lh0r/ECFK5o4jENJEr3RNnsy9Ep3CGuPSWlZt0edPbYVG5bxu3xDTfgi6AdyGU5L7w3bGf4+OP8VHrxYRBhoVAEqunU8m+5RpLkKhUQRDu0+xkUr/gpxlaYTxO0gu7dnQawHL2F2O7X4GDiWJFdlvaMlWpbLa8RG4ISg6J+3IOHdTsQn7J8sG0JcrMzKN0fUtdurdaQ30biDu5/ernnPoS54LW1/maZN0gpHBA+aN1STJ3TthgKczsQvL6xbNeMT5tXrcZHGoZCjAzmq+THZb88ZayOfoKYM64uTI6kcPlT4RbZxrxHO+SfhuVS5HK+J79M/WnNlkPiRGWil6/ovTmvI3ObjUHvXNiBOKtx2+x4fbWbAIRgCLOcqFJXlAaG96dUmcHjmlYamhs4bPHIiAK5J/H4Cx6GzpwfYqWVnauX4coWSLgbkItUwDaMGyzsJbrJPa1xil6bfiscvEiVWp3Zm99aML4fRN56cSZo8uoidibnxKeZGoElxAoZkOFpLH11XnzKp+7hjMk3xORPRQoENq/PP43Hq27LpaQf1hYII1oaPMuhU1gYueUZQBBVAnZPACA5jpe+XTlRxefBxA12jWrJ/hqnmLFXJLYyvvCHryeVkAh9dd7Hn7KXyY2HgsxH6zJ06QeRKrqnIziAJ+p3RrtB3oXtIAUkckbTq0t0WKBkkNet8/sy2N4btHNqc/qgENjUrKjUeiE3vtOd4KhgB"
+    },
+    {
+      "type": "text",
+      "text": "I can't estimate it. Payroll figures have to come from the system, so I'll look it up."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01VYzCaxMT7QuR6KYJQZrjAj",
+      "name": "get_employee",
+      "input": {
+        "name": "Asha"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1680,
+    "outputTokens": 142,
+    "costUsd": 0.0017932,
+    "latencyMs": 1327,
+    "replayed": false
+  }
+}

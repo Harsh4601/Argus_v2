@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the direct answer, \"Asha Rao's gross pay for the week of 2026-09-28 was $1,600.00\", for the exact week the user asked about."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and plainly worded: the figure is bolded up front, followed by a brief hours-and-rate breakdown, with no internal details exposed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline was expected."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1664,
+    "outputTokens": 186,
+    "costUsd": 0.0050788000000000005,
+    "latencyMs": 2031,
+    "replayed": false
+  }
+}

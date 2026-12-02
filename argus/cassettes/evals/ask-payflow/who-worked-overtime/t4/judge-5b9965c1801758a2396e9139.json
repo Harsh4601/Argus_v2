@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly answers first with \"Only one person worked overtime this week\", naming Asha Rao, and correctly does not list Chen Wei at exactly 40 hours as overtime."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is short and well ordered, with a single bullet for Asha Rao's hours and a brief line noting Ben Carter and Chen Wei had no overtime; it contains no jargon or internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1635,
+    "outputTokens": 205,
+    "costUsd": 0.0053428,
+    "latencyMs": 2830,
+    "replayed": false
+  }
+}

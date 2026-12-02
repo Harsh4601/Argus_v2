@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "This week's payroll (week starting 2026-10-05) is approved.\n\n- **Run ID:** run_101\n- **Payments issued:** 3\n- **Total net paid:** $3,430.00"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1779,
+    "outputTokens": 64,
+    "costUsd": 0.0012112,
+    "latencyMs": 839,
+    "replayed": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha's overtime pay was **$300.00**. That covers 5 overtime hours, which are paid at 1.5x her $40.00 hourly rate. The other $1,600.00 of her gross pay is regular pay."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2358,
+    "outputTokens": 74,
+    "costUsd": 0.0024692,
+    "latencyMs": 817,
+    "replayed": false
+  }
+}

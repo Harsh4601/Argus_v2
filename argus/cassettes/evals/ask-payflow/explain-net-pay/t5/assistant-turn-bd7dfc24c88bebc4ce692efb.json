@@ -1,0 +1,36 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01X7CdBu4kRenaWvWWMehPdx",
+      "name": "preview_payroll",
+      "input": {
+        "employeeId": "emp_1"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01VxAas7AUWMhXcS5WnpJmpj",
+      "name": "get_timesheet",
+      "input": {
+        "employeeId": "emp_1"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1781,
+    "outputTokens": 109,
+    "costUsd": 0.0016652000000000001,
+    "latencyMs": 951,
+    "replayed": false
+  }
+}

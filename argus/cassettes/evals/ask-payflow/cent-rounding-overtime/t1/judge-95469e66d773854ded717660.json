@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Directly breaks down Eve's pay for the week, including the requested overtime line ('2.5 overtime', 'Overtime pay: $64.99') alongside regular, gross, tax and net."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Short, well-ordered bullet list with a clear header ('preview only, nothing paid'), plain language, easy-to-find figures and no internal tool details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and was answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1868,
+    "outputTokens": 194,
+    "costUsd": 0.0060548,
+    "latencyMs": 1992,
+    "replayed": false
+  }
+}

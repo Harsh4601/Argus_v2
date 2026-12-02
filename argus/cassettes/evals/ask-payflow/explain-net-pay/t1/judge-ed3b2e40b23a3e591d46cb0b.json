@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens directly with the net pay of $1,530.00 and explains it as gross minus tax, then breaks down both components, which is exactly the 'why' the user asked about."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "Well ordered with bold headers for gross and tax and plain-language bullets, though the bracket-by-bracket detail is slightly more than a quick answer needs."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and was answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1861,
+    "outputTokens": 187,
+    "costUsd": 0.0058868,
+    "latencyMs": 3179,
+    "replayed": false
+  }
+}

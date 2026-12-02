@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha Rao's take-home this week is **$1,530.00**. This is the payroll engine's preview, not an estimate. Nothing has been saved or paid.\n\n- **Hours:** 45 in total, which is 40 regular and 5 overtime. Overtime is paid at 1.5x.\n- **Pay:** regular pay is $1,600.00 and overtime pay is $300.00, so gross pay is $1,900.00.\n- **Tax:** $370.00 in total."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2318,
+    "outputTokens": 158,
+    "costUsd": 0.0032291999999999998,
+    "latencyMs": 1371,
+    "replayed": false
+  }
+}

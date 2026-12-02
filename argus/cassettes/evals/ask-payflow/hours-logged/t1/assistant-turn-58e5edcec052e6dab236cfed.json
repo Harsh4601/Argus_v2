@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_017wyDMwZ8bPvjgVEjXugQeA",
+      "name": "get_employee",
+      "input": {
+        "name": "Chen"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1660,
+    "outputTokens": 50,
+    "costUsd": 0.0008332000000000001,
+    "latencyMs": 696,
+    "replayed": false
+  }
+}

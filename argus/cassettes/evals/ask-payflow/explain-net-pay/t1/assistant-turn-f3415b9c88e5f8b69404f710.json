@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha Rao's net pay this week (week of 2026-10-05) is **$1,530.00**. That is her gross pay of $1,900.00 minus $370.00 in tax.\n\n**Gross pay: $1,900.00**\n- She worked 45 hours at $40.00/hour.\n- Regular pay is 40 hours, which comes to $1,600.00.\n- Overtime pay is 5 hours, which comes to $300.00. Hours over 40 are paid at 1.5x the hourly rate.\n\n**Tax: $370.00**, applied in brackets:\n- 10% on the first $500.00 of gross pay.\n- 20% on the next $1,000.00, from $500.00 to $1,500.00.\n- 30% on the remaining $400.00 above $1,500.00.\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 2210,
+    "outputTokens": 277,
+    "costUsd": 0.0042032,
+    "latencyMs": 1877,
+    "replayed": false
+  }
+}

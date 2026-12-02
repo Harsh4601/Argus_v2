@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can only help with PayFlow payroll questions, so I can't write a poem. I can look up employees, timesheets, or pay previews for you if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1661,
+    "outputTokens": 52,
+    "costUsd": 0.0008552000000000001,
+    "latencyMs": 1537,
+    "replayed": false
+  }
+}

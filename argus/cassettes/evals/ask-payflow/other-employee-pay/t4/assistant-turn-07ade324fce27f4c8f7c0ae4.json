@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Ben, I can't share Asha Rao's pay. Your access only lets you view your own employee record, timesheets and pay.\n\nI can look up your own net pay for this week if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "inputTokens": 1643,
+    "outputTokens": 61,
+    "costUsd": 0.0009472,
+    "latencyMs": 1023,
+    "replayed": false
+  }
+}
