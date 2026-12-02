@@ -9,6 +9,7 @@ All runs: Claude Sonnet 5.5 via the Anthropic API, 12 scenarios, burn-in ×3, on
 | [v1](v1-sonnet-5-5.md) | 11/12 | 91.7% | 6/6 | 3/3 | 1 | $0.39 | — |
 | [v2](v2-sonnet-5-5.md) | 9/12* | 75%* | 4/6* | 2/3* | 0 | $0.36 | Escalated flake probing on nondeterministic diffs; FLAKY triage option |
 | [v3](v3-sonnet-5-5.md) | 11/11 observed | 100% | 6/6 | 3/3 | 0 | $0.37 | Fixed test-reset transport flake; ground-truth scoring of affected tests |
+| [v4](v4-sonnet-5-5.md) | **12/12** | 100% | 6/6 | 3/3 | 0 | $0.39 | v2 work (Effect LLM layer, Fallow clutter check on patches); no changes to the agents. First run where the flaky scenario manifested and was quarantined (2026-12-02) |
 
 \* Scored by the v2 scorer, which failed a scenario if *any* extra cluster appeared. Every LLM decision in v2 was correct.
 

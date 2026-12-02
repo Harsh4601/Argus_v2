@@ -167,7 +167,7 @@ CI goes red
 
 `argus/src/bench/scenarios.ts` holds 12 realistic commits applied on top of a green build (6 product bugs, 3 test drifts, 1 flaky, 1 environment, 1 control), each with an innocuous commit message.
 
-Latest (v3, Claude Sonnet 5.5): **11/11 observed scenarios resolved**: 100% triage accuracy, 6/6 bugs fixed with validated PRs, 3/3 drifted tests healed, 0 false bug reports, 0 bugs masked, **$0.37 for the whole run**. See [docs/benchmarks](docs/benchmarks/README.md) for v1→v3, including the flake Argus found in its own test harness.
+Latest (v4, Claude Sonnet 5.5, 2 Dec 2026): **12/12 scenarios resolved**: 100% triage accuracy, 6/6 bugs fixed with validated PRs (each with a repro that fails 3/3 on the bug and passes on the base commit), 3/3 drifted tests healed, the flaky test quarantined and the missing secret reported as an environment incident, 0 false bug reports, 0 bugs masked, **$0.39 for the whole run**. See [docs/benchmarks](docs/benchmarks/README.md) for v1→v4, including the flake Argus found in its own test harness.
 
 ### Guardrails at a glance
 
