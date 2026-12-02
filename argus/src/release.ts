@@ -44,7 +44,7 @@ export function resultsMarkdown(outDir: string): string {
       cal ? `**${pct(cal.passAgreement)}** pass/fail agreement, Cohen's κ ${cal.kappa === null ? "n/a" : cal.kappa.toFixed(2)} (${cal.labeled} hand-labelled answers)` : "not calibrated yet",
     ],
     ["**Cost per full run** (assistant + judge)", `**${usd(s.totalCostUsd)}** (${usd(s.assistantCostUsd)} + ${usd(s.judge.costUsd)}) · ${usd(s.costPerTrialUsd)} per trial`],
-    ["Cost per CI tier: every PR / prompt or model change (k=3) / nightly (k=5)", `$0 (replay) / ${usd(s.projectedCostUsd.promptOrModelChange)} / ${usd(s.projectedCostUsd.nightly)}`],
+    ["Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5)", `$0 (replay) / ${usd(s.projectedCostUsd.promptOrModelChange)} / ${usd(s.projectedCostUsd.nightly)}`],
     ["Latency per answer p50 / p95", live ? `${sec(s.latencyMs.p50)} / ${sec(s.latencyMs.p95)}` : "not measured (replay)"],
     ["Flagged trials (fallback / rate-limited / retried / errored)", `${s.flagged.fallback} / ${s.flagged.rateLimited} / ${s.flagged.retried} / ${s.flagged.errored}`],
   ];

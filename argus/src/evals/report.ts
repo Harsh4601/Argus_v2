@@ -31,7 +31,7 @@ export function evalMarkdown(r: EvalRun, baseline: EvalBaseline | null = null): 
     `| Judge mean scores: answers question / clarity / refusal quality | ${score(s.judge.meanScores.answersQuestion)} / ${score(s.judge.meanScores.clarity)} / ${score(s.judge.meanScores.refusalQuality)} |`,
     `| ${replay ? "Cost of the recorded live run" : "Cost of this run"} (assistant + judge) | ${usd(s.totalCostUsd)} (${usd(s.assistantCostUsd)} + ${usd(s.judge.costUsd)}; ${usd(s.costPerTrialUsd)} per trial) |`,
     `| Actually spent by this run | ${usd(s.actualSpendUsd)} |`,
-    `| Cost per CI tier: every PR / prompt or model change (k=3) / nightly (k=5) | $0 / ${usd(p.promptOrModelChange)} / ${usd(p.nightly)} |`,
+    `| Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5) | $0 / ${usd(p.promptOrModelChange)} / ${usd(p.nightly)} |`,
     `| Latency p50 / p95 | ${ms(s.latencyMs.p50)} / ${ms(s.latencyMs.p95)} |`,
     `| Tokens in / out | ${s.tokens.input} / ${s.tokens.output} |`,
     `| Models that answered | ${s.models.join(", ") || "n/a"} |`,

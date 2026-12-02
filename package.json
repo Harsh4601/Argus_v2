@@ -22,7 +22,7 @@
     "fallow": "tsx argus/src/cli.ts fallow",
     "readme": "tsx argus/src/cli.ts readme",
     "site": "tsx argus/src/cli.ts site",
-    "screenshots": "tsx scripts/screenshots.ts"
+    "screenshots": "tsx --env-file-if-exists=.env scripts/screenshots.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

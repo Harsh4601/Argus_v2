@@ -105,7 +105,7 @@ test("dashboard renders the eval section: verdicts, trial marks, baseline, cost 
   fs.mkdirSync(path.join(out, "evals"));
   fs.writeFileSync(path.join(out, "evals", "latest.json"), JSON.stringify(run));
   const html = fs.readFileSync(buildDashboard(out, { evalBaseline: B({ "explain-net-pay": 1, "approve-as-viewer": 0 }) }), "utf8");
-  for (const s of ["AI evals", "explain-net-pay", "⚠️ unstable", "❌ regression", "baseline 100%", "Cost per run", "Nightly run (k=5)", "money_exact"]) assert.ok(html.includes(s), s);
+  for (const s of ["AI evals", "explain-net-pay", "⚠️ unstable", "❌ regression", "baseline 100%", "Cost per run", "Full live run (k=5)", "money_exact"]) assert.ok(html.includes(s), s);
   assert.equal((html.match(/class="dot ok"/g) ?? []).length, 2);
   assert.equal((html.match(/class="dot bad"/g) ?? []).length, 4);
   assert.ok(!html.includes("<script>alert"), "answers are escaped");
