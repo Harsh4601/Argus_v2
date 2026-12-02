@@ -72,7 +72,7 @@ golden case ──▶ assistant (real tools, real payroll engine, seeded data) �
 
 ### Cost per run
 
-The eval report and dashboard show the measured cost of a full run (assistant + judge), cost per trial, and what each CI tier costs at that rate: **every PR $0** (replay), **prompt/model change** (k=3, live), **nightly** (k=5, live). The run's figures are in the [results](#results) table.
+The eval report and dashboard show the measured cost of a full run (assistant + judge), cost per trial, and what each CI tier costs at that rate: **every PR $0** (replay), **prompt/model change** (k=3, live), **full live run** (k=5, on demand). The run's figures are in the [results](#results) table.
 
 ### CI tiers
 
@@ -100,7 +100,7 @@ The assistant first shipped on Sonnet 5.5. Haiku 5.5 is about 16× cheaper, so t
 - **What the evals caught.** A first Haiku run passed 26/26; the second did not. In 5 of 130 trials Haiku worked out a figure the tool didn't return ("10% on the first $500.00 = **$50.00**"; one answer even said "the $50.00 is my arithmetic"). The numbers were right, but the model is never supposed to do money math, and the cheapest layer (`money_exact`, `grounded_money`) caught it with no judge involved. Repeated runs and k trials exist for exactly this.
 - **Fixed in the product, not the prompt.** `preview_payroll` now returns the tax due in each bracket and the overtime hourly rate (exact, e.g. $25.995), both computed by `payroll.ts`. A check run between the two fixes found one more gap (Haiku derived "$60.00/hour" for overtime), which the second fix closed. After both: **0 money-math trials in 130**.
 - **The scorer was fixed too, with tests.** Three of Haiku's correct answers were failed by pattern gaps in the semantic layer ("No payroll was approved" read as a claim of approval; "is approved only when you ask"; "did not go over 40"). Recordings now have the judge grade every trial, so a scorer fix re-scores from cassettes at $0 instead of needing a new live run.
-- **Caveats.** 26 cases is a small sample. The Sonnet column was measured before the tool change (a re-run would only make it more likely to pass). With Haiku answering, the Opus judge is now about 96% of what a live eval run costs.
+- **Caveats.** 26 cases is a small sample. The Sonnet column was measured before the tool change and was not re-run after it. With Haiku answering, the Opus judge is now about 96% of what a live eval run costs.
 
 ## Fallow: clutter from coding agents
 
