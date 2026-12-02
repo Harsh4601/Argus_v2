@@ -145,6 +145,10 @@ curl -s https://payflow-ve3v.onrender.com/mcp \
 # -> "isError":true, "permission denied: Finance Viewer (viewer) does not have the payroll:approve permission"
 ```
 
+`npm run mcp:check` against the live server, as shown on the dashboard:
+
+![MCP contract check on the dashboard](docs/images/dashboard-mcp.png)
+
 **Deploying:** PayFlow is one long-running Express process with an in-memory store, so it runs as a web service (`render.yaml`, Render Blueprint), not serverless. The dashboard is a static page (`vercel.json` serves `site/`). A public assistant is capped by `ASSISTANT_DAILY_USD` (dollars per UTC day, all users) and `ASSISTANT_RATE_LIMIT` (questions per client per 10 minutes).
 
 ## Limitations, honestly

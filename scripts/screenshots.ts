@@ -4,6 +4,7 @@
 //
 //   npm run screenshots            -> docs/images/
 //   SHOTS_DIR=/tmp/x npm run screenshots
+//   SHOTS=dashboard npm run screenshots   -> dashboard images only ($0)
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -75,12 +76,22 @@ async function dashboard(browser: Browser) {
   if (!fs.existsSync(file)) return console.warn("No .argus/dashboard.html: run `npm run report` first");
   const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
   await page.goto(`file://${file}`);
-  for (const [heading, name] of [["AI evals", "dashboard-evals.png"], ["Fallow", "dashboard-fallow.png"]] as const) {
+  // wholeView: the evals section has sub-headings, so it is cut at a fixed height instead.
+  const sections = [["AI evals", "dashboard-evals.png", true], ["MCP server contract", "dashboard-mcp.png", false], ["Fallow", "dashboard-fallow.png", false]] as const;
+  for (const [heading, name, wholeView] of sections) {
     const h = page.locator("h2", { hasText: heading }).first();
     if (!(await h.count())) continue;
-    // Clip a region of the full page starting at the section heading (no scrolling limits).
-    const top = await h.evaluate((el) => el.getBoundingClientRect().top + window.scrollY - 12);
-    const height = Math.min(1000, (await page.evaluate(() => document.body.scrollHeight)) - top);
+    // Clip from the section heading down to the next section heading (at most 1000px).
+    // (No named helper functions in here: tsx would wrap them in a helper the browser lacks.)
+    const [top, next] = await h.evaluate((el) => {
+      const headings = [...document.querySelectorAll("h2")];
+      const following = headings[headings.indexOf(el as HTMLHeadingElement) + 1];
+      return [
+        el.getBoundingClientRect().top + window.scrollY - 12,
+        following ? following.getBoundingClientRect().top + window.scrollY - 16 : document.body.scrollHeight,
+      ];
+    });
+    const height = Math.min(1000, (wholeView ? await page.evaluate(() => document.body.scrollHeight) : next) - top);
     await page.screenshot({ path: path.join(out, name), fullPage: true, clip: { x: 0, y: top, width: 1280, height } });
   }
 }
@@ -88,7 +99,8 @@ async function dashboard(browser: Browser) {
 try {
   await waitForServer();
   const browser = await chromium.launch();
-  await chat(browser);
+  // SHOTS=dashboard: only the dashboard images, no assistant questions (no API spend).
+  if (process.env.SHOTS !== "dashboard") await chat(browser);
   await dashboard(browser);
   await browser.close();
   console.log(`screenshots in ${out}: ${fs.readdirSync(out).join(", ")}`);
