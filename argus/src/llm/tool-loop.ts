@@ -9,9 +9,17 @@ export interface ToolDef<I = any> {
   name: string;
   description: string;
   input: z.ZodType<I>;
+  /**
+   * The JSON Schema to show the model, when the tool is defined elsewhere (e.g. listed by an MCP
+   * server, which also validates the input). Without it, the schema is generated from `input`.
+   */
+  jsonSchema?: Record<string, unknown>;
   /** Throw to report a failure (e.g. permission denied); the message goes back to the model as an error result. */
   run: (input: I) => unknown | Promise<unknown>;
 }
+
+/** Thrown by a tool's `run` when whoever executes it (e.g. an MCP server) rejected the arguments. */
+export class InvalidToolInput extends Error {}
 
 /** What happened on one tool call: the evals score this trace, not just the final text. */
 export interface ToolCallRecord {
@@ -55,7 +63,7 @@ export interface ToolLoopResult {
 }
 
 function toolSpec(t: ToolDef): ToolSpec {
-  const { $schema: _, ...inputSchema } = z.toJSONSchema(t.input) as Record<string, unknown>;
+  const { $schema: _, ...inputSchema } = t.jsonSchema ?? (z.toJSONSchema(t.input) as Record<string, unknown>);
   return { name: t.name, description: t.description, inputSchema };
 }
 
@@ -124,10 +132,13 @@ export function runToolLoop<R>(
             rec.validInput = true;
             const out = yield* Effect.tryPromise({ try: async () => tool.run(parsed.data), catch: (e) => e as Error }).pipe(
               Effect.map((output) => ({ ok: true as const, output })),
-              Effect.catch((e) => Effect.succeed({ ok: false as const, error: e?.message ?? String(e) })),
+              Effect.catch((e) => Effect.succeed({ ok: false as const, error: e?.message ?? String(e), invalidInput: e instanceof InvalidToolInput })),
             );
             if (out.ok) rec.output = out.output;
-            else rec.error = out.error;
+            else {
+              rec.error = out.error;
+              if (out.invalidInput) rec.validInput = false;
+            }
           }
         }
         rec.latencyMs = Date.now() - started;

@@ -70,6 +70,8 @@ export interface EvalRun {
   mode: EvalMode;
   model: string;
   judgeModel: string | null;
+  /** How the assistant reached its tools: through PayFlow's MCP server, or plain calls. Optional in older runs. */
+  tools?: "mcp" | "direct";
   judgeMode: JudgeMode;
   k: number;
   startedAt: string;
@@ -192,6 +194,7 @@ export async function runEvals(o: RunEvalsOptions): Promise<EvalRun> {
     model,
     judgeModel,
     judgeMode,
+    tools: base.tools,
     k: o.k,
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started,

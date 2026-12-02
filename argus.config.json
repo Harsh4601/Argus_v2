@@ -47,6 +47,12 @@
     "maxIntroducedComplexity": 3,
     "rejectPatchesWithClutter": true
   },
+  "mcp": {
+    "$comment": "argus mcp-check: PayFlow's MCP server, checked against the ask-payflow contract. Demo tokens (public test accounts). Run it only against a test server: it probes that callers without permission are refused.",
+    "url": "http://localhost:4310/mcp",
+    "token": "demo-token",
+    "denyToken": "viewer-token"
+  },
   "evals": {
     "suite": "argus/evals/ask-payflow",
     "judgeModel": "claude-opus-5-5",

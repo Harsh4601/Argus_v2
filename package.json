@@ -20,12 +20,14 @@
     "evals:calibrate": "tsx --env-file-if-exists=.env argus/src/cli.ts evals calibrate --mode replay",
     "evals:calibrate:record": "tsx --env-file-if-exists=.env argus/src/cli.ts evals calibrate --mode record",
     "fallow": "tsx argus/src/cli.ts fallow",
+    "mcp:check": "tsx argus/src/cli.ts mcp-check",
     "readme": "tsx argus/src/cli.ts readme",
     "site": "tsx argus/src/cli.ts site",
     "screenshots": "tsx --env-file-if-exists=.env scripts/screenshots.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "effect": "^4.1.7",
     "express": "^5.2.1",
     "react": "^19.3.0",

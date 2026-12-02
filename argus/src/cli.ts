@@ -10,6 +10,7 @@ import { evalMarkdown, gateMarkdown } from "./evals/report.ts";
 import { calibrate, calibrationCassetteDir, calibrationMarkdown, loadCalibration } from "./evals/calibration.ts";
 import { runEvals, type EvalMode, type JudgeMode } from "./evals/runner.ts";
 import { loadSuite } from "./evals/schema.ts";
+import { checkMcpServer, httpTransport, mcpCheckMarkdown } from "./evals/mcp-contract.ts";
 import { Layer } from "effect";
 import { anthropicLayer } from "./llm/anthropic.ts";
 import { cassetteLayer, replayLayer } from "./llm/cassette.ts";
@@ -32,10 +33,15 @@ Usage:
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
   argus evals [--mode replay|record|live|scripted] [--k <n>] [--only <id,id>] [--model <id>] [--max-usd <n>]
-              [--judge gated|always|off] [--update-baseline]   (judge defaults to gated; always when recording)
+              [--judge gated|always|off] [--update-baseline] [--tools mcp|direct]
+                                                       (judge: gated, always when recording; tools: mcp)
                                                        Run the AI evals (golden dataset, k trials per case); exits 1
                                                        on a regression vs argus/evals/<workflow>/baseline.json
   argus evals calibrate [--mode replay|record|live]    Measure the judge's agreement with human labels
+  argus mcp-check [--url <url>] [--token <t>] [--deny-token <t>]
+                                                       Check an MCP server against the workflow contract (tools,
+                                                       schemas, annotations, input and permission enforcement),
+                                                       no model, $0. Use a test server: it probes refusals.
   argus fallow [--base <ref>]                          Score the change for agent clutter (unused files, exports,
                                                        dependencies, duplication); exits 1 below the threshold
   argus report                                         Build .argus/dashboard.html
@@ -63,6 +69,10 @@ async function main() {
       k: { type: "string" },
       model: { type: "string" },
       "max-usd": { type: "string" },
+      tools: { type: "string" },
+      url: { type: "string" },
+      token: { type: "string" },
+      "deny-token": { type: "string" },
       "update-baseline": { type: "boolean" },
       judge: { type: "string" },
     },
@@ -176,6 +186,11 @@ async function main() {
         break;
       }
 
+      // How the assistant reaches its tools (default: through PayFlow's MCP server).
+      if (values.tools) {
+        if (!["mcp", "direct"].includes(values.tools)) throw new Error("--tools must be mcp or direct");
+        process.env.ASSISTANT_TOOLS = values.tools;
+      }
       const run = await runEvals({
         suite,
         mode,
@@ -210,6 +225,25 @@ async function main() {
       for (const f of gate.failures) log("evals", `FAIL: ${f}`);
       log("evals", gate.ok ? `PASS${baseline ? " (no regression vs baseline)" : ""}` : "FAIL");
       process.exitCode = gate.ok ? 0 : 1;
+      break;
+    }
+    case "mcp-check": {
+      const suite = loadSuite(path.resolve(repo, cfg.evals.suite));
+      const url = values.url ?? cfg.mcp.url;
+      const token = values.token ?? cfg.mcp.token;
+      const denyToken = values["deny-token"] ?? cfg.mcp.denyToken;
+      const report = await checkMcpServer({
+        contract: suite.contract,
+        connect: async () => httpTransport(url, token),
+        connectDenied: denyToken ? async () => httpTransport(url, denyToken) : undefined,
+      });
+      const md = mcpCheckMarkdown(report, url);
+      fs.mkdirSync(path.join(outDir, "mcp"), { recursive: true });
+      fs.writeFileSync(path.join(outDir, "mcp", "latest.json"), JSON.stringify({ url, at: new Date().toISOString(), ...report }, null, 2));
+      fs.writeFileSync(path.join(outDir, "mcp", "latest.md"), md);
+      new EventLog(`mcp-${Date.now()}`, path.join(outDir, "events.jsonl")).emit({ type: "mcp_check", ok: report.ok, url, tools: report.tools, failed: report.checks.filter((x) => !x.pass).map((x) => x.id) });
+      console.log(`\n${md}`);
+      process.exitCode = report.ok ? 0 : 1;
       break;
     }
     case "fallow": {

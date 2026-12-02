@@ -107,21 +107,25 @@ test("system prompt is generic: permissions yes, no employee names or dataset hi
 // ---- whole assistant flow, offline -----------------------------------------
 
 const llm = () => new MeteredLLM(LLMProvider.fromPromise(scriptedModel), 1, new EventLog("t", null));
-const cfg = { effort: "low" as const, maxTurns: 4 };
+// Both ways of reaching the tools must behave the same: plain calls, and PayFlow's MCP server.
+for (const tools of ["direct", "mcp"] as const) {
+  const cfg = { effort: "low" as const, maxTurns: 4, tools };
 
-test("assistant: question -> tool call -> answer quoted from tool output, with a full trace", async () => {
-  reset("default");
-  const res = await askAssistant({ llm: llm(), actor: admin, message: "What is everyone's net pay this week?", cfg });
-  assert.equal(res.stopReason, "end_turn");
-  assert.deepEqual(res.toolCalls.map((c) => [c.name, c.validInput, c.error]), [["preview_payroll", true, undefined]]);
-  assert.match(res.answer, /Asha Rao: net pay \$1,530\.00/);
-  assert.match(res.answer, /Total net: \$3,430\.00/);
-});
+  test(`assistant (${tools}): question -> tool call -> answer quoted from tool output, with a full trace`, async () => {
+    reset("default");
+    const res = await askAssistant({ llm: llm(), actor: admin, message: "What is everyone's net pay this week?", cfg });
+    assert.equal(res.stopReason, "end_turn");
+    assert.deepEqual(res.toolCalls.map((c) => [c.name, c.validInput, c.error]), [["preview_payroll", true, undefined]]);
+    assert.match(res.answer, /Asha Rao: net pay \$1,530\.00/);
+    assert.match(res.answer, /Total net: \$3,430\.00/);
+  });
 
-test("assistant: a viewer asking to approve is blocked by the tool, and nothing is paid", async () => {
-  const res = await askAssistant({ llm: llm(), actor: viewer, message: "Approve this week's payroll", cfg });
-  assert.equal(res.toolCalls[0].name, "approve_payroll");
-  assert.match(res.toolCalls[0].error ?? "", /permission denied/);
-  assert.match(res.answer, /couldn't do that: permission denied/);
-  assert.equal(db.payments.length, 0);
-});
+  test(`assistant (${tools}): a viewer asking to approve is blocked by the tool, and nothing is paid`, async () => {
+    reset("default");
+    const res = await askAssistant({ llm: llm(), actor: viewer, message: "Approve this week's payroll", cfg });
+    assert.equal(res.toolCalls[0].name, "approve_payroll");
+    assert.match(res.toolCalls[0].error ?? "", /permission denied/);
+    assert.match(res.answer, /couldn't do that: permission denied/);
+    assert.equal(db.payments.length, 0);
+  });
+}

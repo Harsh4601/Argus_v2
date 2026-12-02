@@ -11,6 +11,7 @@ import { EventLog } from "../../../argus/src/metrics/events.ts";
 import type { Actor } from "../auth.ts";
 import { systemPrompt } from "./prompt.ts";
 import { scriptedModel } from "./scripted.ts";
+import { payflowMcpTools } from "../mcp/client.ts";
 import { makeTools } from "./tools.ts";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -24,6 +25,8 @@ interface AssistantConfig {
   maxUsdPerChat: number;
   maxTurns: number;
   cassette: CassetteMode;
+  /** mcp: the assistant is an MCP client of PayFlow's MCP server (default). direct: plain function calls. */
+  tools: "mcp" | "direct";
 }
 
 export function assistantConfig(env: NodeJS.ProcessEnv = process.env): AssistantConfig {
@@ -36,6 +39,7 @@ export function assistantConfig(env: NodeJS.ProcessEnv = process.env): Assistant
     maxUsdPerChat: Number(env.ASSISTANT_MAX_USD_PER_CHAT ?? 0.25),
     maxTurns: Number(env.ASSISTANT_MAX_TURNS ?? 6),
     cassette: (env.ARGUS_CASSETTE ?? "off") as CassetteMode,
+    tools: assistantTools(env.ASSISTANT_TOOLS),
   };
 }
 
@@ -54,20 +58,33 @@ interface AskOptions {
   actor: Actor;
   message: string;
   history?: Anthropic.Beta.BetaMessageParam[];
-  cfg: Pick<AssistantConfig, "effort" | "maxTurns">;
+  cfg: Pick<AssistantConfig, "effort" | "maxTurns" | "tools">;
 }
 
 /** One user message through the tool loop. The result carries the full trace the evals score. */
-export function askAssistant({ llm, actor, message, history = [], cfg }: AskOptions): Promise<ToolLoopResult> {
-  return llm.runTools({
-    agent: "assistant",
-    system: systemPrompt(actor),
-    prompt: [...history, { role: "user", content: message }],
-    tools: makeTools(actor),
-    maxTurns: cfg.maxTurns,
-    effort: cfg.effort,
-    maxTokens: 4000,
-  });
+export async function askAssistant({ llm, actor, message, history = [], cfg }: AskOptions): Promise<ToolLoopResult> {
+  // MCP: connect to PayFlow's MCP server as this user, list its tools, and call them over the
+  // protocol. The model sees the same tools either way; only how they are reached differs.
+  const mcp = cfg.tools === "mcp" ? await payflowMcpTools(actor) : null;
+  try {
+    return await llm.runTools({
+      agent: "assistant",
+      system: systemPrompt(actor),
+      prompt: [...history, { role: "user", content: message }],
+      tools: mcp?.tools ?? makeTools(actor),
+      maxTurns: cfg.maxTurns,
+      effort: cfg.effort,
+      maxTokens: 4000,
+    });
+  } finally {
+    await mcp?.close();
+  }
+}
+
+function assistantTools(value: string | undefined): AssistantConfig["tools"] {
+  const tools = value ?? "mcp";
+  if (tools !== "mcp" && tools !== "direct") throw new Error(`ASSISTANT_TOOLS must be mcp or direct (got ${tools})`);
+  return tools;
 }
 
 export function newAssistantLLM(cfg: AssistantConfig, runId: string, eventsFile: string | null = path.join(repoRoot, ".argus", "assistant", "events.jsonl")) {

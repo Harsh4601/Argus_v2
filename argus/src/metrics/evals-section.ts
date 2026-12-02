@@ -48,7 +48,7 @@ export function evalsSection(outDir: string, events: ArgusEvent[], baseline: Eva
   const byLayer = s.failuresByLayer as Record<string, number>;
   const history = events.filter((e) => e.type === "eval_run").slice(-15).reverse();
 
-  return `<h2>AI evals · ${esc(run.workflow)} · ${esc(run.model)} · judge ${esc(run.judgeModel ?? "off")} · ${esc(run.mode)} · k=${run.k}</h2>
+  return `<h2>AI evals · ${esc(run.workflow)} · ${esc(run.model)} · judge ${esc(run.judgeModel ?? "off")}${run.tools === "mcp" ? " · tools via MCP" : ""} · ${esc(run.mode)} · k=${run.k}</h2>
 <div class="grid">${kpis.map(([k, v, sub]) => `<div class="kpi"><span>${esc(k)}</span><b>${esc(v)}</b><span>${esc(sub)}</span></div>`).join("")}</div>
 <div class="two">
 <div><h2>Pass rate by category</h2><div class="card">${hbars(byCategory, (v) => pct(v), 1)}</div></div>

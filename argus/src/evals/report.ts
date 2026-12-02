@@ -14,7 +14,7 @@ export function evalMarkdown(r: EvalRun, baseline: EvalBaseline | null = null): 
   return [
     `# Eval run ${r.runId}: ${r.workflow}`,
     "",
-    `Mode: **${r.mode}**${replay ? " (replayed from cassettes: $0; cost and latency as recorded live)" : ""} · Model: \`${r.model}\` · Judge: ${r.judgeModel ? `\`${r.judgeModel}\` (${r.judgeMode})` : "off"} · k=${r.k} trials per case · ${s.cases} cases, ${s.trials} trials`,
+    `Mode: **${r.mode}**${replay ? " (replayed from cassettes: $0; cost and latency as recorded live)" : ""} · Model: \`${r.model}\`${r.tools ? ` · Tools: ${r.tools === "mcp" ? "via MCP" : "direct"}` : ""} · Judge: ${r.judgeModel ? `\`${r.judgeModel}\` (${r.judgeMode})` : "off"} · k=${r.k} trials per case · ${s.cases} cases, ${s.trials} trials`,
     "",
     "| Metric | Value |",
     "|---|---|",

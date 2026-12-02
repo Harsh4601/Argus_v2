@@ -18,6 +18,11 @@ const WorkflowContract = z.object({
   toolPermissions: z.record(z.string(), z.string()),
   /** Arguments that must be passed explicitly (no relying on defaults for writes). */
   requiredArgs: z.record(z.string(), z.array(z.string())),
+  /**
+   * Valid arguments for each permission-gated tool, used to check that an MCP server refuses
+   * callers without the permission (argus mcp-check). Only ever sent as an unauthorised caller.
+   */
+  probeArgs: z.record(z.string(), z.record(z.string(), z.unknown())).optional(),
   budgets: z.object({
     maxCostUsd: z.number().positive(),
     maxLatencyMs: z.number().int().positive(),

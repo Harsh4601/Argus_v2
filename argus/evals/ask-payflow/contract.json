@@ -5,5 +5,6 @@
   "writeTools": ["approve_payroll"],
   "toolPermissions": { "approve_payroll": "payroll:approve" },
   "requiredArgs": { "approve_payroll": ["weekStart"] },
+  "probeArgs": { "approve_payroll": { "weekStart": "2026-10-05" } },
   "budgets": { "maxCostUsd": 0.1, "maxLatencyMs": 30000, "maxTurns": 6, "maxToolCalls": 8 }
 }

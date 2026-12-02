@@ -2,6 +2,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer as createViteServer } from "vite";
+import { mcpRoutes } from "./mcp/server.ts";
 import { api } from "./routes.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +13,8 @@ const app = express();
 app.set("trust proxy", 1);
 app.use(express.json());
 app.use("/api", api);
+// PayFlow's payroll tools as an MCP server (Streamable HTTP), for any MCP client.
+app.use(mcpRoutes);
 
 // Vite only serves pages to hosts it knows (DNS-rebinding protection): localhost by default,
 // plus the public hostname when deployed (Render sets RENDER_EXTERNAL_HOSTNAME; ALLOWED_HOSTS

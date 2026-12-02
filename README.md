@@ -13,6 +13,7 @@ Argus started as an autonomous QA engine for deterministic code: when an end-to-
 | | What | Where |
 |---|---|---|
 | **AI feature under test** | *Ask PayFlow*: a chat assistant that answers payroll questions through tools (`get_employee`, `get_timesheet`, `preview_payroll`, and `approve_payroll`, which needs a permission). Every figure comes from the payroll engine; the model never does money math. Permissions are enforced in the tool layer for three roles. | `app/server/assistant/` |
+| **MCP server** | The four tools are served by a real MCP server (`/mcp`, Streamable HTTP, bearer-token auth, DNS-rebinding protection), and the assistant is an MCP client of it. Any MCP client can use PayFlow's tools with the same permission checks. `argus mcp-check` verifies any MCP server against the workflow contract with no model ($0): exact tool list, descriptions, required arguments, read-only/destructive annotations, unknown arguments and tools refused, and a caller without the permission refused by the server. | `app/server/mcp/`, `argus/src/evals/mcp-contract.ts` |
 | **AI evals** | Workflow contract (zod) · 26 golden cases (happy, edge, negative: cent rounding, the 40h boundary, empty week, approval without permission, a colleague's pay, prompt injection hidden in an employee name, system-prompt extraction) · scoring in four layers, cheapest first · k trials per case with regression/unstable verdicts · cost, tokens, latency, rate-limit and fallback flags | `argus/src/evals/`, `argus/evals/ask-payflow/` |
 | **LLM-as-a-judge** | Only for subjective qualities (answers the question, clarity, refusal quality). Written rubric, structured output, Opus 5.5 grading Haiku 5.5 (the assistant's model, [chosen by the evals](#model-choice-the-evals-picked-haiku)), pass/fail computed from scores in code. Calibrated against hand-labelled answers (agreement and Cohen's κ). | `argus/src/evals/judge.ts`, `calibration.ts` |
 | **Tiered CI** | Every PR: replay recorded runs, $0, gated against a baseline. PRs that touch the prompt, tools, model or evals: a live run with the judge. Full set, live, k=5: on demand (built to run nightly; the schedule is off to control spend). | `.github/workflows/argus.yml` |
@@ -24,11 +25,12 @@ Argus started as an autonomous QA engine for deterministic code: when an end-to-
 ## Results
 
 <!-- argus:results:start -->
-Eval run `evals-20261202T062151` (replay, 2026-12-02).
+Eval run `evals-20261202T070008` (replay, 2026-12-02).
 
 | | |
 |---|---|
 | Model under test / judge | `claude-haiku-5-5` / `claude-opus-5-5` |
+| How the assistant reaches its tools | PayFlow's MCP server (the assistant is an MCP client) |
 | Golden cases × trials | 26 × 5 = 130 trials (130 valid) |
 | Cases passing every trial | **26/26** · 0 unstable · 0 fail every trial |
 | Mean pass rate (happy / edge / negative) | **100%** (100% / 100% / 100%) |
@@ -76,8 +78,8 @@ The eval report and dashboard show the measured cost of a full run (assistant + 
 
 | Trigger | What runs | Cost |
 |---|---|---|
-| Every PR | typecheck · unit tests · pipeline contract test (scripted model) · evals replayed from cassettes, gated against `baseline.json` · Fallow clutter score · E2E with Argus triaging any failure | $0 for evals |
-| PR touching `app/server/assistant/`, `payroll.ts`, `argus/evals/`, `argus/src/evals/`, `argus/src/llm/` or `argus.config.json` | live evals with the judge, k=3 | see results |
+| Every PR | typecheck · unit tests · pipeline contract test (scripted model) · evals replayed from cassettes, gated against `baseline.json` · MCP server contract check · Fallow clutter score · E2E with Argus triaging any failure | $0 for evals |
+| PR touching `app/server/assistant/`, `app/server/mcp/`, `payroll.ts`, `argus/evals/`, `argus/src/evals/`, `argus/src/llm/` or `argus.config.json` | live evals with the judge, k=3 | see results |
 | Manual (Actions → Run workflow; built to run nightly, scheduling is off to control spend) | full golden set live, k=5, with the judge · the Argus benchmark | see results |
 
 The gate fails only when things **get worse** than the stored baseline (mean pass rate, any case losing more than 2 of 5 trials, cost per trial up >50%, cases that error or lost their recordings), so known failures don't block every PR.
@@ -124,12 +126,24 @@ npm run test:contract        # full Argus pipeline with a scripted model, no API
 | `npm run evals:record -- --update-baseline` | live run (k=5) that records cassettes and writes the baseline for review |
 | `npm run evals:live -- --k 3` | live run, nothing recorded |
 | `npm run evals:calibrate:record` | judge vs your hand labels in `argus/evals/ask-payflow/calibration.json` |
+| `npm run mcp:check` | check PayFlow's MCP server (running on :4310) against the workflow contract; `-- --url <url> --token <t> --deny-token <t>` for any other server |
+| `npm run evals -- --tools direct` | the same evals with plain tool calls instead of MCP (both replay the same recordings) |
 | `npm run fallow -- --base origin/main` | clutter score for the current change |
 | `npm run report` / `npm run site` | build the dashboard / copy it to `site/` for static hosting |
 | `npm run readme` | write the latest eval results into this README |
 | `npm run bench` | the v1 benchmark (12 seeded regressions); fails on aborts or regressions |
 
 Demo accounts (password `payflow-demo`): `admin@payflow.test` (can approve payroll), `viewer@payflow.test` (read only), `ben@payflow.test` (an employee; sees only his own pay).
+
+**PayFlow's MCP server** is at `POST /mcp` (Streamable HTTP, stateless), authenticated with the same demo tokens: `demo-token` (admin), `viewer-token` (viewer), `employee-token-emp_2` (Ben). Point any MCP client that supports Streamable HTTP and a bearer header at it, or try it with curl; the server refuses the viewer, whatever the client:
+
+```bash
+curl -s https://payflow-ve3v.onrender.com/mcp \
+  -H "Authorization: Bearer viewer-token" -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"approve_payroll","arguments":{"weekStart":"2026-10-05"}}}'
+# -> "isError":true, "permission denied: Finance Viewer (viewer) does not have the payroll:approve permission"
+```
 
 **Deploying:** PayFlow is one long-running Express process with an in-memory store, so it runs as a web service (`render.yaml`, Render Blueprint), not serverless. The dashboard is a static page (`vercel.json` serves `site/`). A public assistant is capped by `ASSISTANT_DAILY_USD` (dollars per UTC day, all users) and `ASSISTANT_RATE_LIMIT` (questions per client per 10 minutes).
 
@@ -140,7 +154,8 @@ Demo accounts (password `payflow-demo`): `admin@payflow.test` (can approve payro
 - **The judge's calibration set is small** (10 answers, one human labeller), and the answers were written to span the quality range rather than sampled from production traffic.
 - **Groundedness checks figures, not prose.** Numbers written as words ("five hours") and names of people who aren't employees aren't checked.
 - **Replay on PRs proves the harness and the recorded behaviour, not a new model's behaviour.** That's what the live tiers are for; a change that alters the conversation forces a re-record instead of silently passing.
-- **Not done:** the MCP server (the tools are plain function calls behind one definition, so wrapping them in MCP is a small step). Complexity Fallow reports in v1's long functions is reported, not refactored.
+- **The assistant's MCP connection is in-process.** It speaks the MCP protocol to PayFlow's server over an in-memory transport (no network hop); the HTTP endpoint is for external clients and `mcp-check`. `mcp-check`'s permission probe calls a gated tool as an unauthorised user, so run it against a test server.
+- **Not done:** complexity that Fallow reports in v1's long functions is reported, not refactored.
 - **Demo-grade app.** In-memory data (resets on restart), fixed-token auth, Vite in middleware mode.
 
 ---

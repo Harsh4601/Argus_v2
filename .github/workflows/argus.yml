@@ -30,6 +30,15 @@ jobs:
       - name: AI evals (replayed, $0)
         id: evals
         run: npm run evals
+      # The MCP server against the workflow contract: tools, schemas, annotations, input and
+      # permission enforcement. No model, $0.
+      - name: MCP server contract check
+        if: always()
+        run: |
+          ASSISTANT_PROVIDER=scripted npm run app > "$RUNNER_TEMP/payflow.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:4310/api/health > /dev/null && break; sleep 1; done
+          npm run mcp:check
+          cat .argus/mcp/latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Comment eval results on the PR
         if: always() && github.event_name == 'pull_request'
         uses: actions/github-script@v7
@@ -80,7 +89,7 @@ jobs:
         run: |
           files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
           echo "$files"
-          if echo "$files" | grep -qE '^(app/server/assistant/|app/server/payroll\.ts|argus/evals/|argus/src/evals/|argus/src/llm/|argus\.config\.json)'; then
+          if echo "$files" | grep -qE '^(app/server/assistant/|app/server/mcp/|app/server/payroll\.ts|argus/evals/|argus/src/evals/|argus/src/llm/|argus\.config\.json)'; then
             echo "live=true" >> "$GITHUB_OUTPUT"
           else
             echo "live=false" >> "$GITHUB_OUTPUT"

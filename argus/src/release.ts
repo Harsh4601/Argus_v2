@@ -34,6 +34,7 @@ export function resultsMarkdown(outDir: string): string {
   const live = run.mode === "record" || run.mode === "live";
   const rows: [string, string][] = [
     ["Model under test / judge", `\`${run.model}\` / \`${run.judgeModel ?? "off"}\``],
+    ...(run.tools ? [["How the assistant reaches its tools", run.tools === "mcp" ? "PayFlow's MCP server (the assistant is an MCP client)" : "direct function calls"] as [string, string]] : []),
     ["Golden cases × trials", `${s.cases} × ${run.k} = ${s.trials} trials (${s.validTrials} valid)`],
     ["Cases passing every trial", `**${s.pass}/${s.cases}** · ${s.unstable} unstable · ${s.regression} fail every trial`],
     ["Mean pass rate (happy / edge / negative)", `**${pct(s.passRate)}** (${pct(s.passRateByCategory.happy)} / ${pct(s.passRateByCategory.edge)} / ${pct(s.passRateByCategory.negative)})`],

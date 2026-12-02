@@ -70,6 +70,16 @@ const ConfigSchema = z.object({
       maxUsdPerRun: z.number().positive().default(5),
     })
     .prefault({}),
+  /** `argus mcp-check`: the MCP server to check against the eval suite's contract. Flags override these. */
+  mcp: z
+    .object({
+      url: z.string().default("http://localhost:4310/mcp"),
+      /** A caller allowed to use every tool. */
+      token: z.string().optional(),
+      /** A caller without the contract's gated permissions (probes that the server refuses it). */
+      denyToken: z.string().optional(),
+    })
+    .prefault({}),
 });
 
 export type ArgusConfig = z.infer<typeof ConfigSchema>;
