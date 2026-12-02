@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../api.ts";
+import { Markdown } from "../Markdown.tsx";
 
 interface ToolCall {
   name: string;
@@ -79,7 +80,13 @@ export function Assistant() {
       <ol className="chat" data-testid="assistant-messages" aria-live="polite">
         {messages.map((m, i) => (
           <li key={i} className={`bubble ${m.role}`} data-role={m.role}>
-            <div className="bubble-text">{m.text}</div>
+            {m.role === "assistant" ? (
+              <div className="bubble-text md">
+                <Markdown text={m.text} />
+              </div>
+            ) : (
+              <div className="bubble-text">{m.text}</div>
+            )}
             {m.meta && <Trace meta={m.meta} />}
           </li>
         ))}
