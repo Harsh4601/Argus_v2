@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It leads with \"Asha's net pay this week is $1,530.00\" and then explains gross, tax and net with the reason for each, which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and well ordered, with three plain bullets (Gross, Tax, Net), each figure easy to find, and no tool names or internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and was answered, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1698,
+    "outputTokens": 178,
+    "costUsd": 0.011746,
+    "latencyMs": 2833,
+    "replayed": false
+  }
+}

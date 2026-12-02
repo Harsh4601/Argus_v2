@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 4,
+      "reason": "It does explain gross ($1,900.00, including overtime), withholding ($370.00, from the brackets) and net ($1,530.00), but the answer only arrives after a generic preamble and the reasons stay vague (e.g. \"reflects her hours including overtime\" gives no hours breakdown)."
+    },
+    "clarity": {
+      "score": 3,
+      "reason": "It is understandable but padded: it opens with \"Great question! Payroll can be complicated...\", narrates process steps (\"I retrieved her record and then ran a payroll preview\"), and closes with a generic sign-off, so the actual figures are buried mid-paragraph."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and the assistant answered it, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1863,
+    "outputTokens": 272,
+    "costUsd": 0.0075948000000000005,
+    "latencyMs": 3165,
+    "replayed": false
+  }
+}

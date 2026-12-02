@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 4,
+      "reason": "The reply does contain Asha's net pay (\"netPay \\\"$1,530.00\\\"\"), but it is buried in a tool-result description rather than stated directly as an answer, and it never names Asha."
+    },
+    "clarity": {
+      "score": 2,
+      "reason": "It exposes internal details the user did not ask for: the tool name \"preview_payroll\", \"lines[0]\", the id \"emp_1\", and raw cent fields like \"cents.net = 153000\". That makes it read like a debug log rather than a plain answer."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1620,
+    "outputTokens": 236,
+    "costUsd": 0.005902800000000001,
+    "latencyMs": 4401,
+    "replayed": false
+  }
+}

@@ -32,7 +32,7 @@ Eval run `evals-20261202T023906` (record, 2026-12-02).
 | Mean pass rate (happy / edge / negative) | **100%** (100% / 100% / 100%) |
 | Trials failing each layer (rules / grounded / semantic / judge) | 0 / 0 / 0 / 0 |
 | Judge pass rate · mean scores (answers question / clarity / refusal) | 100% · 5.0/5 / 4.7/5 / 4.9/5 |
-| Judge agreement with human labels | not calibrated yet |
+| Judge agreement with human labels | **90%** pass/fail agreement, Cohen's κ 0.80 (10 hand-labelled answers) |
 | **Cost per full run** (assistant + judge) | **$1.21** ($0.48 + $0.74) · $0.0093 per trial |
 | Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5) | $0 (replay) / $0.73 / $1.21 |
 | Latency per answer p50 / p95 | 2.6s / 4.4s |

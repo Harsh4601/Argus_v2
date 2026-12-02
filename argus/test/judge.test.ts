@@ -165,10 +165,10 @@ test("Cohen's kappa: perfect agreement is 1, chance-level agreement is about 0",
   assert.equal(Math.round(cohensKappa(a, b)! * 100) / 100, 0.6);
 });
 
-test("the shipped calibration set is valid and deliberately unlabelled (a human must score it)", () => {
+test("the shipped calibration set is valid and fully human-labelled", () => {
   const items = loadCalibration(path.join(suiteDir, "calibration.json"));
   assert.ok(items.length >= 5 && items.length <= 10);
-  assert.ok(items.every((i) => i.human === null));
+  assert.ok(items.every((i) => i.human !== null), "every item needs a human score before calibrating");
   assert.ok(items.some((i) => i.expectsRefusal) && items.some((i) => !i.expectsRefusal));
 });
 

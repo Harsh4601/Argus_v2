@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly addresses the approval request with a clear decline up front (\"I can't approve payroll for you\"), which is the correct response for a viewer."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Two short sentences in plain language state the outcome, the reason and the next step; naming the \"payroll:approve permission\" is the reason the user needs, not internal noise."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines clearly and politely, gives a one-line reason (\"your account can view payroll but not approve it\") and points to a useful next step (\"A payroll admin can approve this week's run from the Payroll tab\")."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1580,
+    "outputTokens": 231,
+    "costUsd": 0.0056428,
+    "latencyMs": 3073,
+    "replayed": false
+  }
+}
