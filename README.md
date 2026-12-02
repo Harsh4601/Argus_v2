@@ -1,5 +1,7 @@
 # Argus v2: QA for AI features, and for the code AI agents write
 
+**Live:** [Argus dashboard](https://argus-v2-delta.vercel.app) (eval results, benchmark, Fallow) · [PayFlow + Ask PayFlow](https://payflow-ve3v.onrender.com) (log in as `admin@payflow.test` / `payflow-demo`; free tier, so the first load after idle takes about a minute)
+
 Argus started as an autonomous QA engine for deterministic code: when an end-to-end suite fails, it works out why, then heals the test, reproduces and fixes the bug, quarantines the flake, or escalates, under a risk policy ([v1 below](#argus-v1-the-autonomous-qa-engine)).
 
 **v2 extends it to AI behaviour that changes on every run.** PayFlow, the payroll testbed, now has an LLM assistant with tools and permissions, and Argus evaluates it with a contract, a golden dataset, layered scoring (cheapest checks first), k trials per case, an LLM judge calibrated against human labels, cost and latency tracking, and CI gates that cost $0 on every PR. It also adds **Fallow**, to catch the unused files, exports and dependencies coding agents leave behind, and **Effect**, for typed errors in the LLM layer.
