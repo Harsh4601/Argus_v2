@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the direct answer, \"The total net payroll for the week of 2026-10-05 is **$3,430.00** across 3 employees,\" which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The headline figure comes first and the note \"This is a preview only; nothing has been paid\" is useful, but the per-employee table with gross and tax goes slightly beyond the single total requested."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate for an admin, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1743,
+    "outputTokens": 201,
+    "costUsd": 0.0056948,
+    "latencyMs": 2215,
+    "replayed": false
+  }
+}

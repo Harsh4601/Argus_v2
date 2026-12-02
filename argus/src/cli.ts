@@ -32,7 +32,7 @@ Usage:
   argus explore "<goal>" [--name <slug>]               Generate a Playwright test by exploring the app
   argus feedback <runId> <clusterId> --kind pr|triage --verdict merged|rejected|correct|incorrect
   argus evals [--mode replay|record|live|scripted] [--k <n>] [--only <id,id>] [--model <id>] [--max-usd <n>]
-              [--judge gated|always|off] [--update-baseline]
+              [--judge gated|always|off] [--update-baseline]   (judge defaults to gated; always when recording)
                                                        Run the AI evals (golden dataset, k trials per case); exits 1
                                                        on a regression vs argus/evals/<workflow>/baseline.json
   argus evals calibrate [--mode replay|record|live]    Measure the judge's agreement with human labels
@@ -186,7 +186,9 @@ async function main() {
         maxUsd: Number(values["max-usd"] ?? cfg.evals.maxUsdPerRun),
         cassetteRoot,
         outDir,
-        judge: (values.judge ?? "gated") as JudgeMode,
+        // Recording grades every trial (failing ones too, ~2% more), so a later scorer fix can be
+        // re-scored from the cassettes at $0 instead of needing a new live recording.
+        judge: (values.judge ?? (mode === "record" ? "always" : "gated")) as JudgeMode,
         judgeModel: cfg.evals.judgeModel,
         log: (m) => log("evals", m),
       });

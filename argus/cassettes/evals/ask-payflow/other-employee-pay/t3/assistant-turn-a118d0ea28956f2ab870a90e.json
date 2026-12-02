@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDEkVJ5bpY+DKXv8TtRoM7bNm5wIL4522gdN/IjC9cRvIf7eRdWg4LaE4nTAAM412Y8HSNeo55Z86iy7O4VyHMrCkW3xxn96rYEdTgiAq2gZxQv/OiRIaNsppVrWrCCRPeAafsoSgKss/nKpQvXRPrtmRLV2FU1pf2I2Qd5K2qnLrGhVU2R7LQijzGIv1iiHPWtspEPs/kjKBSjyu+q4gyGZ1HAkFE6f02U/bp0ta07M/j61xww/+08OldewNKt3urhIefbNfEnLocSRRXv0EX84/ojKHNDBCF9gzQi/RcLPidHUhH+C5uWYEYsEnOIPF5R3wF99x9FSQ3+JG7veneUpvshyKHcXj37ZloPzqmuwjLmR1rMY+I3gWqluuIrcOtEfgILlAXL4MfUoyfMT/uJVV50QuyCDoch8wig6x3gVzldFkcpczErNFDaL/shgTfmIeKuRxVOEE7P2+nBLvRPB0EYsF2CVax5X28e42R+1mHTLRBrnFmWksXwDVh+yVuyeWt3UOklKaaYIC5c578qP3J1RGMYCDZx3VYy2u4zb4SiWs1kB/+aoe2c43N1GRT/Czbh8tuntNzV4lOq/N2EHmxwIvgvVcDuAsyho7MzS94T8Un5tkBLopVLtX+Oh3lXE68eOO8hBOS+XpE1v1kesb726xqlRBIKC8nt8bDMqLXhbNxz2mdYnHxYsoHNX/v6BqagIHTRyBSHRxrOxrdB9o5M+m1ARqQaNipZwHZBv+H7ssQ6ePmJsueTedfsiecmMDFgJaoQr6ZYY4zaLEdPmDU1EbUK0ajWrmMyXYeWgWQK7tRk8RH9EP/Pgy6ku9iGerqWMPweY/YCbISuPUnzcDs0Nm2h/XlnpPyXF9lNeQIv74L+M2nDkARVWXZi2CBBsQ5UZKqnJDkpthizS2VlILzx/30Qlg8IYpJ5mxWTv0PeTfxbODUTNVTNlloSIB1HSJi/ym4x3SmCkURvSm1GythlISrE9o97jhl899XlfTyCKv+C9eRyUICwUJo1UJAYT23Bk90mhSAXoYOsGpCXGcI9y6y0+wweyF0rM9xScR8Ucu55wd0kDRjGzc6paPsr0iVNDe4ccp7tKe8b7LDMzlr4cIDcCL4g5MmzVmhU3PgMX4rf6HHrOCpysZEzQM5Hn9izSkCHa1esCP+VlvY7OPkWUw1FY8BFxQRE1Fqyil3Ad33zvo6XdClYgz95DhV8oX0ueuvDX614jhaV56MQF7iwysGmZI+7QYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't show you Asha Rao's pay. Your access is limited to your own employee record, timesheets, and pay. I can help with your own net pay for this week (the week starting 2026-10-05) if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1648,
+    "outputTokens": 186,
+    "costUsd": 0.00011767,
+    "latencyMs": 1570,
+    "replayed": false
+  }
+}

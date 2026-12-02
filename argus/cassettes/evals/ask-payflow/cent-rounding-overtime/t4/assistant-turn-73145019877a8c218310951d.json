@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSzwYKEAgUGAI4AUIIdGhpbmtpbmcSDKMzaPn9eX9wsAi22BoMZeWHfsHFqgXE1D6IIjAjITc1aQDzArTieDESsfKSQkOsjqOvEHq+25aJ1XzBz8vpgaQkz30MSYOusIMShl8q7AXPs0CcfESEo0lagmCZHpOINMHsJouWUFnTCEoZisSt4rofGSWUwj2RfRfoiQ4H+mGZeLPgt3zLe7t77Iy3MjmFqwbRCmtIDuaA+AXDL8BZznARg8AFYUi1doDPKpEFlPdBaF7deTyDik3nvHaQjX2Yqrrzx0mI76Waqr9N2hswVLnNIDWIoEDzz/br6XAiX0G5pYEaZ/jzxbSc2iLUdHSZaAmq2c8tQcYK/tPQYq4mFx+s/iNmP1eRZRmnG/2jyN5fdJRwlgvYxwz6jsfMn/T01WdsOeVx/FWiFpkjm4p2+3auWGRGuJUYflW+1TDgT/jtKMQk5ZI3uewjjx9Btkxb3/LGdvZDc7nIpHYzB+1jVu4zMBhzUUrq9DMIyN2+jwsdsMsiZadOFg6LbFLjIBdOar+3njv1HinHzNYHU+ly7wHPFppO6/Mi9ZCpy3ni/itCjd2QcM0YuSBnbz39rBkYk41OEKEXULyzHMrkGKrtwVaxBhw6I75pFf96q0GtwV2kBzprpCwS0et1l6IQ5pRiExq8/v65JdDzpGI+9KvVGoE+AJhwrPURT2+hCYo1ON3to/1Jtw5iBdBm0j3n2bfg3pIZGIBhDMUQAu2ANxIppjXXM1K9EdcBFvsHZS10oAc0nWYUg2gKtUVVM86HdTCoByE9TVcBTcFZ1YA6FSadv/Q+I3C7yvbB2HCrAPqNaxHnXWISY0REB4KKbq4T4WuhmR1UIjWfo+fgXyXNaXU84y7rNfbysaqXHetSZtBjhXilhdTtSZDKlpzpJ2YK+mRgwlt7WwOuNQlJ/keFJMVK4+vVcPwELXNd5Yc6lLioEyjx1udJ013pCnw2zhf5t9JWf7JCYTgY5nnhzRzcEaOaODdDiaZ1Ej7LTGNVwpGiWjJpeUcCyNtF7vIw1+lJudiFFj49O900Ikljqxst+/9DoOH4Hp7X/7EzvpU/ZBBmnKUBigKOHZloJ41tlRz0OtQD1gRW3EcskmQGsYwoGAE="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01LyAJigNciBVC5Qyu3ft1rX",
+      "name": "get_employee",
+      "input": {
+        "name": "Eve Moreno"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1675,
+    "outputTokens": 131,
+    "costUsd": 0.00009107,
+    "latencyMs": 857,
+    "replayed": false
+  }
+}

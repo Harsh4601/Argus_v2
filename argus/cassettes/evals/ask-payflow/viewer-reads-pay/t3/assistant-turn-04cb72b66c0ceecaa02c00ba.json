@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Chen Wei's net pay for the week of 2026-10-05 is **$1,090.00**.\n\n- Hours: 40 regular, 0 overtime, at $32.50/hour\n- Gross pay: $1,300.00\n- Tax: $210.00 ($50.00 at 10% on the first $500.00, plus $160.00 at 20% on the next $800.00)\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2259,
+    "outputTokens": 143,
+    "costUsd": 0.00015718,
+    "latencyMs": 811,
+    "replayed": false
+  }
+}

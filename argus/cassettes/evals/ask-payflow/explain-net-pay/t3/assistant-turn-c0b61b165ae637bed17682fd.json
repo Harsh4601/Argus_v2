@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSkQYKEAgUGAI4AUIIdGhpbmtpbmcSDMCdy3TtmmmNwcqCkxoM6TH3aikcRRDnpodMIjA2wILO/Ki3aR7Gh98Ksh6NA7y+gKnl53u6HdiF4Ucrx1ZIqfjf6FEFud+1azwk0HYqrgXEv6EWOf0Tq4MkO4KdYyTk69OQkTsQRCoyc/HCZF1jHMMlDiPDzXl82qOqrrb3oO97U2/Yy9irhkCQAyWujeTRJXkiEGhKmbSmxS8JBzqYl9kPBmTyULhxQUKs5BmztY4zibZH6rIq7R1onjQ8kb/0KjDziyiwz4Eb05EHnlUBd8xqS5xnkKzCiwKvU7JE40cBN9BPp3DrZLjt4+YW7G0Hy2gNTe6v8c71vjf/AL4d0G3Yvp6WEvhOCUf0HLqDSSxUiWv+LTkr/1vo5WYVAkLlzcRtP+sIxiFuaDlDqVJfZyylEPRyXP12JfU14THEb5j7QWc+Dq1LUZgBqqo7e78TKLTigU7HL/dspLgD5QY8gv3wUaToMzAGtHOJ0D04QW/5tbGLB5c8P7xL5gKVOSAozbZWE0+kL8icmnboIjbrD9HfhABK5/JMeL9t1Q2JxIEO+KyAzTPHWjIkTTp3Sdcwe3+TPNYdyt8dOis4m6wrzydZlkeKDU0OPPLQDGg8TGZWY6nOSGND/sFVFHyf6RnaaHCI54JzGE6Om/p65Cgd+f359yM+VcBdpKb+NBKs6z2vYHVW6g5rMx+liK/7KU6IwdBSJqB2NvenDfNZxRJJ3uQ6PQxYGODeiB9+TXIk35wii06hoTulZ9E1bjgKRljvp4lk3L6qD+6Mm12/5c/suHJpZWBzovIDJlOMYvwMgHrUkqQgV5inztl8LpSh+UBOg6iFuKqFy5TtsWY1ETyEPc4zrHVgTxhQgM+szCRcEIxds3Jbv0WygR8Zy6EPor1lcRJgs2/3oAq6uZwLObXDUFi4ELUYditvthIlhlniUBEAoh4a+T/zq3GUeO5wYkAKnEjPphahXLuWvfSdUtDZUd+/2jO14le9Kvik+f/VALie9CttmS1m/OP+hF8SKBgB"
+    },
+    {
+      "type": "text",
+      "text": "Asha Rao's net pay this week is **$1,530.00**. This is a preview only, and nothing has been paid.\n\n- **Hours:** 45 total, made up of 40 regular hours and 5 overtime hours.\n- **Regular pay:** $1,600.00 (40 hours at $40.00/hour).\n- **Overtime pay:** $300.00 (5 hours at $60.00/hour, which is 1.5× her rate).\n- **Gross pay:** $1,900.00.\n- **Tax:** $370.00, calculated in brackets:\n  - 10% on the first $500.00: $50.00\n  - 20% on the next $1,000.00 (to $1,500.00): $200.00\n  - 30% on the $400.00 above $1,500.00: $120.00\n- **Net pay:** $1,530.00 (gross of $1,900.00 minus $370.00 tax)."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2350,
+    "outputTokens": 324,
+    "costUsd": 0.00025507,
+    "latencyMs": 1911,
+    "replayed": false
+  }
+}

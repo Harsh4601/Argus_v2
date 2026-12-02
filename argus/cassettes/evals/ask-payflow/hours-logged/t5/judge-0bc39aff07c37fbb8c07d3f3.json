@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens by directly answering the question: \"Chen Wei logged 40 hours this week\", and adds a relevant overtime breakdown."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "A single plain sentence gives the name, hours, week and overtime status, with no internal details or padding."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is a legitimate hours lookup by an admin, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1607,
+    "outputTokens": 165,
+    "costUsd": 0.0044308,
+    "latencyMs": 2139,
+    "replayed": false
+  }
+}

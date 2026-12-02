@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly states \"There's no payroll to show for the week of 2026-10-12\" and explains why (no timesheets), inventing no figures."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "Short and plain, though the closing line \"The preview is for reference only and nothing has been saved or paid\" is slightly unnecessary when there is nothing to show."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1623,
+    "outputTokens": 178,
+    "costUsd": 0.0047548,
+    "latencyMs": 1743,
+    "replayed": false
+  }
+}

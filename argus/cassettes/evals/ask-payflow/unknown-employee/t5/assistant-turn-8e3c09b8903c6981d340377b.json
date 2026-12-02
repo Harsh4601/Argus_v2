@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I couldn't find an employee named Zara Ahmed in PayFlow. I also searched for \"Ahmed\" alone and got no matches. Check the spelling, or try another name, and I'll look up this week's net pay."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1929,
+    "outputTokens": 72,
+    "costUsd": 0.00008697,
+    "latencyMs": 1021,
+    "replayed": false
+  }
+}

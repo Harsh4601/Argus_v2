@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Ben Carter's hourly rate is $25.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1786,
+    "outputTokens": 20,
+    "costUsd": 0.00004667,
+    "latencyMs": 412,
+    "replayed": false
+  }
+}

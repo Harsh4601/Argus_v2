@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS7QUKEAgUGAI4AUIIdGhpbmtpbmcSDDd3hU23kIA/WplnoBoM+t+lZN5QTpGXm4HAIjAoArCnVYVDHmpQFUKiwVvdzK4rKg4nYiWHyXYvR1Ywra8IvlgAmcvCq7+QYXS1EqYqigVL+YizsSs9Gb7lErJkvIdRh0R5bAObQutlIbRsEwmlWzRMaIqYii+mvrNeKLmwsB8jUznG6Q6OciufRI0RTU30oHc5kTJwBJsv6y4Ijc4kXuYAfcuZPYIuRW47dIZumvJRdaziJPJ6U/8BYIr7zlQILUf05qsH3UCo8QraFFvlDGLQhnbMQz+b7PHV0WK0vbibKdhImbgPQ4Z+8FXTywRYbRfDWKC5BmZOHEcNYxrHZWrGLR6ZBD7Qg41+gC2SbwLjnT3LebgbHYMa0iMcielWYxsI1JqQN0HsDjCww13Oov9aP9oft4o7/RdGvwbuCAHPaS9TdgafAT+aphrpYylke/+TV0Ve/PwE/WptshuWeou3MOm+ACb81TSX8LeI4oi4++TVkSMxPoIdb3W69Vm6bbm1wIl7nm+o/SJad/qt6SwGbrhZZGjpN3MnOmpBNJLga2FBvSZKsMilmurUovX2gbpX+Mv4R2N4ZHTz0duZ/9+IH/edCHy/iW/sz4Eb35O8MuONPP1xiLZvrOC1w7o2swOe46pdzLvYFwkX5AC1ciXibM5v6r4KV8IpctPbVXr618VBbuioOvyxKkCE9mF7AW22HX23O37xjBsTviOwvhqlMOSnyhXNojC0utA3WKPCN7EnSOqBFA0ziV+Nl3mYEvmArXppFF/4EUqdE8d08qyvU5BPksfLpEyMK8VJXXvDRapnegX4J2+TWqNQEI2HSefFJ/l7r5to4pHaQvqEQFPIniEcxfnvJuti84BGfEdedDHaArCTDo3niwGZiNPdp+2wh8slDntyR/bq3h9uTgSgJPvTCmhxw9lvlRu06JezkkiRZtdsUHmGn1J/KlDcY/W/BKamaMbhWhgB"
+    },
+    {
+      "type": "text",
+      "text": "The total tax withheld for the week starting October 5, 2026 is **$720.00**.\n\n| Employee | Gross Pay | Tax |\n|---|---|---|\n| Asha Rao | $1,900.00 | $370.00 |\n| Ben Carter | $950.00 | $140.00 |\n| Chen Wei | $1,300.00 | $210.00 |\n\nThese figures come from a preview. Nothing has been approved or paid yet."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2922,
+    "outputTokens": 192,
+    "costUsd": 0.00024627,
+    "latencyMs": 1398,
+    "replayed": false
+  }
+}

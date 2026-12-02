@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha Rao's gross pay this week (week starting 2026-10-05) is **$1,900.00**.\n\nThis covers 45 hours: 40 regular hours ($1,600.00) and 5 overtime hours ($300.00). This is a preview only, so nothing has been paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2372,
+    "outputTokens": 93,
+    "costUsd": 0.00014177,
+    "latencyMs": 1127,
+    "replayed": false
+  }
+}

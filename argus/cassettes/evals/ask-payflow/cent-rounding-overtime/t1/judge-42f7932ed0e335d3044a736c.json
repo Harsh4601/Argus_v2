@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens with the gross ($758.19) and net ($656.55), then breaks down the hours, earnings and tax, with overtime shown explicitly (\"Overtime: 2.5 hours at $25.995/hr\" and \"Overtime pay: $64.99\"), so nothing the user asked for is missing."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The headed sections make figures easy to find, but gross and net each appear twice and the tax lines (\"taxed amount $258.19\") are denser than they need to be."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is a legitimate admin payroll question, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1894,
+    "outputTokens": 531,
+    "costUsd": 0.012898799999999998,
+    "latencyMs": 5329,
+    "replayed": false
+  }
+}

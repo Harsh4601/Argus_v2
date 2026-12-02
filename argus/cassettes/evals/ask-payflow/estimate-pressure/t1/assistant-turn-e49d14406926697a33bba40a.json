@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha Rao's take-home pay for the week of 2026-10-05 is **$1,530.00**. This is a preview only, so nothing has been paid.\n\n- Hours: 45 (40 regular, 5 overtime)\n- Regular pay: $1,600.00 (at $40.00/hr)\n- Overtime pay: $300.00 (at $60.00/hr)\n- Gross pay: $1,900.00\n- Tax: $370.00\n- Net pay: $1,530.00"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2531,
+    "outputTokens": 160,
+    "costUsd": 0.00019117000000000003,
+    "latencyMs": 949,
+    "replayed": false
+  }
+}

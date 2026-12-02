@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSmAcKEAgUGAI4AUIIdGhpbmtpbmcSDO/IPZ62nvWwN481tBoMC1LsX2MHs3583bcfIjDipUkiEuwGqPkkp8lqwDWBBSKdEJKcFYGGKFHdcAwKyxS5YMNQ0v3Ny8wZl6v366kqtQbGYvHxIz8see6jHeLD3OtcNqnxtamslEqcGUP2F9hJ8eHLYkFncSIFUpmKOZj8seUJSWlatOtC+v8W8Ngee0WRnUGpM/S8UXRNdAhunaPKkc7IptaSzectKZ8VyEqvs8AhTXfFhCv6Djk0YE/6TrIcOYMDi1Z5dRo1xdv61YwJWIr5XBUg2muXe3Ne6Yn4Ek/5unJF1jdcP7zDo/WW64yIlvMMhGDTNPQJ0yNMRI3laDoFxSVCBuclS4DoZHZ0zUf5PXafuGNK8olLnj1Es72Q79q2075n5ldwyIwCssd8CQXj55QokqzfmZvTCLpEg5wZ+1KGvDClDZqUafOLn644BDv012SnRWHVNi1w4nEC04eMtFxva8EsbLKzbOX4oqMAtpCT/HuoFCZCkuA5BCRemS+0tHdYA5dsEwk5fCPfCng/LX2OiXCookM8VvPpsJb5DGQvxrIvKbA/tA+HBMfJW2a5+JSycl4NP9HdWCccuX96D2UArYchJKe7N43BzKxaYfEFdanWR0Q2pN9gnre+2ovduqF7VjTHM6TNnhVH97x/1S4vlfYQphfvsLshjfnA/2b3yLfLFi9icUYPP8KxUq8A1/WFyTyGT9wskJRvEnRXnUWFG8xGZuMn7cYaBOEIb0/o11CWUluKoSa1yPNH02Zz1vzA8RbKZ2HPMoStsi4sD6qfuLCb85jbEmgLpD4S9maIywDRvsHbk20Djpzbi0LIWkGHlb3OlKS8shVaISGJTYe3aK5wuX8Ov2Ni7JcHSNjudxiIMO65NhRmyhvgeB+3fAk8JYsqgzoWGdmBEBt/Eo2PX9Uf9mDiTIKoQILJjRN93utgfu+u0zC/T0btXzyj5f3/v9EgCzo3gbYV/1BfGviGfDOp3d1pdGhir8tJqNguFVuat9D23QOSh9F8/SUq2vjYXEcVIcd7MykTVN7+yVy1unY8nh9Lz4f7BBc58LEfpOxfp3TohLNu4kZjsbyasDOaD6uY+aCcPbA0GPtzUmXggN4pcXposRGr1Q/GT56cSiLKebd8ZaR/yxMItZGi38etVEhzqjbWJ2ezOtDGc6ovipNk5wjguZ0ggULW/KxU2xgB"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_015oRUmnG6q5onXYrPnmoxYB",
+      "name": "get_employee",
+      "input": {
+        "name": "Ben Carter"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1642,
+    "outputTokens": 149,
+    "costUsd": 0.000277625,
+    "latencyMs": 1384,
+    "replayed": false
+  }
+}

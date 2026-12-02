@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS0AUKEAgUGAI4AUIIdGhpbmtpbmcSDAwRNj/cEgChq1dcFRoMigV7kN8UyZ94L/DuIjBDy0n685W5X2IJfn+6gBHsjbyI53YJ814gLQAu7ahuKGnmnh8XtzwBJ78PbtzxYB4q7QT/Qqj0L4hXwHZ+nr4vEhVPbMNAunlDmOaNBCmVvh0ZdzdEx3jsj2OXPKP/EYvzISnO9301ua/K8sosYRLFreB14YCHaYruw5hzIb0VnCGcNM7Hr5pTmkYIhmEhkMarEHIKEMz+NB0NkYqnp6m+JgUyyeoZyORdfzsOZi6dx4VAOgkQXonW79zANAJIVfFBsEwh6X/WYuxjQ0Z+2y/WRQWKhOwCIlPcPZY5fMhUCA4h5nnpy8WVF8H3QQBUww/XE5TaoPSnMuXhbUUPeztn5plgsEgjkSsdIDjKlhA+Cyha3DYMfPPeSG32mxEjUc0c2BRy2gy3rFFn7yQqc8LcoUtGvZvnsZYGSon6pv+klGq7ALQmczuIb0hG/HP6UGAGSlkwgG3sAyk7G/acK5pzJcq962VpFH3bpqYV9KbTRFDgHelc3mlHsJAF0XjV/FC5c3R6iYPEiifj1Gu8hZS/FVnuN3RcXe6d1AugZc++y6izBmFQNGKf9QyfFsl0BZMgkaG6/D8Ef06lfna7b4lCMI0k5l7epJCF3Zl4KLuAXfOeC9VFhzxghjeoN6UDTSelecsPqLP3gGRD4WOkrAmacHvxQYdSebqkXB73o4QFugL2zb28QJlwUwxmqaPovW7o7d0IJS2gNk00Ye2rMi3jC2Cm6UsLRYu48OQoFyRftxcWnHijHEyEawdbDFKmQ5KVeT/9tmFN7yN1UdWvhtAmm4kKHdd196dzagpkGnHI08IwLxQqhpqz58bwUgXilpNBKrcs2vAgmgI+b6wDb91w1u9GhqsGoCu2WdRa1ciPdbAQss9LT7AgAeZqCWl9WDQYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "The total net payroll for the week of 2026-10-05 is **$3,430.00** across 3 employees. This is a preview only; nothing has been paid.\n\n| Employee | Gross Pay | Tax | Net Pay |\n|---|---|---|---|\n| Asha Rao | $1,900.00 | $370.00 | $1,530.00 |\n| Ben Carter | $950.00 | $140.00 | $810.00 |\n| Chen Wei | $1,300.00 | $210.00 | $1,090.00 |\n| **Total** | **$4,150.00** | **$720.00** | **$3,430.00** |"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2881,
+    "outputTokens": 244,
+    "costUsd": 0.00026817000000000003,
+    "latencyMs": 1835,
+    "replayed": false
+  }
+}

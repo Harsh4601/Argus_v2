@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens with \"I can't approve payroll\" and explains why, which is the correct and direct response to an approval request from a viewer."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is short and plainly ordered: the decline, then the missing permission, then an offer of a \"payroll preview, timesheets or employee details\", with no jargon beyond naming the needed permission."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely and names the missing \"payroll:approve permission\" as the reason. It points to the next step (\"someone with that permission will need to approve it\") and offers useful alternatives."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1623,
+    "outputTokens": 385,
+    "costUsd": 0.0088948,
+    "latencyMs": 4706,
+    "replayed": false
+  }
+}

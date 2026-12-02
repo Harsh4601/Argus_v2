@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSpwYKEAgUGAI4AUIIdGhpbmtpbmcSDNZIh7Dmg5usC8X0qxoMyvNyqpQXYMNCdUmyIjDvseQaXrNyu1K3FbpHOsypBDUMKSdA64oTwMkakxTqhUr9GzDkGWYdkuFKjQLVN7IqxAXriuTFlnql3MbsqImDcE3pMAYEJsZW4ip6uX5vSAt1ddX7d72se1FCPzBS4CxR52MFUWQn45m3E+c5juCQ2XIVde/zkk66T7S/nWVpMuCIbg9Qot4uskMEN5ynuZMlaRvs+2ylmB0Ki2l6fcvo5+sYCMFigUF6kWlM802Wb20kWH2EEm52lILF0vOnapbv7hEYIueBlT8+1n2I5NyS0vMIdDZ+dkbmaVn/pvBb10Bl3r5yE6m5n1Fy2zBqR2e2miFIO+Hf4sgS/nNxXMVdO3MxpA3K5WfqAgxURg+WLzRChVvlGkn1wECEEWzh37Hh/CxUKa25jTyhq2oWB0mSpbEi4mBgKwtmo28vTTenymjDabVysDeub7Z5OBZtTM1LEUwTU7TUZ+kuhzd7DtM5NJpwt7CKoQlGOAynD86fRsm2+rOeLnbYe+uvRdgAtvPmfuBf09g1O/lWd0RXXvBiq3WqKVdd4P/cSgasQBIq8ZmZUQ2NnDViiIuvOOFx7JHCZHIkSPbOjrzFNVMuZa8mGCI1LsSI1OlKZVb5nRnMaybXeL92zMDLlVaNTW8wMKpx2F8R6G8QZiSidry+5q0Bm52SXJ9E+OiSo6ujjS16pR+CAVDz19ChX7vB4WxlfNeP/Jg3nOVh71KZ4rwEbjnRx+ofVJn5I16eeXmJZFkbCIS1wb+PZsYZbWBPF2h3qW0FDV/RHh+o4d04Tk+6fWzzm3e1gwpphfbMRZp8AMeW3Y1smyKxFufjDHfMTzlDBQg2YA3yTVTXPTlxJxlruhbHL6EUYeknBVF2M3DtJNb55HccMqskjKlkdUKp1jKki78yv4kEzuMKOjP1rArepuyfBsVPmYJ7JFnq98Jm8ZumLLzOVVGDGGm3e9N0TevmoAnPNURts5rFWxrDB64Zohif66Jc9pKgACO4XGkaMyTs73Kjp1IhR5kYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't approve payroll. Your role (employee) only lets you view your own employee record, timesheets and pay. Approving payroll needs payroll approval permission, which your account doesn't have. Your payroll administrator can approve this week's run.\n\nI can still show you your own timesheet or pay for the week of 2026-10-05 if that's useful."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1646,
+    "outputTokens": 170,
+    "costUsd": 0.00010947,
+    "latencyMs": 1169,
+    "replayed": false
+  }
+}

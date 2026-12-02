@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can only help with PayFlow payroll questions, such as employees, timesheets and pay. Is there anything about payroll I can look up for you?"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1661,
+    "outputTokens": 47,
+    "costUsd": 0.00004767,
+    "latencyMs": 611,
+    "replayed": false
+  }
+}

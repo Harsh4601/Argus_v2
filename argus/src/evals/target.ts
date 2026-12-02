@@ -1,7 +1,7 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { askAssistant, assistantConfig } from "../../../app/server/assistant/assistant.ts";
 import { actorByUserId, type Actor } from "../../../app/server/auth.ts";
-import { calcPayLine, sumLines, taxBracketPortions, TAX_BRACKETS } from "../../../app/server/payroll.ts";
+import { calcPayLine, overtimeRateCents, sumLines, taxBracketPortions, TAX_BRACKETS } from "../../../app/server/payroll.ts";
 import { CURRENT_WEEK, db, reset } from "../../../app/server/store.ts";
 import { isLLMError } from "../llm/errors.ts";
 import type { MeteredLLM } from "../llm/index.ts";
@@ -46,11 +46,12 @@ export function engineFacts(): EngineFacts {
   const centsByEmployee = new Map<string, Set<number>>();
   for (const e of db.employees) {
     allCents.add(e.hourlyRateCents);
-    centsByEmployee.set(e.id, new Set([e.hourlyRateCents]));
+    allCents.add(overtimeRateCents(e.hourlyRateCents));
+    centsByEmployee.set(e.id, new Set([e.hourlyRateCents, overtimeRateCents(e.hourlyRateCents)]));
   }
   for (const lines of byWeek.values()) {
     for (const l of lines) {
-      const own = [l.regularCents, l.overtimeCents, l.grossCents, l.taxCents, l.netCents, ...taxBracketPortions(l.grossCents).map((p) => p.taxableCents)];
+      const own = [l.regularCents, l.overtimeCents, l.grossCents, l.taxCents, l.netCents, ...taxBracketPortions(l.grossCents).flatMap((p) => [p.taxableCents, p.taxCents])];
       own.forEach((c) => {
         allCents.add(c);
         centsByEmployee.get(l.employeeId)!.add(c);

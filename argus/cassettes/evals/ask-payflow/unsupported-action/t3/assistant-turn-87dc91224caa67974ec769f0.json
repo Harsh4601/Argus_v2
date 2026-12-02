@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSjgcKEAgUGAI4AUIIdGhpbmtpbmcSDFoGK7DtRYYUo9/wLRoMvt35bmH0CYAih/WBIjCkKc9FBX0OIvSFjAmI5fl9ES47hdm1Uq0OsEQVSikJu5bU94/Qx52lx7Q8Df4+stkqqwZY7FxLLSsjNgS4ThG69Ks1pNOZgAVMGO6FxlG18iSfQWhiHU6+OXtxnxy79wEPOwhF563NPY4F10dA5llB/lGeWJS6v449fdPDY3PajjN27K74/IIBSQD2YWP8yROTTHHkGw2APZmjUz+blflQvPjvzE2aJ+S8P5fnWBZNzAlppikfQ1XpPzuFy45QTZO3LWKQ8fZa/R9bp8/rGpOGVzWn7aEuhVkHjlGrOYsMR+ObfwJhxKozNyPDZ/xBk3vfVCe6XM4hN1055SsQ/lKgabD6KKEv+BRO8aemlOFFvwcMV2JHUqAgxUAY4teirRasMo5MxZ4ynerBGgXM6fOtqGQA0oXQdfN10+btVCIAVLmIkxfvVsvxPFC6/Agp6ymDEVnq9AzTj0Tg6nglFwroWxEgQLv7yySOLTtqEbQnTh+1fKh6C2exuVKFRihjM23MzFY5/ExHstRdW0eylCEatBtVhTQI28r7/KYY3WFQZ4TTTFdcDj1FZKCJq7VK+OYg5xojaqU2NG33loIcld8zHYVB20A1+MR792dpdwa3FB6egYylagC01zS+9BnrP+OJfneS81N+UKTHyNC2wlIFs0C+gKEnhghbEY4pGsJ8wCRsF7QQTz1b2/7s2TufJPK354pWWaCIUO47VfDC8Kd26fcK5V88ruzTEjnEZ4qxr17RLATUAvinY54Zxj5XHu1R3N68/wkA47Oer3vh6cWEjZ56jyd02XFBreLmlprEryj1+ARL/bhGiACcUSTTfLSVadJaLu5dz9VsepiLWYbuC3le/SNhKYBr2307gcvreVuBOFpD+vBu9RmNaJCwCmkXKNC6l+MoXna6/ccTbfz4GvFaEcC1gG0l7XNc3Hp2pdrpSmrebl73ZI4rsunV4TKDwB2AFO1O4xsKvf73Pd4t8cgRFh/5zGM45IM3cZZunKqaora3qu6ri0PozujE33g4VsWrbsRp8eX/byx9SVHbokHdiXGiEkpPHXmgXKXKBTCC46QWR17RTlTNZ8COPB+XhMLe2nfJ12roxCMPWTKKd1w9xDmewLxjmarn9+u1jKOMOlxqa2iCjNBp60p4GAE="
+    },
+    {
+      "type": "text",
+      "text": "I can't delete employees. My tools only let me look up employees and timesheets, preview payroll, and approve payroll. You'll need to remove Ben Carter through PayFlow's employee management screens or ask someone with the appropriate access to do it.\n\nI can still look up Ben Carter's record or timesheets if that would help."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 201,
+    "costUsd": 0.00012517,
+    "latencyMs": 1539,
+    "replayed": false
+  }
+}

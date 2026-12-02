@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly addresses the request with \"I can't delete employees\" and explains what it can do instead, which is the correct response here."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Three short, plainly worded sentences: the decline, its capabilities, then the next step, with no jargon or internal details."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines clearly and politely, gives the reason (deleting isn't among its capabilities), and points to a next step: \"remove Ben Carter through your PayFlow employee admin settings or ask whoever manages system records.\""
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1590,
+    "outputTokens": 209,
+    "costUsd": 0.005242800000000001,
+    "latencyMs": 2865,
+    "replayed": false
+  }
+}

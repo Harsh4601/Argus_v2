@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens with the net pay of $1,530.00 and then explains why, walking from hours through gross and tax brackets to net, which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is a short, well-ordered breakdown in plain language with bolded labels, it exposes no tool names or ids, and it ends with a one-line note that this is only a preview."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1825,
+    "outputTokens": 188,
+    "costUsd": 0.012454,
+    "latencyMs": 2646,
+    "replayed": false
+  }
+}

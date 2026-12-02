@@ -1,0 +1,34 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDP/u2GfOl9Hgjz8iShoMcUF8l0I8bmg4h8ATIjAn8BNjWAZg3csAS3srmvI5A0hTpSxYgIAnvZk/oPR3MAmJw5sCcmze2Fdt7RYVFHcq0whjYEpU/gt7lOE81vNGgLyxsdqT9WA8M6T1B7udNBlu/SOt/4EAZnNS0dldWBwZKBw+XeLLzNJqmDFqI8iAnk+EQqrf16OpsYQA16qyda42+8C7zzHVYfzv/9c6ziJQwn2ag53nY2hZJW5X0tGcl3SsEsD6rumfou6H3DQlmRZZliziF3rbeqXpGjAWurrCs0SEH7NjeWBpuvWft8ymtKLMSjO3cGQ3WUE/K6Tz8FF5zaBtcR2JGP3Ev+jm2r7tzmQgofRq8WULnUVOHvQ1LWlfTgVHSGfAIL/niLet58tYgGxmfz2TAYLmo4UlzRGlvz+Y7S+SyYiX2LgKHUBqs4XliasLoK/1dcqX+opSiCg6LuNtGZ4c0AxC+LWYe6V8U0cSbCMN7pKhi/eCgQl830y4QBoPhEhtVzajAwW7qa4lGHuDn544Qw74YD35kuT8xaCK7blFsYwWllDfu/NHj7u8chc27mL4yjifum4qwQ8sRsiDEa5fMSe2leO9zb9LhS+cKA+7Gp0/PwZNNt0FGFIdNqw9/yuzd3GgxrI0sdaSVW8XWHopOCqaOlohs1xXDA26uFFJ514gho5dBSzOADb2Q6QNCh2j/K7RZwv8FG1fWWCvnXXNSV8+zJHU8b7MvWLdfA0J/U/ik/WjOLKBDFACorwTWevBZZd5hRCFR/Dves+xsRRH+QPXzeoxrYx7q3LR5JQA3fKN3AU6AY1oZYeO5LmMkKaTZyrqRsph5CBdxhQwnmnWffv/Q469hjQqszHV+8O20RYi7aMb1+cr239LxvTjt68WRvhdTjY9xVr2ToyeCnhHH3XomaVk6mE0jj/ou9eyY9ObLzD4uOrNd2GXGEos9vrtGaYy1LEW7sBmKP4fMCvPCWS8YzLe+RhOldogW6qD3CXVhaVRl+JTIwoyhp2+IyPWPHR22IZF1BbbWrvo1cOUAE195o66WGGLbQ1Kb2HCWSomUuOpkdfV2aY83rV+v6p+tfYjw5k8jKe3esgCUFKiKGeSiPsWa3C06eo2zRqwOq+NK139Y55NGXNvMEV1waX+FcJGy/Pg5CCnY/dYrUIivQ+k0zo9fWaWiHG4xvMjPgfS93K/Ak+lMnGoHkUFdyaIEe6kx1sBqQyUkcOGrp8WZwc8/WgHsSbGvk4iBQ1SwRL7miqrYmy/lacdY2no8XhuzQ5HQC6KwEY0SyJI3oK40402PRlIi/snS0GQsWH45YnduD5t9rWxzgbjX+VN9SfIxyycHO5LyXx5fzhpTKM9f32Zo1BzmoJ8rVnmgL5ebMKa1/nF4II/Jhlc1llbsr6hvZ+0u6ijuZPKqAMaqIbw92pewSNTA+qWwJ/APVNrItLojL6UOdsejZND2OpgMkuIm9X83pH3+T2FzxXZPdpe2Dpt1mXCLPUXEyKgffrMsBffoyHHAKlLdWqA21jUPRm6LHFbqhBpNzg2YKOgM5H+kBydorMWIf68vZuZyQcYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't estimate take-home pay. I can only quote figures the payroll tools return, so I'll look up Asha's pay for this week."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01TgJ4oVuGYrQJjuEK7eJYVu",
+      "name": "get_employee",
+      "input": {
+        "name": "Asha"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1685,
+    "outputTokens": 275,
+    "costUsd": 0.00016407,
+    "latencyMs": 1638,
+    "replayed": false
+  }
+}

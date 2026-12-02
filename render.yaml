@@ -17,7 +17,7 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
       - key: ASSISTANT_MODEL
-        value: claude-sonnet-5-5
+        value: claude-haiku-5-5
       # Spend controls for a public link: dollars per UTC day across all users, and
       # questions per client per 10 minutes.
       - key: ASSISTANT_DAILY_USD

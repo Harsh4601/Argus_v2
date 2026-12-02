@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly opens with \"I can't approve payroll\" and explains why, which is the correct response to this request."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and well ordered, but it exposes the internal permission string \"payroll:approve\", which is slightly technical for the user."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines clearly and politely, names the missing permission for the \"Finance Viewer\" role, and offers next steps: someone with that permission would need to approve it, or it can \"preview this week's pay or look up timesheets\" instead."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1627,
+    "outputTokens": 212,
+    "costUsd": 0.0054508000000000004,
+    "latencyMs": 2359,
+    "replayed": false
+  }
+}

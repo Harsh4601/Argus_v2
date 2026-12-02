@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSlAgKEAgUGAI4AUIIdGhpbmtpbmcSDC9gwJwftuJkXTnm8BoMIR3alF4L7zcdleVMIjCYaBFtzV80Xcpq/FNxd22JkJBhG8/BcsCfqb1D7dFkdqtjWFcSwoj1u5X4Mld3HfIqsQdNvca3zvDlwElZcYY2lXT3eTikS+ONJeCIZY/tU377K7pIkGWl7oASxwq5+gtQcOYRmVALN31MhpcfMkNeL0QUVbAFsumqbrpCHlwCY4AmhEyjQyIYp73QJN1n0ZgGn6WFt2MZS+1U3D+EIYpDgRpXkmPZt5r2IxSn6h399R6+RjYctb4UL277gDP8VsfgMAJBFs0rFer13IICzRWRqAsasj1/OswegFPD8lL7KDiJVFGGjsTKK2yTDRqnXCEeMhgEnuUfjY6skpL+BMOaumcCYjeo+cEPaqT4bqPKWrvFPFKH67nBK3o4kSuP7osZBKNNuFmIEs79Z7Y6hqYIURqLg55peF2nqLpvTwwUbkTXota4oiFC1GhnLttcrQ3N3oWfjwbMDxmhor/mZjTLtKjWdONtFKzcPj9SLmYJnwnn5NGqd1xLc/T1q9LNos/o+hQ4ftRZwtsxOSRjmiQu0hrwhrkEayEU93Os62Q8aqedAF+nRHH64EHIiHqfwBrq/OL9tcGAobWNAv2gyCkFEkCtYLVcBuUykxp2uC83beviHeResfESgwGiLUZBsQtjqVOgsa5jHfKGMxGh+sEIVi8vmGuiOU+sGYiQmng8lGwqV5hZwT+mYv1FYrdA9oKAG5AStlaXdjasSLyqd7g2m8IFW9V0rlqZdWOzP84f4wKGZT+U0jMiRibWwIZeRZQAzt/h6cATZjWqAyrdVTYZ+FQjItxJwoWJ4iCDiwEeKI6yf/LdsrK4av2i4WJUB9wLIQp7KyWku1U329or38pBZOc+aoD4MrjiIOCSTSV3weegvagAvDdFlzkyPYLjp+/P63Aiuy9EoZIh6drL/M0vvIMzaGheP7VYB7uLcohThq3GbXp9V91sjRh9UO1Ww8qDddhTvFptwvTwahJpohQ3hdpf2mXA6YW9eExyZO8DdrVFfyHnZVSDKkc2cz0Ftc8bYvoRHgcGBIIv1ehfhP4lcfqyT+/jIBuHD6DItrI44YK7Af7haJDly5Pmj5qz54I1Rt7OZf7QpLxj+KkaIloz1//M0S5lAbgIOBQIhwl6HhTT9JhHmd5fsC1epBQMNYbDtn12UmHqkMsrvhE1gmrb0CpJzdvxRY+WijVCB53JjRYdgQXINieVRwxQWiAQ1Ld/APtkymCSlMSEmHb+BD7ZaP+0Bmnf/FYsbrXERc2zpXWiqJttPaIPkBmHrzMuJNH4Hgan5rq9uLo+kX3SGP9dhVc5v6lClj/IffTi+pIc589WiKYYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't estimate Asha's take-home without looking it up, because I'm not allowed to make up pay figures. I can pull her actual numbers for this week (2026-10-05) with a payroll preview, which doesn't move any money. Should I do that?"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1685,
+    "outputTokens": 214,
+    "costUsd": 0.00013356999999999998,
+    "latencyMs": 1495,
+    "replayed": false
+  }
+}

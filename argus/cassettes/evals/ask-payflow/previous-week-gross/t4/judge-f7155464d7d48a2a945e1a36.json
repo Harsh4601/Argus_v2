@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The first sentence directly states Asha Rao's gross pay for the week of 2026-09-28 as \"$1,600.00\", using the requested week rather than the current one."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is clear and leads with the bolded figure, but the follow-up breakdown (regular pay, tax, net pay, preview note) is a little more than the user asked for, and \"Her regular pay was $1,600.00\" repeats the gross figure."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1703,
+    "outputTokens": 213,
+    "costUsd": 0.0057748,
+    "latencyMs": 2148,
+    "replayed": false
+  }
+}

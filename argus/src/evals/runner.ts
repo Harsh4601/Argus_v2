@@ -263,7 +263,7 @@ export function aggregateCase(c: EvalCase, trials: TrialResult[]): CaseResult {
     toolPathConsistency: valid.length ? modal / valid.length : null,
     failingChecks,
     costPerTrialUsd: trials.length ? trials.reduce((n, t) => n + t.costUsd + (t.judge?.costUsd ?? 0), 0) / trials.length : 0,
-    latencyP50Ms: pctl(valid.filter((t) => !t.flags.includes("replayed")).map((t) => t.latencyMs), 50),
+    latencyP50Ms: pctl(valid.map((t) => t.latencyMs), 50),
     trials,
   };
 }
@@ -280,7 +280,6 @@ const pctl = (xs: number[], p: number) => {
 export function summarizeCases(cases: CaseResult[]) {
   const trials = cases.flatMap((c) => c.trials);
   const valid = trials.filter((t) => t.status === "valid");
-  const live = valid.filter((t) => !t.flags.includes("replayed"));
   const count = (v: Verdict) => cases.filter((c) => c.verdict === v).length;
   const scored = cases.filter((c) => c.passRate !== null);
   const totalCost = trials.reduce((n, t) => n + t.costUsd, 0);
@@ -336,7 +335,8 @@ export function summarizeCases(cases: CaseResult[]) {
       promptOrModelChange: perCase(cases, 3),
       nightly: perCase(cases, 5),
     },
-    latencyMs: { p50: pctl(live.map((t) => t.latencyMs), 50), p95: pctl(live.map((t) => t.latencyMs), 95) },
+    /** Per answer; for a replay, as measured when the trials were recorded live. */
+    latencyMs: { p50: pctl(valid.map((t) => t.latencyMs), 50), p95: pctl(valid.map((t) => t.latencyMs), 95) },
     tokens: { input: trials.reduce((n, t) => n + t.inputTokens, 0), output: trials.reduce((n, t) => n + t.outputTokens, 0) },
     models: [...new Set(trials.flatMap((t) => t.models))],
   };

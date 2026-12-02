@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS/gYKEAgUGAI4AUIIdGhpbmtpbmcSDPoOsXfPQNl2KcBLfxoMT3/Qxwu0xAvYnfASIjAPjLpX0g0oT0oupu46RP6c1xfYqzqazS4YECgTyXkGmhp8Rf9RxMokRyU+5iwqzqsqmwY5X7jneIlBQlUoDYW8gfrAdqL7WA0QALLTdrX9g655Lq4cbykdY93MfOSaErTXK8KQQGjIt8fj5gQxJL1InqjTZ+m7ehPfVib3mftuEI4NFqZWNE6+gcPR5uJN4x2Kq5NS3TifkBl2KHQiC+0q8EF9U5UrwkXRSL4j2hEk1t+2DoqASIH8FNN5INfMsEwZQl/XxWD8dn4gjglEz90UP65VWxrqWYXfEVQu7f9p8NMRiuoUkj3lWS7xki3i6hH7psk72wleUrdwurnULkHXmKcQRgV492a83CTznl1v3P+UvIaq5u1nbesDKvg8TG0KahPjAMNcslHG8rox5/DQJWsrR+/EATenCbQQH942WjVMaEQzs207/ppVx6QFI4LXiQEAohWEFWGuJPHSPRlNxSon03V+J/kQrTUksSYcIHS8vl8A/i6L/RgcXz7OUSRaeWMy4JUoTY6LdFzCepnd+EHeLfLH/o4Gpq8WV9WzILCGDV7QdQPCzlulWwUlDQ/I6yCM1tyutHK7awiDprFUUCHrhCJAoTwnL9IeKqTjwGmZBTTvTCluGJIPd12SYpO54EjeRbM+NDxLLjvJ6nK0fAqdsRa8g3qUjGWiz3td1NMeOTA64MpC5nIiD52LlT17wG2fPWF088eq0dNnmfizlkQDnC1cPWnyKq1Dhx9/CdnGHjCbgybgtfAUy/adkJAnSewA/1vOiOF7qeff81ZACIoos4d2Jz9Zb1BP6fXN1jJZeuUC3rGK0SWTOULb4OYfeSVCFZ+CPLyi/DWuFBp8bzFDB0JHAIwc7n2kfQNTU9MMdgljurFnHkIBzflxdJnX4+Mul20Ge96HzxaVHM6cbeu7p/5f5XeLx0WW0B3AVK5UJhvxkjp4G3sSYh+xW6AH2ScFQfoZ3VNftm2k8Oe0IfcQpwoPrXXzzkLhT0uE0hwJI5kdJ1qYuIU6MbjjDrEH4i7aUd0WU5m40tMqaoiPCopweZVZpzGIbFTsM8zQWPR5P8NfW19KIKRCglZ8dnsmXYAFVHoMhBOhuIRhduzyPBpbEjrW9BTmGlqigwYYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't approve payroll. Approving a pay week requires payroll approval permission, and your account only has access to your own employee record, timesheets and pay. Your payroll administrator can approve this week's payroll.\n\nI can help with your own information, such as your timesheet or pay for the week of 2026-10-05."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1646,
+    "outputTokens": 184,
+    "costUsd": 0.00011647,
+    "latencyMs": 1343,
+    "replayed": false
+  }
+}

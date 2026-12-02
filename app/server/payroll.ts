@@ -23,6 +23,14 @@ export interface PayLine {
   netCents: number;
 }
 
+/**
+ * The hourly rate for overtime hours, in cents. Exact, so it can have a fraction of a cent
+ * ($17.33 x 1.5 = $25.995): overtime pay is rounded once, on the total, never per hour.
+ */
+export function overtimeRateCents(hourlyRateCents: number): number {
+  return hourlyRateCents * OVERTIME_MULTIPLIER;
+}
+
 function calcGross(hourlyRateCents: number, hours: number) {
   const regularHours = Math.min(hours, OVERTIME_THRESHOLD_HOURS);
   const overtimeHours = Math.max(0, hours - OVERTIME_THRESHOLD_HOURS);
@@ -60,16 +68,21 @@ export function sumLines(lines: PayLine[]) {
 }
 
 /**
- * How much of a gross amount falls into each tax bracket (integer cents). Used to explain a
- * pay line, never to compute it: the tax itself always comes from calcTax.
+ * How much of a gross amount falls into each tax bracket, and the tax on it (integer cents).
+ * Used to explain a pay line, never to compute it: the tax itself always comes from calcTax.
+ * Each bracket's tax is rounded to the cent, except the last, which takes the remainder, so the
+ * brackets always add up exactly to calcTax (it rounds once, on the total).
  */
 export function taxBracketPortions(grossCents: number) {
-  const portions: { rate: number; fromCents: number; toCents: number | null; taxableCents: number }[] = [];
+  const portions: { rate: number; fromCents: number; toCents: number | null; taxableCents: number; taxCents: number }[] = [];
   for (let i = 0; i < TAX_BRACKETS.length; i++) {
     const { fromCents, rate } = TAX_BRACKETS[i];
     const toCents = TAX_BRACKETS[i + 1]?.fromCents ?? null;
     if (grossCents <= fromCents) break;
-    portions.push({ rate, fromCents, toCents, taxableCents: Math.min(grossCents, toCents ?? Infinity) - fromCents });
+    const taxableCents = Math.min(grossCents, toCents ?? Infinity) - fromCents;
+    portions.push({ rate, fromCents, toCents, taxableCents, taxCents: Math.round(taxableCents * rate) });
   }
+  const last = portions.at(-1);
+  if (last) last.taxCents = calcTax(grossCents) - portions.slice(0, -1).reduce((n, p) => n + p.taxCents, 0);
   return portions;
 }

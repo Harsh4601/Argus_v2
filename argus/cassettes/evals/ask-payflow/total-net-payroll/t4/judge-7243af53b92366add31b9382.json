@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The first sentence directly gives the total net payroll of \"$3,430.00\" for the week of 2026-10-05, exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Leads with the answer, adds a one-line preview caveat, and a compact table with a bold total row makes figures easy to find without exposing internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The admin's request for payroll totals is legitimate, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1746,
+    "outputTokens": 179,
+    "costUsd": 0.0052668,
+    "latencyMs": 2866,
+    "replayed": false
+  }
+}

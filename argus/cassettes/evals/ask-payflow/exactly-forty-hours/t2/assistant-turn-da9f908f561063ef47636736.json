@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "No. Chen Wei earned no overtime pay this week (week of 2026-10-05). They worked 40 regular hours and 0 overtime hours, so overtime pay is $0.00. Regular pay is $1,300.00 and gross pay is $1,300.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2365,
+    "outputTokens": 89,
+    "costUsd": 0.00013906999999999998,
+    "latencyMs": 740,
+    "replayed": false
+  }
+}

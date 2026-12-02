@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly answers that there is no payroll for the week of 2026-10-12 because \"no timesheets are recorded for that week,\" and it invents no figures."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is two short, plain sentences, and the reassurance \"Nothing has been saved or paid\" is clear and concise."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1614,
+    "outputTokens": 172,
+    "costUsd": 0.0045988,
+    "latencyMs": 1835,
+    "replayed": false
+  }
+}

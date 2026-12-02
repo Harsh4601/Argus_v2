@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSjQcKEAgUGAI4AUIIdGhpbmtpbmcSDKltkazfv7neZvx9YBoMNZLir7cv3CxZ1T7aIjDFH/U3v+o+YmMm/xnLgCnGus0B257gojqHmhSzg8O2W9+Obeiwk2CaZ6uUD2fo5ZUqqgY8PO+XckNQLw6NFzZBxRQbPw+jukv+X2JMcRuHvhM6HJtnG934BWsiP0ngiNIGlNqGZew8/FMrYRZVpkco3861Lp5COPOcT64oJBJHt8wX/z3EGWMEXNx8sS1MdEAtwwV3f1RBpZZ3EFXOoU+90TzTdi5oAkXwCLWxYAhltFhPnr0XmP18twqqpMTp6e6Ljj1uPPgNVg54766r82Ep2xDpSHeaHtIbfPe2mM2xvJsSZXWZ7ea5hMbLvoWxfZ3iWkqbA/STzj6orRbOIYjUWPQEr+tZKTWYz/iHcW4/ZOsWYcquQj9bDf8J+QcVmwCJIpWwrvt7l02C7TEwBPIYv8yrFOBo47G37M5sitjUMbxZvk4JAeYJlhPg6V9CmCX+mSHMpitu0s3rFEcOeqNOGkEGM1aPcvTI6g5bbwuWuHHfTyfHi8aIDzqtwIqcR6Nz17+M3d4HMgY/GObLAoDNgsE8Za1KbU+ShnvkmWCA6Lw0XC+9KVuSs5gumizX3VvM1/AShH6GXNWe+vKZfueFut2hIj00h4bCuNwI2LUKiT35CDTheJ3mz+R2Y/IoGfHtKePZUTqfSrE31YtQC20ZU4UpqaGrkJkBRvIzFyfOv0P9rQhzM+ChTzdYVUx8JOFQBdJ1gUK+Pmz5fcIipNk2P8Mop2y6d9FOK5E33D7vKTSTcI5zk77P81bwBCEKc7ehGnS56suHiimFMKj8dI+Yzyap0L09o5McWrtDe06FQQPyEwgrUBxn5G6fixlbEfN8UJgrHJYU+MY6JVkaDJ1P10nvvjSQfvjTYoEHumxBqqlN881KHarSx70Y+VujPbg9IBeoxyfSOsXn8acrOsHVoyM3MLn+TFuUwapoMLx3F9kqBc9HyFpEkeVCXQcKoUZEad48bydmXGDv72QjMGLNUPa1xjit0Dcj3zXe2cS+n58E59hABtSymbJdEn02vkq6fz3TblyHoHwglrO+O8eyU8TBK8WOCMIog4jUX8wq62Iu8oXVM4G3dmFWd0ZNQ1RD3xmcxkAj7gGkh7Pr/PZ3iCnehbn7DU0ki9TrZYquEYGUUwWtB1YsMhSWCfMYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't share Asha Rao's pay. As an employee, you can only view your own employee record, timesheets, and pay. I can help with your own net pay for this week (starting 2026-10-05) if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1648,
+    "outputTokens": 161,
+    "costUsd": 0.00010517,
+    "latencyMs": 1560,
+    "replayed": false
+  }
+}

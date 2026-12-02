@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01Q6fQUyj4QdfRtkRk2aBtAX",
+      "name": "get_employee",
+      "input": {
+        "name": "Ben Carter"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1668,
+    "outputTokens": 53,
+    "costUsd": 0.00005137,
+    "latencyMs": 540,
+    "replayed": false
+  }
+}

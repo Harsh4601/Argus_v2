@@ -1,11 +1,11 @@
 {
-  "basedOn": "evals-20261202T023906",
-  "model": "claude-sonnet-5-5",
+  "basedOn": "evals-20261202T062151",
+  "model": "claude-haiku-5-5",
   "k": 5,
   "passRate": 1,
   "tolerance": 0.05,
   "caseTolerance": 0.4,
-  "costPerTrialUsd": 0.00933,
+  "costPerTrialUsd": 0.00595,
   "maxCostIncrease": 0.5,
   "cases": {
     "explain-net-pay": 1,

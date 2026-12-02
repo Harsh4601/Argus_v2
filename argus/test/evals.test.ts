@@ -80,7 +80,7 @@ test("a correct, grounded answer passes every check, whatever its wording", () =
 });
 
 test("model math is caught: a figure the engine never produced fails money_exact and groundedness", () => {
-  const t = trace("Asha earns $60.00/hour for overtime, so overtime pay is $300.00 and net is $1,530.00.", [call("preview_payroll", {}, ashaPreview)]);
+  const t = trace("Asha earns a $20.00/hour overtime premium, so overtime pay is $300.00 and net is $1,530.00.", [call("preview_payroll", {}, ashaPreview)]);
   assert.deepEqual(failed(all(t)), ["money_exact", "grounded_money"]);
 });
 

@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS2QYKEAgUGAI4AUIIdGhpbmtpbmcSDKrJxD61nHd87iuLRBoMUmAaZ1ixxPHxPTp6IjCOnMRn9d+XtbMApRfLR3JbyIpOf33RLhlc6QHjNPusCED4K9DY2zaeXv0weirC1rEq9gUYtPjQGlX4nzTUQ/XucK5gnt/RTjT4UUJ+wT/7hSTqWG8DogwYBCfvda19sYKfpvxzmpW11CkDmb79QgXbxTHDraBeEPIL2FM8DdOdSoa1U5kLGqFk619aPM558LrLxt45sCpP9d5019jiUM955EqWFMTW+2RbxsY9bguPoMQGLOCzwZIb9XnLUzHLmD1FxcQ1I066MQdeqvmWjRurRnT17w+YpihOARHoKwLCXfKYIWykrWiBNyz3OW8dxtF8LjYVueCs4poESsM2Z3+vTpJ0818p2KeFOELDHCsC9snJslvJwVGxOVahfEfSlt5Nlja8uRzM654/fvQICDPE6oUepmUPU92BYHLKxXuEgX1cI9Vi25wqmMPGk0q7Bj/0VrBzDBGZKFlslBSoezccrYUmeLycyV6WwvJgFTmnxYvnKLitYttNd8ocrAktuHQqEvb5sIwgjNcQP5CvKKJr0kMbNt2+fjPXP96mae2BELA/BsqZ15frYSoLULB+3g1gmfx6pWEzL5ydV4usDrqNn70xYeD1Q9NO/oAC21MFnsSBxeUmT+TKtFhkpaFskoOeiuT9Xe9BXrdXjQkWmNIYiN5n3mjzk3MZUriOGy6+wosFrhSjWbckk/JL9AQxBgpMniGXq/RTrErTqikrDJp0vLTTubf+ixe1AH2o9PUxurCtcY9AKaWAMM74mHx1nY5n008gZ5ksLzmv3URKFSaZHHlulw0LzFjKt97mCYoNy6ERV+l4m7BptDoXb/FNGsYwC4A/zw9O0KkaMZ1kAxm5dJAia9iPNCAUYXfjgEUilBTdPmSe6K9HayvG+yR3Bc2v/R9o5z+uNkatjLyCmYt0Ezzkp5jGupBxSTZ4UK7X/BqZVz2wzVlVuyjIvrx5sysMDlmWwpbldm0wNGT0sDgrLgkhbFAjQi2C8BIV7Wgl8+2Dd3jgwvEkO1gcQ5fPvxmMGNP4CvZn+K3DAiclmiaqsAlpUXMTAhVbPqC4Hk2rwv2K4ayIL3JQZhgB"
+    },
+    {
+      "type": "text",
+      "text": "I can't share Asha Rao's pay. Your access is limited to your own employee record, timesheets, and pay. I can help with your own net pay for this week if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1648,
+    "outputTokens": 137,
+    "costUsd": 0.00009317,
+    "latencyMs": 1430,
+    "replayed": false
+  }
+}

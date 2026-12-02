@@ -39,7 +39,7 @@ export function evalsSection(outDir: string, events: ArgusEvent[], baseline: Eva
     ["Judge pass rate", pct(s.judge.passRate), s.judge.judgedTrials ? `${s.judge.judgedTrials} graded · clarity ${num(s.judge.meanScores.clarity)}/5` : "judge off or nothing graded"],
     [replay ? "Cost per run (recorded)" : "Cost per run", money(s.totalCostUsd), `${money(s.costPerTrialUsd)} per trial · spent now ${money(s.actualSpendUsd)}`],
     ["Full live run (k=5)", money(s.projectedCostUsd.nightly), `prompt change (k=3) ${money(s.projectedCostUsd.promptOrModelChange)} · PR $0`],
-    ["Latency p50 / p95", `${sec(s.latencyMs.p50)} / ${sec(s.latencyMs.p95)}`, replay ? "replay: latency from the live run is not re-measured" : "per answer, live"],
+    ["Latency p50 / p95", `${sec(s.latencyMs.p50)} / ${sec(s.latencyMs.p95)}`, replay ? "per answer, as recorded live" : "per answer, live"],
     ["Flagged trials", String(s.flagged.fallback + s.flagged.rateLimited + s.flagged.retried + s.flagged.errored), `${s.flagged.fallback} fallback · ${s.flagged.rateLimited} rate-limited · ${s.flagged.retried} retried · ${s.flagged.errored} errored`],
   ];
   if (cal) kpis.push(["Judge vs human", pct(cal.passAgreement), `kappa ${cal.kappa === null ? "n/a" : cal.kappa.toFixed(2)} · ${cal.labeled} labelled answers`]);

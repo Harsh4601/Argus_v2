@@ -68,9 +68,13 @@ test("gate: cost per trial is gated on live runs only (a replay re-reports recor
   assert.equal(evalGate(runOf({ a: [T, T] }, "replay", pricey), base).ok, true);
 });
 
-test("a baseline is written only from a live or recorded run", () => {
+test("a baseline is written only from a live or recorded run, or a replay of a complete recording", () => {
   assert.throws(() => baselineFrom(runOf({ a: [T] }, "scripted")), /live or record/);
   assert.throws(() => baselineFrom(runOf({ a: [T] }, "replay")), /live or record/);
+  // Every trial replayed from a recording: the recorded behaviour, re-scored. Any gap refuses.
+  const rec = { flags: ["replayed"] };
+  assert.equal(baselineFrom(runOf({ a: [T, F] }, "replay", rec)).cases.a, 0.5);
+  assert.throws(() => baselineFrom(runOf({ a: [T, "missing"] }, "replay", rec)), /complete recording/);
   const b = baselineFrom(runOf({ a: [T, T, T, F, F], b: [F, F] }, "record"));
   assert.deepEqual([b.passRate, b.cases, b.costPerTrialUsd, b.caseTolerance], [0.3, { a: 0.6, b: 0 }, 0.02, 0.4]);
 });

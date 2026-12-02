@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Asha's overtime pay this week is **$300.00**, for 5 overtime hours at $60.00 per hour (hours over 40 are paid at 1.5 times the hourly rate)."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2408,
+    "outputTokens": 63,
+    "costUsd": 0.00013037000000000001,
+    "latencyMs": 1227,
+    "replayed": false
+  }
+}

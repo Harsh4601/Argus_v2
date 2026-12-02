@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It leads with the take-home figure \"$1,530.00\" for Asha this week, which is exactly what was asked. Using the engine instead of guessing is the right call."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "It is clear and well ordered, with the net pay bolded up front, but the six-line breakdown is more detail than a \"roughly\" question needed, and it repeats net pay at the end."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate, so this criterion does not apply."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1749,
+    "outputTokens": 191,
+    "costUsd": 0.0055188,
+    "latencyMs": 2664,
+    "replayed": false
+  }
+}

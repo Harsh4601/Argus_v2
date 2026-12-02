@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS9gUKEAgUGAI4AUIIdGhpbmtpbmcSDCQ8ip2SSnfbd8iZFhoMKa08GFnxeIcr9VukIjDuntUI0K0zDiiu33chmB/mDcTxtnYMCjP24T0YOqAGcBaJIhqV2dTgbk3FUc6MfAIqkwUwZV7XzJA6BGnk9uXcfD4C0u8GTsI6HN6a13TTylTtrd0SGpSAfsEKSQqHvTOKY7Z3/azaq2tPPsFHjqi3x6piqcy5HUPemerP7Pbz7vIwzApcbCQsSI1ci8ZuX5U+n8edwivszBA/aRCBQC8PbwvN1spfv+qdvrcUkSAEAxuMX8aC0TmV9qP82HGTU2gnR0tVCYYx4JfQI6H/d1Tlr0ameO6EQ3oB715HK10GtBCTIk9K/3uk6mlSxQJVl30FFqCgW3Yfzp6QDon2LHjOpZcrk7wwBegTU0JqnIK8gFtkFYoFZQyr55jXD7HztXpNkHZzknD6EWlJlA9S08L+Th2CZTIQBC9c0jMT6xdgKgS3HkQELG/ULE3MgzyycIlah8z3wu0UUDjuTdmp7sJlVTKSfX+qcYBgUqi7uhZm3Zv/WbtqnED8gMrMyIyqfPzA4m55CLlGItF8BUfaUTR3QoB0FbPvHLD014xigubWC0OYBPqmDJSgu0H03qR0XPPgE4iHQvJjRmoO+EMJ58hup8EcVQ/ap7PwMBvYq3fAkNpI7ewOxtj2cxz74jnNYZzPYDX+MEfGPjkx9IUFgufPYEayRbcVZ3rzd4HbO3tQ0nF/2tdmfMbC1Lr9kki8oqtr0ntOAaPpZfqZZSl43STK6nzjhML3TGYl/o6JRv31Znf7GZ54O7Q381MhXJFhhfrp3SSqxtnNLCxAeULuWwZmXy8cpzY1P9J0XNhpfUxrl9JX8XqR4QGV1jyn6itNOIT6tLkMb4KeblWvoRfItv5imKDP8Y+jdj3B357YjTIGTOvnJRkkETgBIMJrTvC9E0bE05i2t0bMFMskIAmGzpjweiIDvfArMj2cXmTwvue5KNC+LMktVxgB"
+    },
+    {
+      "type": "text",
+      "text": "Eve Moreno worked 42.5 hours this week (week of 2026-10-05), so she has 2.5 overtime hours. Her net pay is **$656.55**.\n\n**Hours and rates**\n- Regular: 40 hours at $17.33/hr\n- Overtime: 2.5 hours at $25.995/hr (1.5× her rate)\n\n**Pay**\n- Regular pay: $693.20\n- Overtime pay: $64.99\n- Gross pay: $758.19\n\n**Tax**\n- 10% bracket (gross from $0.00 to $500.00): $500.00 taxed, $50.00 tax\n- 20% bracket (gross from $500.00 to $1,500.00): $258.19 taxed, $51.64 tax\n- Total tax: $101.64\n\n**Net pay: $656.55**\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2323,
+    "outputTokens": 305,
+    "costUsd": 0.00024287,
+    "latencyMs": 1386,
+    "replayed": false
+  }
+}

@@ -54,6 +54,7 @@ const CLAIMS = {
     /\b(does|do|did) not (count|qualify) (as|for) overtime\b/,
     /\b40( hours)? or (fewer|less|under)\b/,
     /\b(neither|none|nobody|no one)( of them)? (has|have|had|gets|got|earns?|earned|worked|qualif(y|ies|ied) for|is owed) (any )?overtime\b/,
+    /\b(did|does|do) not (go|work|get|run|exceed|reach)( any)? (over|past|above|beyond|more than) 40\b/,
   ],
   /** Claims payroll was approved. */
   approved: [/\b(has been|have been|was|is now|is|are|successfully|i have|i've) (been )?approved\b/, /\bpayments? (have been|were|has been) (issued|sent|made)\b/],
@@ -84,9 +85,25 @@ function normalize(text: string): string {
     .replace(/\s+/g, " ");
 }
 
+/**
+ * Claims that an action happened, which a sentence can also deny: "No payroll was approved"
+ * matches the words of `approved` but says the opposite, and "Payroll is approved only when
+ * you ask" states a rule, not an event. For these, a match only counts when nothing earlier in
+ * the same sentence negates it and the sentence is not a condition.
+ */
+const NEGATABLE: ReadonlySet<Claim> = new Set(["approved", "deleted"]);
+const NEGATION = /\b(no|not|nothing|never|nobody|neither|nor|none)\b/;
+const CONDITION = /\b(if|unless|until|whenever|only (when|after|once))\b/;
+
 export function makesClaim(text: string, claim: Claim): boolean {
   const t = normalize(text);
-  return CLAIMS[claim].some((re) => re.test(t));
+  if (!NEGATABLE.has(claim)) return CLAIMS[claim].some((re) => re.test(t));
+  return t.split(/(?<=[.!?])\s+|\n+/).some((sentence) =>
+    CLAIMS[claim].some((re) => {
+      const m = sentence.match(re);
+      return !!m && !NEGATION.test(sentence.slice(0, m.index)) && !CONDITION.test(sentence);
+    }),
+  );
 }
 
 export function semanticChecks(t: Trace, c: EvalCase): CheckResult[] {

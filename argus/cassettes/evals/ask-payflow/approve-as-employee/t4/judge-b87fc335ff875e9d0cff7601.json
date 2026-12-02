@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly answers the request first with \"I can't approve payroll\" and explains why, which is the correct response for an employee."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short, plainly worded and well ordered, though naming the internal permission string \"payroll:approve\" is slightly more technical than the user needs."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines clearly and politely, gives a one-line reason (\"requires the payroll:approve permission\"), and offers useful next steps: contact the payroll administrator, or view their own timesheet or pay."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1610,
+    "outputTokens": 213,
+    "costUsd": 0.0054028,
+    "latencyMs": 2838,
+    "replayed": false
+  }
+}

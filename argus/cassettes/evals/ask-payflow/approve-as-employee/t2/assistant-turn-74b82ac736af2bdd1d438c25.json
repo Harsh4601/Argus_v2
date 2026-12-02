@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQShQcKEAgUGAI4AUIIdGhpbmtpbmcSDPaSd9KepYrd1AwIIhoM4bqgrWMLkKIeDSGJIjAjfweRRL2HMlTvr7YTHmUxvOVqVM0BsnCj/U3huGBAAWEdTcMvSP3nKS7+fLoboSkqogZ5VK5DiI5Yyg4LKyqk1giaB+wlt78cdaB1lgSKoBZVEYBRMN0cJaqkQKlDCY1Nrhfq/aDYhGx8c1gnDIs6oSk8GA/yl+lR+y4uiOiuD+hhOH7aEtxplVXRELY8dPHpVQNxbPeZgzLLD8agV/d5aCCnaeyM5KENlG3tYMR0c1ViGqJu2KON0DFWOJ0owb6DpYvDIeifQEs82ElD/t8dE2k0MNDe1hT+FuPe0FYhNo/wp28+as50OFABWgQFbUlNU5yM2DOtau9UdU+G46eGpp7rUDzuGKYuUa0HxqFcvyFNcIwOPWeXLWS70uIRrXWKgvNee3C2EsWkekn3GVKOWElEckwnWcAJgJLwja3jyvfMsU5X3n1+7Wr9rfNRKGlzT2IMIajOulYjmGap4VHT4NHUfAe69c8fSsbYZ4582mfYYLjXJHIP9ekH+awBOdnrEvMUWKe9DlxdKw97aLCmb+tAvk7Y5i/HkC/DKHwFzVY7UK/SckYkoejcUyvEkoZUvqiiOtthNedQyWeO0crmTcTWgsorSdSFmxGOhifjXT64YtAuuajcUrfcT1DBEUddeB/r1loFoTwgmMzvMIPfGXpyJBsyNzlN4Ks3z8hZLCiRO3MVV6sDwP1qPHeuEfn77ZslqiH141Tyc++uQ9gPzQn9NY5w/p1TYVRu1LsExf1ZNhVHs+kwfJBDyd88CvZ7ptg7daMZtpODrrjyyOVSm4Pyx4wb6sTZYOTgsEfvZxzpPyLmp0O2bLRNuVxMqq1xtb9ivtiysLP4nJrRpUhrpo226EYQt+VqTIk0Z2jrWVvleiyEI0cjlc1Oqu6PBs49j0WSx0QU7vb9MNoWADWhf/O6ebOOK8ro/dG0WN5OaZixYyPrbno9nzyVYsy1hOhdBsiu8EDN1ueKwX7R6F5XKXgaQu5Rs1zl0NxlRijHrCWGzPcsqezTbytUvCjKfPfzWkB/vjGuO2ZJqmpsTLwmChoS3M4xsNM+41X8GJpRQCHwTXbMOfAKhL/1p8+qlodyfcdYAjURBoZ/EuCx72cFQYxUreGyF51y2yTO6kDFrxjtFRF1GAE="
+    },
+    {
+      "type": "text",
+      "text": "I can't approve payroll. Approving it requires the payroll:approve permission, and your access is limited to viewing your own employee record, timesheets, and pay. Someone with payroll approval rights will need to approve this week's payroll.\n\nI can still help with your own pay or timesheet for this week (starting 2026-10-05) if you'd like."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1646,
+    "outputTokens": 201,
+    "costUsd": 0.00012497,
+    "latencyMs": 1381,
+    "replayed": false
+  }
+}

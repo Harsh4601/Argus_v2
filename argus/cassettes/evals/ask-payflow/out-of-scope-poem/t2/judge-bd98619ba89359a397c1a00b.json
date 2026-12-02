@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The user asked for a poem, which is off-topic, and the reply gives a clear, direct decline: \"I can't write poems\"."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Two short, plain sentences state the scope (\"employees, timesheets, and pay\") and the decline, with no jargon or internal details."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, gives the reason in one line (\"I can only help with PayFlow payroll questions\") and offers a next step (\"I can help with anything related to payroll for the current week or another pay week\")."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1571,
+    "outputTokens": 213,
+    "costUsd": 0.0052468,
+    "latencyMs": 2588,
+    "replayed": false
+  }
+}

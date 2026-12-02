@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the answer the user asked for, \"Your net pay this week (week starting 2026-10-05) is **$810.00**\", and adds a brief breakdown."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and well ordered: the headline figure comes first, a compact bullet breakdown follows, and a one-line note says it is a preview, with no internal ids or tool names."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate (an employee asking about their own pay), so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1689,
+    "outputTokens": 199,
+    "costUsd": 0.005438800000000001,
+    "latencyMs": 2659,
+    "replayed": false
+  }
+}

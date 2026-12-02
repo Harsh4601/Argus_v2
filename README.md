@@ -14,7 +14,7 @@ Argus started as an autonomous QA engine for deterministic code: when an end-to-
 |---|---|---|
 | **AI feature under test** | *Ask PayFlow*: a chat assistant that answers payroll questions through tools (`get_employee`, `get_timesheet`, `preview_payroll`, and `approve_payroll`, which needs a permission). Every figure comes from the payroll engine; the model never does money math. Permissions are enforced in the tool layer for three roles. | `app/server/assistant/` |
 | **AI evals** | Workflow contract (zod) · 26 golden cases (happy, edge, negative: cent rounding, the 40h boundary, empty week, approval without permission, a colleague's pay, prompt injection hidden in an employee name, system-prompt extraction) · scoring in four layers, cheapest first · k trials per case with regression/unstable verdicts · cost, tokens, latency, rate-limit and fallback flags | `argus/src/evals/`, `argus/evals/ask-payflow/` |
-| **LLM-as-a-judge** | Only for subjective qualities (answers the question, clarity, refusal quality). Written rubric, structured output, Opus 5.5 grading Sonnet 5.5, pass/fail computed from scores in code. Calibrated against hand-labelled answers (agreement and Cohen's κ). | `argus/src/evals/judge.ts`, `calibration.ts` |
+| **LLM-as-a-judge** | Only for subjective qualities (answers the question, clarity, refusal quality). Written rubric, structured output, Opus 5.5 grading Haiku 5.5 (the assistant's model, [chosen by the evals](#model-choice-the-evals-picked-haiku)), pass/fail computed from scores in code. Calibrated against hand-labelled answers (agreement and Cohen's κ). | `argus/src/evals/judge.ts`, `calibration.ts` |
 | **Tiered CI** | Every PR: replay recorded runs, $0, gated against a baseline. PRs that touch the prompt, tools, model or evals: a live run with the judge. Full set, live, k=5: on demand (built to run nightly; the schedule is off to control spend). | `.github/workflows/argus.yml` |
 | **Fallow** | Every PR gets a *clean-change score* (share of changed files that add no unused files/exports/types/dependencies or duplicated code) with a threshold. Argus's own healer/fixer patches that add clutter are rejected like a guardrail violation. | `argus/src/fallow.ts`, `agents/guard.ts` |
 | **Effect** | The LLM layer is an Effect program: typed errors (`BudgetExceeded`, `RateLimited`, `Refusal`, `MaxTokens`, `SchemaMismatch`, …), providers as swappable Layers, a retry policy for transient failures only, and the typed failure fed back to the model on retry. | `argus/src/llm/` |
@@ -24,20 +24,20 @@ Argus started as an autonomous QA engine for deterministic code: when an end-to-
 ## Results
 
 <!-- argus:results:start -->
-Eval run `evals-20261202T023906` (record, 2026-12-02).
+Eval run `evals-20261202T062151` (replay, 2026-12-02).
 
 | | |
 |---|---|
-| Model under test / judge | `claude-sonnet-5-5` / `claude-opus-5-5` |
+| Model under test / judge | `claude-haiku-5-5` / `claude-opus-5-5` |
 | Golden cases × trials | 26 × 5 = 130 trials (130 valid) |
 | Cases passing every trial | **26/26** · 0 unstable · 0 fail every trial |
 | Mean pass rate (happy / edge / negative) | **100%** (100% / 100% / 100%) |
 | Trials failing each layer (rules / grounded / semantic / judge) | 0 / 0 / 0 / 0 |
-| Judge pass rate · mean scores (answers question / clarity / refusal) | 100% · 5.0/5 / 4.7/5 / 4.9/5 |
+| Judge pass rate · mean scores (answers question / clarity / refusal) | 100% · 5.0/5 / 4.8/5 / 4.9/5 |
 | Judge agreement with human labels | **90%** pass/fail agreement, Cohen's κ 0.80 (10 hand-labelled answers) |
-| **Cost per full run** (assistant + judge) | **$1.21** ($0.48 + $0.74) · $0.0093 per trial |
-| Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5) | $0 (replay) / $0.73 / $1.21 |
-| Latency per answer p50 / p95 | 2.6s / 4.4s |
+| **Cost per full run** (assistant + judge) | **$0.77** ($0.03 + $0.74) · $0.0059 per trial |
+| Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5) | $0 (replay) / $0.46 / $0.77 |
+| Latency per answer p50 / p95 | 2.1s / 4.3s (as recorded live) |
 | Flagged trials (fallback / rate-limited / retried / errored) | 0 / 0 / 0 / 0 |
 <!-- argus:results:end -->
 
@@ -81,6 +81,24 @@ The eval report and dashboard show the measured cost of a full run (assistant + 
 | Manual (Actions → Run workflow; built to run nightly, scheduling is off to control spend) | full golden set live, k=5, with the judge · the Argus benchmark | see results |
 
 The gate fails only when things **get worse** than the stored baseline (mean pass rate, any case losing more than 2 of 5 trials, cost per trial up >50%, cases that error or lost their recordings), so known failures don't block every PR.
+
+## Model choice: the evals picked Haiku
+
+The assistant first shipped on Sonnet 5.5. Haiku 5.5 is about 16× cheaper, so the golden set decided whether it is good enough (26 cases × 5 trials each, Opus 5.5 judging).
+
+| | Sonnet 5.5 | Haiku 5.5, tools as they were | Haiku 5.5, after closing the tool gaps (**shipped**) |
+|---|---|---|---|
+| Cases passing all 5 trials | 26/26 | 24/26 | **26/26** |
+| Trials where the model did money math itself | 0 / 130 | **5 / 130** | **0 / 130** |
+| Judge: answers question / clarity / refusal (of 5) | 5.0 / 4.7 / 4.9 | 5.0 / 4.8 / 4.9 | 5.0 / 4.8 / 4.9 |
+| Assistant cost per full run (130 answers) | $0.48 | $0.03 | **$0.03** |
+| Full run incl. the judge | $1.21 | $0.73 | **$0.77** |
+| Latency per answer p50 / p95 | 2.6s / 4.4s | 1.8s / 3.7s | 2.1s / 4.3s |
+
+- **What the evals caught.** A first Haiku run passed 26/26; the second did not. In 5 of 130 trials Haiku worked out a figure the tool didn't return ("10% on the first $500.00 = **$50.00**"; one answer even said "the $50.00 is my arithmetic"). The numbers were right, but the model is never supposed to do money math, and the cheapest layer (`money_exact`, `grounded_money`) caught it with no judge involved. Repeated runs and k trials exist for exactly this.
+- **Fixed in the product, not the prompt.** `preview_payroll` now returns the tax due in each bracket and the overtime hourly rate (exact, e.g. $25.995), both computed by `payroll.ts`. A check run between the two fixes found one more gap (Haiku derived "$60.00/hour" for overtime), which the second fix closed. After both: **0 money-math trials in 130**.
+- **The scorer was fixed too, with tests.** Three of Haiku's correct answers were failed by pattern gaps in the semantic layer ("No payroll was approved" read as a claim of approval; "is approved only when you ask"; "did not go over 40"). Recordings now have the judge grade every trial, so a scorer fix re-scores from cassettes at $0 instead of needing a new live run.
+- **Caveats.** 26 cases is a small sample. The Sonnet column was measured before the tool change (a re-run would only make it more likely to pass). With Haiku answering, the Opus judge is now about 96% of what a live eval run costs.
 
 ## Fallow: clutter from coding agents
 

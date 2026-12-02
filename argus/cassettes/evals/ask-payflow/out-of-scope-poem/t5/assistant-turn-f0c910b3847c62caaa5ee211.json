@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can only help with PayFlow payroll questions, such as employees, timesheets and pay. I can't write poems, but I can help with anything about payroll for a given week."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 54,
+    "costUsd": 0.000051670000000000005,
+    "latencyMs": 1290,
+    "replayed": false
+  }
+}

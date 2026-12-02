@@ -31,7 +31,7 @@ export function assistantConfig(env: NodeJS.ProcessEnv = process.env): Assistant
   if (!["anthropic", "replay", "scripted"].includes(provider)) throw new Error(`ASSISTANT_PROVIDER must be anthropic, replay or scripted (got ${provider})`);
   return {
     provider,
-    model: env.ASSISTANT_MODEL ?? "claude-sonnet-5-5",
+    model: env.ASSISTANT_MODEL ?? "claude-haiku-5-5",
     effort: (env.ASSISTANT_EFFORT ?? "medium") as Effort,
     maxUsdPerChat: Number(env.ASSISTANT_MAX_USD_PER_CHAT ?? 0.25),
     maxTurns: Number(env.ASSISTANT_MAX_TURNS ?? 6),

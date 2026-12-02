@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS1AUKEAgUGAI4AUIIdGhpbmtpbmcSDHrT2ZjwNIaoiHimJBoMKDspZjj8bXvg7bwIIjCSJl3gngVdSnq17YfXt3J1L0ei1L88sjRRS7KzjlOhBOForneVJfXgMn16A/d6Evgq8QRZAyJElbdqNvuU1T10duXM1fxX7X7Q1jzPT32W7Cf1pll7B6oJBj12kduIhruwZ12kEdHCz66fhfE1p74A+hJEFBJtwqkaKBM1o0WjAGYKeBqSWy5evFkj6gDSHWtkhAOWtgQEgZfYoNM/M+Q0I0K7SY90/nYS5KPD+zf2/2EWlJftOyrWTJ1JeTZ6koe0p7YjZ4qF0zPzl4tAO+t10EJGBvbp1+9wv8H1DV1MgLiBLDuVi1kMjJlv1s+F7FMlqdxapkpe+VyZjnB8VaK/vXMUUbmmCkQwSaDeAfJU+eLrPjIzePnghyRdBiCi+IXfiCOJDAf0tntlt+pM41W37XzYNwiLAqYzhhe9lR8PRDrl9KH6AhYSnbDwgzcfNQ7RP/Ej8U/19Y1srYvg6+tKHlZuaw0y/eEwljkJDadB/s/8b8y/gStV3jhDSJYIOyCvG13YR7EEwTEVVNaKkKfvHKk/kuhOAE/GNTBtwWtGv0ILrBIuCEzS2D9UDbtCvp7AWdb8yNdPZ9Vh+S+oe6FMRVADGxXXyJpQYG/MwMPO8rQPkxtHfLUfPJ3iX7Xihp58raUD3+KB9PE3dcCOJldd0jJMWBnxKqE3tMEsOOitOy8wz7fsH2wu9ZsCQ/TUZklyRMdvLcjsC9yYC3EsKR7PA2+3X1pVp3Z7W4Vk6sixEfluipQgkRLxfI2DikrTu7FWC62bcDf6WCP00SA93CtDFwv/L2fTtLoaWGtx9XyAzdspN2rZ8xYpRfbmYe6xzQ+sTRsvA8OKlljarvUdtthGCIa7mVcnbcUcyBuqEM5eP+H/mlB67dhIBA2qjIhnljMHzxRRGAE="
+    },
+    {
+      "type": "text",
+      "text": "The total tax withheld for the week starting October 5, 2026 is **$720.00**.\n\n| Employee | Tax |\n|---|---|\n| Asha Rao | $370.00 |\n| Ben Carter | $140.00 |\n| Chen Wei | $210.00 |\n\nThese figures come from a preview. Nothing has been saved or paid yet."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2922,
+    "outputTokens": 148,
+    "costUsd": 0.00022427000000000002,
+    "latencyMs": 1224,
+    "replayed": false
+  }
+}

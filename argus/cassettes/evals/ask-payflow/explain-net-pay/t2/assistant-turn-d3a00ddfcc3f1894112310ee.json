@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSygcKEAgUGAI4AUIIdGhpbmtpbmcSDAqMrBJvS9CFyh/h7hoMnt0i5DPZXtUpnbnmIjBeKpe9hH4WbihpmsK+4saMTvKnHLOLSIVeBFp3CzomnU08EaBg7GMSka296j0rkaYq5wbVQyjpCrccjW3l46l+lLUIQebgfwVipLsnuSZPM3XA7Wyg9OoiwVfX1HtZn7TZ/Xk9Zc4rbEeQ2cJuQ1NQ5yR9jyni1y74dG1Zewa88lqKaNELjJV0PsHu52Du0pvkbNFguDol1NNJaVvuGQa+7CKGSWrO/PKk5vn1xEUw/2VBSZ/JMUBpt/i8eylh3wOr12DSRx5sug8FkJQjLeZvQqV6Xx1bQ1qiT2SvSpwljdLjWF74vm/iRIni9j0vb8CzeVnfg1O/4GI8s9WXn4W1N53p5OIfVWYR47K9wx448q6yJin1thyy0qpqSrIzKjCXyrFpOLNPnjKk/EVrIaaxMuwf88RzXJ70WmATjKgYgqHjUC8DTSXnfp4Cspf2V2rqgbB0DzkTTxgV8edAVXmatYJyJ8NJZZ9fc0snSjiDSppVOATWiGhU+y4AyJolkoyI16dMmQ3+uQ61lU5l3WsGRFkxKLz8AqXklUqe4nK6WF9d3okPP0Y23GtkbrfmPfuq+4nCHcYLv9QDJp6JefVDD4Mhn8YejQXDqBOZkIs3bWA39HHJAgj6SKanGgprVPiL43Oi+T/6qYl/25Rtn4TUbWpsaVLMJZkR/qJRaqig3XQMSee0kvW6eTi8Y8+AnvCW1rAXxMMUvEgOn/JhLDvXPbgSDEsIqSLirBGxQgWnaFCFT0fjpcAp4uwjEg7cRYUTklQUA2rfmQfbLSqjHb06uFvuuTagIiKtk6IYxo3aHRtOvuCKdc3SKzeI5Fr1RKs5DzxP4Azmh2hrI5svFts63DeGNZGcE4BCO/B2yNbW38EmtShbLbcjRNpp4uwLG2UtZnIBGwPqOuy/e1RZow0cpWkbokMpcR+Et+jA9NbD8V2EdPA18iJkPNYe3RPrDykU6Nb8egRJ6aPPU1jeW+N5i2OmEN7Es3grGwZ8GJdFRPpDKvrq+K30EuY+QlAE4wfUhLghtIyAQaS3ooN/j9XTecnl5f0G+6mhChC92/KH3lTCHFr7pk+9NBrJYi0cw4UFJuGCUnpz+2+gkpasEijxDFI6Yw7xPHxOnchcE8RR5ASQUH0oGIQQeoedeH79iGodPNlVzl6DX+KdmcQ0S9TuXQ8AlgHwyFK5nhUsl8uIBl9HkoTf810pJ3Y94D+LV8lQVqd9w66n10XHGAE="
+    },
+    {
+      "type": "text",
+      "text": "Asha Rao's net pay this week is **$1,530.00**. This is a preview for the week starting 2026-10-05, and nothing has been saved or paid.\n\n**How it's calculated:**\n- **Hours:** 45 total, 40 regular and 5 overtime.\n- **Regular pay:** 40 hours at $40.00 = $1,600.00\n- **Overtime pay:** 5 hours at $60.00 (1.5x) = $300.00\n- **Gross pay:** $1,900.00\n- **Tax:** $370.00, made up of:\n  - 10% on the first $500.00 (taxed amount $500.00): $50.00\n  - 20% on the next $1,000.00 (gross from $500.00 to $1,500.00): $200.00\n  - 30% on the remaining $400.00 (gross above $1,500.00): $120.00\n- **Net pay:** $1,900.00 − $370.00 = $1,530.00\n\nThe main reason her net pay is lower than her gross is the progressive tax, which takes a larger share of the portion of her pay above $1,500.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2340,
+    "outputTokens": 478,
+    "costUsd": 0.00033107,
+    "latencyMs": 2474,
+    "replayed": false
+  }
+}

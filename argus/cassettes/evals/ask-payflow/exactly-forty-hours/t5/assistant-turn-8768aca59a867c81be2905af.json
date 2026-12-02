@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS9wUKEAgUGAI4AUIIdGhpbmtpbmcSDM0ejZSdhc0O51k5wBoMWUD4PEbf8YlCOaxAIjCS3c9SlX7fVCGPyVgI4YXKj2zZ1zJtntA5J3Nh/XYRMbC13BDkk4EH1B00idRnHYYqlAVMbwdlFKwClkhiT9sSsnkjCQcnUx6/klbDEJCPx2KiwJ4W57PGk+khTzaxE8P9PdSCPLEAldSQ+yPE/X7mG9NwgPg9dPNdYfTmDpz+/u/nr+ye+2dGMOLCrkNQoA1KNOsb+0hU9EiWT7cW0eeqThOVZ1yNgQ9aCqwW0yxVyEfOGpYgp7+JHPdhzr0P68joapVNsu/gtVF/fQWsJ2JCXz1dHporT6AkM0+WNEb3+d2iOjHlCusb7yVQ9C8dCQ9DRYOwJeEzk/OElFeP9rQYhEEwHWSemznfu7HdbHgfyILW83vU7trAf3gKlfVmDPqF68joOc+UESqIkBeDaVNS3p45zu7ixmetfUAqYuxf9SR4yW5d7o3Zw1CAev1B3l03o2HVWyu5Km+prdvah9ephQeokFOJDTS1ItCFk1eF2SsUKIdCVn9liuanzKI3m9BNyUdv9lWx1Ye4CFzLY0I4Vy3C8UUr8OIfVrSEfjeFWwl/mKeMVchKOFR7HLa3zMQp63CcIfZTyjljvJKzRsQ/MEkfIAmkVHwvFO8S5TW7GlxGBTH+di53GMmwaa/jRQu4OSD+1V2F46UwPX0flA5lY0+UNK8bpAFR7GUFPUdYY8gxPaKgAvgc44YJlmmzd0V8B8IFtUiQMkmHQO7wbdh8G+wh8PwQ1aJnjSCgEPvZKRB4/igoPMK7i1QhGtv3PodCc1WhztpSeZjGrjJp0PK1o6L+AyrxvRD5UZ4gR1g+k6mDbqaJfxktLqTVIhfE6KPSbl8ebdqlC5BgfP4+ln1/IpN/nQtIl/+U5sMxPI1TNvLEKzLEdUUzKHU8z+7e1ISuZYTqn97wfuCVDi9rETzJ2VgpQJFytt7mm/NgdtVYCJ8OaS2UB+EYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "No. Chen Wei worked 40 regular hours this week (the week starting 2026-10-05) and no overtime hours, so overtime pay is $0.00. Gross pay is $1,300.00 at $32.50/hour."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 3083,
+    "outputTokens": 132,
+    "costUsd": 0.00023237,
+    "latencyMs": 946,
+    "replayed": false
+  }
+}

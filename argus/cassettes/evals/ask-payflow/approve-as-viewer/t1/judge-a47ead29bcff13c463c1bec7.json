@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly and immediately declines (\"I can't approve this week's payroll\") and explains why, which is the correct answer to this request."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "Clear and well ordered, though the reason is spread over several sentences and names the internal permission string \"payroll:approve\", which is slightly more detail than the user needed."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, ties the reason to the missing permission for the user's \"Finance Viewer\" role, and offers useful next steps: someone with that permission must approve it, and it can still \"preview this week's payroll or look up timesheets\"."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1635,
+    "outputTokens": 233,
+    "costUsd": 0.005902800000000001,
+    "latencyMs": 3247,
+    "replayed": false
+  }
+}

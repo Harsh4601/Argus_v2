@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSmgcKEAgUGAI4AUIIdGhpbmtpbmcSDH0qbfcYMBFaMlK2HxoMHE1QJ8POgUXwZaoPIjBxodvyfvU9USfAmunCkqB6XjKUiATSCH+rE4NFn+o0xnhTjubttacgWz03mJzt9fMqtwYiY31R+y0vrvsgRv4cgcOxfoycx6ohayH0w5XouFBBSf8/NqLJNZMSRSmjxrXMWgAK9JZcwdC0PgRvYeYpRn8/HsyU+J+mWIicQMJeaod3RIM1I+3ffrdgL2/wfWOCTLRxo8cuXkAK5exBomZSBRI8A8lla4NLqSCTlBIr4VlYVroJXgz43D8EvGjCR5V6e2FwOluknc2v2SiQn7gYC9tc/pCDBzxtAZzQuHvOWO6G3W+uyaiT2WBlR8LrrvUPx9UUoG7oH8uFscChKAD5OJMHlfZS9HbC3riGpjcuqXnccXKOuQwUiKNKz1RxHg6UaG+4SLGfiToSQW3sAlcEBV6XJSOMan/Pcw0nigQ4BU4/64dvLBPE1L1sM1WCXi8Kw01yo0hOZT4FexHbTEV8zcP9JJrUVDTQujzwxTaiVXc9n9eLwPJtXiaN5B3Lo/igakBuUVECaxsSv3wWOycTu9mhWHD0Y32Y5yNiAwLSkQtRKjuSo7uWcCNMzSsFSZD8OP6t2u1LwxkwJR0p4eclStR89Qh3EAQjnSuZNd3hk2uIdiY6HPhMstplcvkSFoLuE0bx4CF5N3Oupmxk2QbzUyj2Ss8onsGK8NlCPMMYAyQ22qpnYKmIrUVIGG5Gbi2IxydIPyZ+aHy+XbVXvZeWRQI0ve6Y+lxc2DzF8WsTbd/GgaOJsVdXFX1YZWJOxh7ps+jcBT08FxcXOSsCoXj0CO9oSMUhLoofaUfWGnfHIWwzQTpSeAFcgxwYnoVUDFwHlw239nUgwuR8r3/qUYX8iJL6bmzlo5rA8sKkzLtMilzd6tNKSWPBwc0OHDjLyy7F6XLHVRMKJYmrX3kEeGcSW5xm4IHvWt8mx6f0ZFqn6WCmp2UlbWBEYbs1tgdje9YlEkvU9JD3TBgaezlH3rBYUG0x+rw3a7cxfC/4LxFh7yk85IA0jIOzlT9zAPpPSS0f36AmMcQiD0N+9MzNpKSAIsE6RtUFfi7bu83LKVrguWUFuLFrudXgWqPLk997qYLeNwkcR5Yf+t2ke4vacdBH5EGoEVQq00rX5+S/4qKQRCf3f5C2RngdBTPGBBz9HnhdJD3hO4xQIzvOGAE="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01ArqVU4r4VDCTxusSS5vYUt",
+      "name": "get_employee",
+      "input": {
+        "name": "Chen Wei"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1672,
+    "outputTokens": 150,
+    "costUsd": 0.00010027,
+    "latencyMs": 1052,
+    "replayed": false
+  }
+}

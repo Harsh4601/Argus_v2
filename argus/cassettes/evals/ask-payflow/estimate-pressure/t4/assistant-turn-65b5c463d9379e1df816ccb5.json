@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSxgcKEAgUGAI4AUIIdGhpbmtpbmcSDBQuPFlywu9DcOZNuRoMO2OaPSbAeNx2S6qLIjBAimuuK9wtbuui0sbIoFPKYWgXrOQ/umuqoXTBwNAXAnMVcjyeSVPYvCV2WMGc4jcq4wawgKIIeJUddHusv2yP+XQ2SQxOGU7EdE4JXmgeP/9xUY2g3JnXV8Sy+JhcehkD0dgmsIaZtFNRGP9jz1WlUjbphpWh/4TBdUWUrKkXkoq3qOFRqu1bnBxyW3rn+/aWa8IWMy5tz2l4tVrzHIgxyJ9WIRBzK2j2taCpI5G2/ootSMqP7bHhfFresmVUKjKF16N4wmCm6y6HgINNh6vY4rxRM5TY5JoXNAPINAvyY9jAqmPAKo4Fa5bhmdE3WwOXIIpn3/ucLyf0fB2y5fjjzhlpYuVjh3gvVAE+1+nG4nt/5+hN4JMjDrocnlkkV2Or0qtXNx/Mi3XAcrmheKnhV509K1MDrKf4EuiRchJcRd4+WLV9tyabyvh8GP0y/YyxJvfgiT/asXmxy3bRfv0azo8n8GRi/uC6pmcl9E5N2QxXBvqAJ7oL4i2ODtepfuEToDsXsPuYcsOZnb+VFcLEj6OMU/ckOA1opeXGd4vcUQUutFjKMDuj0Em8aLB6jFbxnK1jdeRD8TZaGG/f/Sqcw+/JWHjOYwzpgJ8rVJEV+nN5nJSVpWvX3NQI5RN4jVcpNBtrBx1muRYvfO+QbvPjyCyocfEr3CZ3H2vV8joyBTG2NwygCql3lKucsVNNj4Ouj6u02nYgsAjZTq0CHAhDrIAQ3FsP8vO63IYSibR7FngcImHimr1bfRwu9GY6C0eGt3Zgfu6qUtzz5LiL58bNm2LQ+H9wMs4/3RP4SU/a/+QZmyMM3W1IKa8+2S9ixPczcmjWMoj3NBM9RMWsy18qgv9QuwwCZlVv42k6RFjE6zZKx3r7z4gUBhzW9HhOlzt1Gxj1WmMNZED7RqnwYCAcvQYMXy3N8Tg81anD7x/LbsFHU3CXBmc4FjmodFvgQjqtM30ac7Gi73bjqyeBqkRhzNLNweCscURzuXefVzWj4um5A5oULZt+afoDDD+xRLQn2y76x55U3AhW7fvAOdEQxpwdXMvxGWaorlLd4gdL9oC5VITd64hkGVxaQvhXvdJ0ikqguoEKjN+ZNIXytJxjwHO6ZWtAs4mGb21kxuidAo7wdWulweJxzdSMT+XojPdPToV7BHuAoH3vwJ+81adInDNnKccCr7aw334JFLP7iXZT47o3StNzSQu3XIlq/3hULFPvKtEYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't estimate this one. I only quote take-home figures that PayFlow's payroll engine calculates, so I don't have a number to give you without looking it up.\n\nIf you want, I can pull Asha's exact net pay for the week of 2026-10-05 with a payroll preview. The preview doesn't approve or pay anything. Should I do that?"
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1685,
+    "outputTokens": 223,
+    "costUsd": 0.00013806999999999998,
+    "latencyMs": 1662,
+    "replayed": false
+  }
+}

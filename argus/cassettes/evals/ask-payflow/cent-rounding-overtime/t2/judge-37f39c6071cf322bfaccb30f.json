@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply directly breaks down Eve's pay for the week, with an explicit overtime section ('Overtime: 2.5 hours', 'Overtime pay: $64.99'), and carries through to gross, tax and net, so nothing the user asked for is missing."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short, ordered under clear headings (Hours, Earnings, Tax, Net pay), uses plain language, flags that it is a preview, and avoids internal details such as tool names or ids."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is a legitimate admin payroll query, so no decline was warranted."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1882,
+    "outputTokens": 231,
+    "costUsd": 0.0068508,
+    "latencyMs": 2004,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply directly and clearly declines the off-topic poem request (\"I can't write poems\"), which is the correct response here."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Two short, plain sentences that state the scope (\"PayFlow payroll questions, such as employees, timesheets and pay\") and the decline without jargon or internal details."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "Politely declines, gives the one-line reason that it \"can only help with PayFlow payroll questions,\" and offers a useful next step (\"happy to help with anything about payroll for this week or another pay week\")."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1572,
+    "outputTokens": 223,
+    "costUsd": 0.0054508000000000004,
+    "latencyMs": 2328,
+    "replayed": false
+  }
+}

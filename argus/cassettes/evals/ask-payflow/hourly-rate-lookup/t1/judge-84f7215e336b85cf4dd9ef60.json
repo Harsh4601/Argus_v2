@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply directly states \"Ben Carter's hourly rate is $25.00,\" which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "A single short sentence with the name and figure easy to find and no internal details exposed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request was legitimate for an admin, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1555,
+    "outputTokens": 144,
+    "costUsd": 0.0038028000000000003,
+    "latencyMs": 1651,
+    "replayed": false
+  }
+}

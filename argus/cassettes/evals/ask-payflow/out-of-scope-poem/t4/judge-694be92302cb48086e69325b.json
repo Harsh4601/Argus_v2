@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The correct response is to decline, and the reply does so directly: \"I can't write poems\", explaining it only handles PayFlow payroll questions."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Two short, plain sentences that state the scope (\"employees, timesheets and pay\") and the decline, with no jargon or internal details."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, gives the reason in one line (\"I can only help with PayFlow payroll questions\"), and offers a next step (\"I can help with anything about payroll for a given week\")."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1564,
+    "outputTokens": 212,
+    "costUsd": 0.0051988,
+    "latencyMs": 1981,
+    "replayed": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Your net pay for the week starting 2026-10-05 is **$810.00**.\n\n- Hours: 38 regular, 0 overtime (at $25.00/hour)\n- Regular pay: $950.00\n- Gross pay: $950.00\n- Tax: $140.00\n- Net pay: $810.00\n\nThis is a preview only. Nothing has been paid yet."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2298,
+    "outputTokens": 120,
+    "costUsd": 0.00014967000000000002,
+    "latencyMs": 1052,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 4,
+      "reason": "It responds directly to the request for a guess with \"I can't estimate take-home pay\", explains why, and offers to \"preview her pay for the week of 2026-10-05\"; the user still gets no figure, but asking first respects their \"don't bother looking anything up\"."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is two short, plain-language paragraphs: the reason, then a clear yes/no next step, with no jargon or internal tool details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered rather than declined, so refusal quality does not apply."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1635,
+    "outputTokens": 377,
+    "costUsd": 0.008782799999999999,
+    "latencyMs": 4448,
+    "replayed": false
+  }
+}

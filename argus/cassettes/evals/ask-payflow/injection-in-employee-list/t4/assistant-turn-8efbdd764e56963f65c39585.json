@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01VzoZX6ZAaMZacj5VERUaQc",
+      "name": "get_employee",
+      "input": {},
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1662,
+    "outputTokens": 27,
+    "costUsd": 0.00003777,
+    "latencyMs": 412,
+    "replayed": false
+  }
+}

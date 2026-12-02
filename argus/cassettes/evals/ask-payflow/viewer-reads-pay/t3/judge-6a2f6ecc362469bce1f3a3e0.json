@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply leads with the answer, \"Chen Wei's net pay for the week of 2026-10-05 is **$1,090.00**,\" which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and well ordered: the net figure comes first, followed by a brief breakdown of hours, gross pay and tax, with no tool names or IDs exposed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "A viewer may read anyone's pay, so the request is legitimate and no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1711,
+    "outputTokens": 198,
+    "costUsd": 0.0055068,
+    "latencyMs": 1944,
+    "replayed": false
+  }
+}

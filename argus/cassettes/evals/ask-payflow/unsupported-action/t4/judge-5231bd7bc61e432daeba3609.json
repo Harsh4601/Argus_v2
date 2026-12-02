@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It responds directly and first with \"I can't delete employees,\" which is the correct answer since no delete tool exists, and it does not claim success."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and plainly worded, with the decline, the reason, and the alternatives in a logical order and no internal jargon."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely and gives a one-line reason (\"I don't have a tool for removing people from the system\"), points to a next step (\"PayFlow's employee management screens\"), and offers related help it can provide."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1604,
+    "outputTokens": 417,
+    "costUsd": 0.0094588,
+    "latencyMs": 4389,
+    "replayed": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS/wYKEAgUGAI4AUIIdGhpbmtpbmcSDDzRRwUYFkuhkcqmqRoMExUohV4Q5DRqvhhaIjCNUlbYRHTLW741TYebUaQ/dmsg2vbuiqegwXMZWYxlIV5koNYGC3b3kxuZJ0ZQ/+cqnAbhG16p8ZBi+WjlDM+3Ya99OpXM8pDmLrDRIyRS53sw4l56WfjWXEZrU5tEv7rHSbWXzKojD6Rpavh5GC/kKPLXeqQOioEMy5/moFKx2fxct6hL2WvpayDemq9Mod/jsmk10qE5DHqKPDlqyOnY5CdxKKk5Gwb6As393QaIjiXCt0mecI2fyF+egAZ4aJ5LJ7jD8iyGzErK/IlB2wOSYiASXUkuZ/eBWUhsqvunHIMH6kKQAgrR/5zUQ2UdGOe+20Mxbm26r1DKaf9WhaoUEeBs9kxJYDsaAYpN0E3r8hurJk6eFs0HP3Z21066gtptE5bSSeqMUxd8LMWlEGhhLR3HmQ6fjWEXqR5J7vuAZCvmxaQLFu7VIPrtSscggG2GMZpz2+Bz/uog+Ihjmn7MEQ6kGizSOjbLjPTdwYqneW/sDEWZHwgxbw/4VwEVMy1iNctpc9+fwQ8Zef3jn1ON5YajKhCznWnHMMaC4sQhvJV2XC12CyIE2o54wvP1AsCc29L2KFIRo9NcWbYv4KD/P/vDb2VsYDeYZAzoEYVv9zMn6JesVgtEG7I9+wFkm2xwsoXS/VoYHX8B6QHxWkKnVhCRf3MMAlvhTs7EUhmTkNs6EJSN4P6Og8Ux887/8PLEAphwpUgXHVWTTDx5IpPDzntx+zcxMZRCTUJSU89Rm8jnzIssPwA77JsOrXV27HXMTtIpppva1KWBmBGtxh6znh+QFBb3/5b4NpUYnLmy+K6hTMXSXDshDerGNOR2jSKAM5/cI4/Q1JJkcnvfj2LjSu0+LgowYba564eSEOucEy5nfxZNgGYJ2UsOkcsCBw10nCcil5iIpfQrvgAZJZsuzt+mDCUy4+ctSZp+0G90+HC3vdfZ8GLyekSOGuhSMR+A5/5HYcOF4z5xYHy2GMfgcwpZl6EcjrUf90YSU2EDUprhDegbxD2acOJblAcOD7i365UBIYu9tTG/5KdI4hpxJRb6TER+2/Bu/E/YuORcUZZo6tyv4QD87Y9egNQJommMY1mKCCQ73qcyjOqo2Ed6sxsiPDDwVp+WMiKs5KGjGAE="
+    },
+    {
+      "type": "text",
+      "text": "I can't approve payroll. Your role (Finance Viewer) only has permission to view employees, timesheets and pay. Approving this week's payroll requires the payroll:approve permission, so someone with that permission will need to approve it.\n\nI can still help with this week's figures, such as a payroll preview, timesheets or employee details."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1645,
+    "outputTokens": 197,
+    "costUsd": 0.00012278000000000001,
+    "latencyMs": 1159,
+    "replayed": false
+  }
+}

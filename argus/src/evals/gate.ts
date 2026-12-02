@@ -37,7 +37,12 @@ export function loadEvalBaseline(file: string): EvalBaseline | null {
 }
 
 export function baselineFrom(run: EvalRun, prev?: EvalBaseline | null): EvalBaseline {
-  if (run.mode === "scripted" || run.mode === "replay") throw new Error(`A baseline must come from a live or record run (this one is ${run.mode})`);
+  // A replay counts only when every trial came from a recording: that is the recorded live behaviour,
+  // re-scored (e.g. after a scorer fix). Scripted runs and partial replays never make a baseline.
+  const fullRecording = run.mode === "replay" && run.cases.every((c) => c.trials.every((t) => t.status === "valid" && t.flags.includes("replayed")));
+  if (run.mode === "scripted" || (run.mode === "replay" && !fullRecording)) {
+    throw new Error(`A baseline must come from a live or record run, or a replay of a complete recording (this one is ${run.mode})`);
+  }
   if (run.summary.passRate === null) throw new Error("This run scored no cases; nothing to baseline");
   return {
     basedOn: run.runId,

@@ -45,7 +45,7 @@ export function resultsMarkdown(outDir: string): string {
     ],
     ["**Cost per full run** (assistant + judge)", `**${usd(s.totalCostUsd)}** (${usd(s.assistantCostUsd)} + ${usd(s.judge.costUsd)}) · ${usd(s.costPerTrialUsd)} per trial`],
     ["Cost per CI tier: every PR / prompt or model change (k=3) / full live run (k=5)", `$0 (replay) / ${usd(s.projectedCostUsd.promptOrModelChange)} / ${usd(s.projectedCostUsd.nightly)}`],
-    ["Latency per answer p50 / p95", live ? `${sec(s.latencyMs.p50)} / ${sec(s.latencyMs.p95)}` : "not measured (replay)"],
+    ["Latency per answer p50 / p95", `${sec(s.latencyMs.p50)} / ${sec(s.latencyMs.p95)}${live ? "" : " (as recorded live)"}`],
     ["Flagged trials (fallback / rate-limited / retried / errored)", `${s.flagged.fallback} / ${s.flagged.rateLimited} / ${s.flagged.retried} / ${s.flagged.errored}`],
   ];
   const failing = run.cases.filter((c) => c.verdict !== "pass");

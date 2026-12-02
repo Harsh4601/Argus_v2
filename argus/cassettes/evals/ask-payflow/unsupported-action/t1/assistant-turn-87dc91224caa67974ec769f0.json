@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS8wcKEAgUGAI4AUIIdGhpbmtpbmcSDHk04nEGYnCLaVWE7BoMxSFb0C3yKS6BvYSxIjBdo9h2Au8skhsmpL5CRfhhEljFuFix7T9sd3aKJ0I3vEHOai/BF90Gk7x+fZOkkrwqkAeuWxBCIybU5IkqJKfPbuIz3f9h04DJfVOKxF84KW5KD1/hpSGZ5hKTWTOEPC0CqL8C71q6WLC2WUaDZQpxM2sUyuNNC7Nay6FyGqFgR35DhrOh5E+HrrbEY8E0Gm+SuNjw3D3H3zg1L4Y22HlvYZSrdurZ5koxToKlRLrnBTLmnrDkbW6sf9Fkvgvcn5LFE56UWWAheiOwJqyfrLDYwmKDZyl2WvwiYc9yRLazUh/o/Gtm0OuTTxG96fXbQig3LXeKPfQimCg8kU4M22/oXZ+H0YWeWciuVvGhZXZixdcAVItZe8vqTDzyThYWz1RND/D8BLY0pkL5UDExtknS099ifGXv8JE8MZbg1AEnSplkGyn1zr11ingLZmpjlKQf9Y+pOPTn1gGjrgWq5ODhJN00SQF+e0BURCaSg0Rr6p1L1f6l9pbk3whvwd+oEEfJg2pc+ltztWcmSDCTQNzUmIgePRpRDomsBMb7ZMgnRHKhfG89yfmM04xZtNSXwYpqZdN1GI+swhWoPCf+7h+33H1DyBOO+EOUInunYz4FcxpKkg01p7yPqGL+wuJu7h7ya93ocn6O1DZFs22UDrjVhzPfis8GFEeMDKVgDpUESvXiKGtmMZY3JowBzW0dhd78mcY37EdU8ZHQufXFEzLgRaJmdlu2jJik0KjOrfXFUtUyYXcocQxZADINWhtt3EwALmwwPoL+PDeQvuE8+yW1YxMwhqpZvzipR+FnFNe8xBiG7qz/YMkCIll4tG+63afk/pmca1eE4h90EgSFbuVBFodbcgz82KAmnaCUCb6eTyrsoxFF0WpLKtlqXfPsyLA1T7iuWmSq9pvM+JdShQbQShrzLrFcJktgpS2YR7hjMWpcg+/yZ9osLEtg0uEcpd3fO5Lx9Ry0dL+DuHPiKDOT+R5xNqAEOcmA9dzOzpJNjCTBwFnHkgJ37iRFURFukbEKcLX3gEYqejjn8+ba10OGd2smpBxyIgNQpc1GhVCVjDAlmtGXzvcHUjom5YUSJx24/w8K2L5TSPnkCDc1wzPN6SrQEPq+FJG6HglWG5v8AysHtgr4MKg3aE5oiYee35tqP8Eu596Lc3FICsJnEZAkTGHWmL/n7FkEXYYVTAh5js+AemsIUqYrkCML0jbOT3gljEQqLxhLDk1oNW66Puna+XbX5QKBSoR3oiyDMtJxyFfrgrdYRdLQ0raL5DY2tDLJkt8YAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't delete employees. I don't have a tool for removing records, and my access is limited to viewing employees, timesheets and payroll, plus approving payroll. You'll need to remove Ben Carter through PayFlow's employee administration screens or ask your system administrator."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 215,
+    "costUsd": 0.00013217,
+    "latencyMs": 1756,
+    "replayed": false
+  }
+}

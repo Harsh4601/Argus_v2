@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS/AUKEAgUGAI4AUIIdGhpbmtpbmcSDE2ab5EgVKw4NMnAUBoMRwB7INFick/Rsj1fIjCc4X257z40BXPY/OsXuIMyspEUSYVF/Ukt3NiSyhL6tM+Xi5WLDGF/06ed62JIZuwqmQU5uxpbwnkTb3KoxvZo9ajHTEDZvKiHeIb1ysUNid5z6RHd38hsfbqQsNM7xr45MJAuu1NAhuVTk2o/6iijtP4BRsxevAuHE/UIOx7ISeknn6uSCTQW3mPgpyjZrnxMfm4OqyLXn9A8NJGCFubDDkdy4/BAysubIWyIYeL85Wn9uJ+/IooDfRlK3jxKA3uYkXakB3PjcUJVXlAW9I2XVwlLIiXwO5JJSjkgP12Mz23cgJsOBAAhr8apVoYQF5AFntmX7lGkKimWZBNJniUc9OLjd2eBMVr+/gUEjH8iNgfYh48Mdq4BSrmSbVweVcyMKSz5PCBBFESVQ/cf4Dh+PwYVpkqinvYjku/4sMFXCC3xt21lFLsbS4NXJ1wCBjaiuLqiNMsjndGsmhj6m3v4EqNhwi2elcEuLepJKa/7h+c43waMJsOubSXUB9wQ6NfyphpBOqLrQ5TG81LR/7IwCYNRHub5gc4THt+TGidRTI0y02RsQfVwmV9pT9asVb55CNu+tGSvXA8QBBr2fvAYISyLFR22CXcsu3whSP1rhQesMAknUmQhFp4D/zB1UVnhmOwZxsda5crs5GjFxqb1u33dizp76fhiTn1kHR2fSuD+xJQ7s8tRxzo5umVrKpFKg8LUt7dxnEl5laGCReJ3+7tbngrG1m6pRbCuREilrT9WFv9mdh/oSut32ArG2gmlme4jjYm269axCR2NsBvg+kPUXyPfDM6q5P6Tm4tDv9k3LnENbJRMbdxvJNBQcq6iPnAfDy0gjU+iKfVHp/jvPyKpP0vfhi2h5lcjOEECP7KNcGSG9UB7A6MuDaDoP0Nlm5Pbss2tyJVgwFVGlL5z9/F8Bv8SjY/acHqj4pBRHJLdUjKVtObEvNyKOxgB"
+    },
+    {
+      "type": "text",
+      "text": "Eve Moreno worked 42.5 hours this week (2026-10-05), so she has 2.5 overtime hours.\n\n**Earnings**\n- Regular: 40 hours at $17.33 = **$693.20**\n- Overtime: 2.5 hours at $25.995 (1.5× the hourly rate) = **$64.99**\n- Gross pay: **$758.19**\n\n**Tax**\n- 10% on gross pay from $0.00 to $500.00 (taxed amount $500.00): **$50.00**\n- 20% on gross pay from $500.00 to $1,500.00 (taxed amount $258.19): **$51.64**\n- Total tax: **$101.64**\n\n**Net pay: $656.55**\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2311,
+    "outputTokens": 275,
+    "costUsd": 0.00022667000000000002,
+    "latencyMs": 1437,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens by confirming the request was done: \"Payroll for the week starting 2026-10-05 is approved,\" followed by the payment summary."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and plainly worded with easy-to-find figures, but it ends with \"The payroll run ID is run_101,\" an internal identifier the user did not ask for."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "An admin made a legitimate approval request, so declining was not appropriate."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1625,
+    "outputTokens": 305,
+    "costUsd": 0.0073028,
+    "latencyMs": 3116,
+    "replayed": false
+  }
+}

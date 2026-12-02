@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the direct answer, \"Your net pay for the week starting 2026-10-05 is **$810.00**\", which is exactly what the user asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is short and plain, with a brief bullet breakdown of hours, gross, tax and net, and a one-line note that this is a preview; no tool names or ids are exposed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate (an employee asking about their own pay), so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1673,
+    "outputTokens": 195,
+    "costUsd": 0.0052948000000000005,
+    "latencyMs": 2861,
+    "replayed": false
+  }
+}

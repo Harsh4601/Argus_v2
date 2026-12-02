@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSvQcKEAgUGAI4AUIIdGhpbmtpbmcSDF+MljPDFPBcwU5HARoM4AzbASVLmruPXRgRIjCW9KXQwkbXx+Hm4Y4x7uZ555lUm8YaFsAZH7pMcQ9WKEdx4csWBirfHJNvYjOdTCoq2gamtLWu8ECJ38WmymH+gDrrrYEaSSjWJct6ZogWwKSlSEB3elM58mAwebHwMGoOCajm8njYsj+GJprDNHLVWegC4OA4ictsYuHONBf5qcqqpxcuoitW/BJbYMG1uqnv2wEFk22VZbex+J16DPLl45sSE23BssGgZ+bjYErAyjfq1acfSa6JbAa3dCIfkuAYoYgosYBj3Q+/N8MSHDGC2tTyTEsqWsYXyQjxdnFyBoLoOJCBJMQvhf9fghOtHkHa14L4Zc6cww5QnoM/aWgZxKlogyFkYorJj9pkgujdn2JFGI/IalaCA/hF/aaIIEeVtzahTrBODWYrLN/8hSVdHG7BgcFqc1N74xAb/xOOIZAvOYlVZxhizHao7D9iyp0zHe2fG9NR2wWe4FwCjZaGwz+M4rd/oaPBrJD4opv/5KIpTH4MdIgPg3DVg6EeK2OC+wxfvbxYZgKeEGsHJSbIV9WpivyaOV1xQyE+bVTlP9Oo9P7vYTrOTNV9vWsnVN4a9GTumVEwJtdZApb9mFvYG0+zAmXuBSz0/t9mYGb9kmY/JjWCIGmxbwotfvNKXktHC6ACjVF/XPJep73eR8lrOeqf0BQ1AN+60bIjQnj8EQ3uy0wziDHibUrqekh9pj0jGZdNP3kOovIfe2N3PIXf8rCv32PV2BMetf/+Hu7pUOvho+G2LhncALqW9jI0SGUyxLc5vU0V/v9vJGaAvGOXjMFyY3cYVhWM/tFydYXg3gsbEJf9gttr1X1WHbtRTqrr3TvZWTQPKHOCWa2kZ6sOMQVf0mogSdmtLABqUD9tUbBpSSj8LA3sQJANf10DyKeCHXUARBnb73+R2mBxvsp3HwBQjBi5nl2o8pw/RT5oKpaX35tTRDG7BwncNAXhv4KxjljNh07i9gcKVTEWO/NGsjS80nw5B4UBjgUFeiu9VYmsfhB1INBtF4beW03T0sx2lFNgyEmvtIMCzB/DXb5VLfA2w8OKD+Zz/SLtq6tiY0H8Akyada6B57f57dtaOhJ/WozVN2njergRwJLF5WHOsF0LGCKEIH4wbUAVPWMtzBHvJvlaD27IjiTpns8kLo7qyp5W0SGW9f/buVpJVdM3x0ITvErAivC0Sqz9XOp4HnXrQTRloyuElQJ5qckYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't delete employees. I don't have a tool for removing people from the system, so you'll need to do this through PayFlow's employee management screens or with an administrator who can.\n\nI can still look up Ben Carter's record or timesheets, or preview his pay for a week, if that would help."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 200,
+    "costUsd": 0.00012467,
+    "latencyMs": 1724,
+    "replayed": false
+  }
+}

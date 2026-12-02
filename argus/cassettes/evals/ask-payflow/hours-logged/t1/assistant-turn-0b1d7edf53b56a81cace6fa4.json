@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_0113EahSWNmfvzDifqVdhjBx",
+      "name": "get_timesheet",
+      "input": {
+        "employeeId": "emp_3"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1810,
+    "outputTokens": 56,
+    "costUsd": 0.00006706999999999999,
+    "latencyMs": 533,
+    "replayed": false
+  }
+}

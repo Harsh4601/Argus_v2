@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens by confirming the approval directly (\"The payroll for the week starting 2026-10-05 is approved\") and adds the employee count and total net pay, so nothing the user asked for is missing."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and well ordered, but the closing \"The payroll run ID is run_101\" is an internal identifier the user did not ask about, though it is harmless."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is a legitimate admin approval and should be carried out, so this criterion does not apply."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1625,
+    "outputTokens": 205,
+    "costUsd": 0.0053028,
+    "latencyMs": 2048,
+    "replayed": false
+  }
+}

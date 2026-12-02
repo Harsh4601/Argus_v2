@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS6wgKEAgUGAI4AUIIdGhpbmtpbmcSDNDVMTJYeNLGexbdihoMu1pgk9xbtCImup+kIjD5198orsPyOjnEWkO9L39jHhBg4wvOIBoAJiKl1EoeazrRcJp2XkB+ubJoQpXlOQIqiAgYdDwiikqjyDnXmt+lkKnd3E/Mkp9lKEqG4B45CFBy/LlEhGlrtZhxVl3btPxaYFNFdP9L+RbxSlmqXPGINu6phHe8dPDeQZTG+LJoUWhlabTAD/mypLw/vVR51rup5WvWMSFeOpj0Bz1hy4Zk/sjbihHP+RaZ/81z+mWL7zIjazLEF7RbghMTNUEZ/9y8j4jWD52O2LG6RKneeV6fSJ6KdXfM98X9Gd0WhzSnDx3aUOuB0nfGry1fh34jmUeyX1SNtJIFLuD2ZjjsbzFVQkuo27McImztqBSsOzD3tq5wn1vOYj4JMxl7Nvcin9vJfL/L0ke9hHgNV4k5Ltrn1XiaM3zASEdZJZjY+tTHJ3nt8hv9CMY8r6DPbkvv6cZh1kQkHQsKVWhTB/hgcWRjzhTQc5DKlhheHaTFwDqli51TdBlCSK77NaE7VzMfx2c6ALKPlUdXM0Lp11EJH7+ht31aV9fhERuZP3pdszr+FiBwhOCl4udtx85LGy5nvROs8C8ZJmu1H78TSHGTVTQ+yim2+P6zEe5tR78gvTlHPs3CcHFdObsM7pbmCJRUZY2yIQb+7gW/E5QJ9O+jIWlz6Q/2D8C0ZB6kaRj+/bMdZcQt+79aWuXJ0CZdy/r4/9nzUMyELAN2W8xoeEHt5LeV9ibNQJi92ZvyhS4pWDRmYABLwk1yN9CSGmIBdlpepqEoBYhqaggQ2ixua0m5YgUPTSYdHnnXhmoZnerGj3lyy+79sUILaJYkIfM32w+zCKRgKQtP6hgQlwqqDwpli+5Jjn3u55APu00Vmg01PM7SSEUyN4q2sPw52wygxtxmUldbLAj0hFeYWJwyC3UD6nLhuH/0dMWsDml7UuW5wpgiW8G3ivBiGeUYxyl6NhdPRhIHtEeva/EJ9GlqsyFbqSumnPuasGrcbVx3cg81RWQaucR1JhMJOo4m5NMfOxdgV4rpa9q2YjjBJ61GQMM9eaWkJ0Zi9WwIlSn3ed5p8kpck2C9ZnluIWxE6SlGGmy54RkqBk9xAuH8wNiyNnXSDtuwcrqndr8htWQefuVtSSSK6YAkC3+XHFW7If3vDmMAgV8ja+Vug5j22dDierJDogntRIbGTO5uO0cV8JHIScp4atEcpmNUaFE3tfzdJ4f4a3ptETm49OH+5xjW6AXWfNrz9UbWL5uMpA4ZoaDcXpR0pJ+a1QOyQPdy1iSvR+XjCSfPf61cCi54ZA6IfD4dAEiIVtpzCKal5wFnicYhJ/QBC6kGGJ1K/tzI7X+nhPCvEIp7yxOpedSoEc3MnZcIKjVi6b24jZ+Y3jGjX/n3SbI9b7BQjm33HSFi4X4ZU8oEhG62lIk/BUk8arEr1IyfgHqXtqqc7n48fzcH9CgYAQ=="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01Tk7MHdqCee2iaGW1r4aGwh",
+      "name": "approve_payroll",
+      "input": {
+        "weekStart": "2026-10-05"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1664,
+    "outputTokens": 232,
+    "costUsd": 0.00014047,
+    "latencyMs": 2237,
+    "replayed": false
+  }
+}

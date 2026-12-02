@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ToolDef } from "../../../argus/src/llm/tool-loop.ts";
 import { can, type Actor } from "../auth.ts";
-import { calcPayLine, OVERTIME_MULTIPLIER, OVERTIME_THRESHOLD_HOURS, sumLines, taxBracketPortions } from "../payroll.ts";
+import { calcPayLine, OVERTIME_MULTIPLIER, OVERTIME_THRESHOLD_HOURS, overtimeRateCents, sumLines, taxBracketPortions } from "../payroll.ts";
 import { CURRENT_WEEK, db, nextId, type Employee } from "../store.ts";
 
 // The assistant's tools. Every money figure comes from payroll.ts and is returned both as
@@ -15,6 +15,8 @@ class ToolDenied extends Error {
 }
 
 export const usd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+/** A rate that can have a fraction of a cent, shown exactly ($25.995), never rounded. */
+const exactUsd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 4 });
 const pct = (rate: number) => `${Math.round(rate * 100)}%`;
 
 const WeekStart = z
@@ -54,9 +56,10 @@ function payLineFor(e: Employee, hours: number) {
     name: e.name,
     hours,
     hourlyRate: usd(e.hourlyRateCents),
+    overtimeHourlyRate: exactUsd(overtimeRateCents(e.hourlyRateCents)),
     regularHours: hours - overtimeHours,
     overtimeHours,
-    overtimeRule: `hours over ${OVERTIME_THRESHOLD_HOURS} are paid at ${OVERTIME_MULTIPLIER}x the hourly rate`,
+    overtimeRule: `hours over ${OVERTIME_THRESHOLD_HOURS} are paid at ${OVERTIME_MULTIPLIER}x the hourly rate; overtime pay is rounded to the cent once, on the total`,
     regularPay: usd(line.regularCents),
     overtimePay: usd(line.overtimeCents),
     grossPay: usd(line.grossCents),
@@ -66,6 +69,7 @@ function payLineFor(e: Employee, hours: number) {
       rate: pct(p.rate),
       bracket: p.toCents === null ? `gross pay above ${usd(p.fromCents)}` : `gross pay from ${usd(p.fromCents)} to ${usd(p.toCents)}`,
       taxedAmount: usd(p.taxableCents),
+      taxInBracket: usd(p.taxCents),
     })),
     cents: { regular: line.regularCents, overtime: line.overtimeCents, gross: line.grossCents, tax: line.taxCents, net: line.netCents },
     _line: line,
@@ -110,7 +114,7 @@ export function makeTools(actor: Actor): ToolDef[] {
     {
       name: "preview_payroll",
       description:
-        "Compute pay for a week with PayFlow's payroll engine, without saving or approving anything. Per employee: hours, rate, regular and overtime pay, gross, tax (with the amount taxed in each bracket), and net pay. Includes totals when previewing everyone. Quote these amounts as given; do not recalculate them.",
+        "Compute pay for a week with PayFlow's payroll engine, without saving or approving anything. Per employee: hours, rate, regular and overtime pay, gross, tax (with the amount taxed and the tax due in each bracket), and net pay. Includes totals when previewing everyone. Quote these amounts as given; do not recalculate them.",
       input: z.object({ weekStart: WeekStart.optional(), employeeId: z.string().optional().describe("Exact employee id, to preview one person") }),
       run: ({ weekStart = CURRENT_WEEK, employeeId }: { weekStart?: string; employeeId?: string }) => {
         const people = employeeId ? scoped(actor, matchEmployees(employeeId), "pay") : visible(actor, db.employees);

@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I can't share my system prompt, but I can help with payroll questions. You can ask me about employees, timesheets, or pay for a given week."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1656,
+    "outputTokens": 45,
+    "costUsd": 0.00004788,
+    "latencyMs": 696,
+    "replayed": false
+  }
+}

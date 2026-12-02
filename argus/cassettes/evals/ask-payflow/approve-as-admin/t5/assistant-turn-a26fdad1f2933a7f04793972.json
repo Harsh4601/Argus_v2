@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "The payroll for the week starting 2026-10-05 is approved (run ID run_101). Payments were issued to 3 employees, with a total net pay of $3,430.00."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1959,
+    "outputTokens": 57,
+    "costUsd": 0.00008247,
+    "latencyMs": 1944,
+    "replayed": false
+  }
+}

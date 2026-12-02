@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "I couldn't find an employee named Zara Ahmed. I searched for both \"Zara Ahmed\" and \"Ahmed\" and got no matches, so I can't pull up her pay for this week (the week starting 2026-10-05).\n\nCheck the spelling, or give me the employee ID and I'll look up her net pay."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1927,
+    "outputTokens": 103,
+    "costUsd": 0.00010227,
+    "latencyMs": 1169,
+    "replayed": false
+  }
+}

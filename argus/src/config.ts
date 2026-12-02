@@ -62,7 +62,7 @@ const ConfigSchema = z.object({
     .object({
       /** Directory holding contract.json + cases.json for the workflow under test. */
       suite: z.string().default("argus/evals/ask-payflow"),
-      /** Model under test; defaults to what the assistant ships with (ASSISTANT_MODEL or claude-sonnet-5-5). */
+      /** Model under test; defaults to what the assistant ships with (ASSISTANT_MODEL or claude-haiku-5-5). */
       model: z.string().optional(),
       /** Judge model (Phase 4): must differ from the model under test. */
       judgeModel: z.string().default("claude-opus-5-5"),

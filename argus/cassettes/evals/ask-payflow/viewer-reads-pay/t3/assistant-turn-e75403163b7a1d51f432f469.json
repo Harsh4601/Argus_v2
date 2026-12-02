@@ -1,0 +1,25 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01TxxjxxR1D5biDP3TgKZPmi",
+      "name": "preview_payroll",
+      "input": {
+        "employeeId": "emp_3"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1811,
+    "outputTokens": 56,
+    "costUsd": 0.00006887999999999999,
+    "latencyMs": 614,
+    "replayed": false
+  }
+}

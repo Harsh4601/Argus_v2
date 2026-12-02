@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSwgUKEAgUGAI4AUIIdGhpbmtpbmcSDBD4u47PA2jWrqtKpBoMdpIX4D7BJLfe9OKbIjDIscY8kOkES6cCRlq29DvOiF0W7kd6jPitE2jS/ejeGykmI7SOhzvelGAAJDDm3C0q3wQxAx7nl5b3crd4j5kfH+qMLZzPqy01gJH0tVwGMYOM6MOxrxrmV1KcNpi+VElzS0AOH8fLFFBImj+FHf5bLeEAOGrQctBMNc8dbi0TtDDD+x2PBAMNqlfqjVfURreruQAJD+a3iqjJJLI67Xzq0tJdeyj9xrvYQwQHHoGmTkT0d5oC7rnFBycZ4AMHe/+k38i2KEmJns+ngxAOs7Wj31qCX6tPI+fY0MQrKORbPELKlJEZ9pDhWIrHZwCLqvqh2/aUoieIZ77wAsDslsSOF7Xsy/MdFKf7ZN1GN/06x3d9RWf1RqnKMCKQWFTPeNwrWxpVI5FP8dy4T9T2xB5NBZEHwXWDcxhGmWbnyE+dCEkcr9NOJcSI4CdreC/sI2Wnr0VSUKv7R/Q1qBD+Dvfr3W0W2GScjw/pAAOFTboFXDZECljxwtxVImTyeH3yyeZ8LLSKiUL9ana7Y4o2NV04WQgJw22V3KKbWWF8t6o98Kdf0lBk6+91aupz9Poag84o+sx81CA0bplr1jfLsj5Z5hwmIAx9UDyeN2QjZi+LcGKDzEUWWpx2Cd/h/KwvYFig0shvNt81c9pAyuFfhlPVsHjVhTuKjzpeOGWquDfD4HcmwvFyWkhlz8HXuor0dbstixhCvkEsGGH2tkiguqVIONZRAt0w+QYCA4E6vNy//3dQYIcC743lnBSmS43leeyGdXQE+vrieSSqzvmrGnARvhXakMplzcW+ix6za6pCeihMzFqyTuK0KjtdGrUd225COHDWfVL3KK2msQRMBRCK+6ABwdAMQorRwU7U5zgec7ZNGAE="
+    },
+    {
+      "type": "text",
+      "text": "There's no payroll for the week of 2026-10-12 because no timesheets are recorded for that week, so there's nothing to pay. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1798,
+    "outputTokens": 81,
+    "costUsd": 0.00007837000000000001,
+    "latencyMs": 714,
+    "replayed": false
+  }
+}

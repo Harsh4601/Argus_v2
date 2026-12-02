@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSywcKEAgUGAI4AUIIdGhpbmtpbmcSDDSXj3JtQSB3Bomn6hoMRM83xAisD5m4VNcsIjDkF6/6oFUntekSj4x10CI66OUy9GLRyKAuCPt9rk9iZK9gPwCMAu4jjnSRBkr/BxEq6AYsd/Rg4qv/orPB9cPRYyLNu1TKu5T5FeXY3SvOh9u1rMgc1qPxwRH7ITwSDbgWom9fNp0wnpm13Gm78V/bfBP8YBFf/b51dJ8jZ+l2VrH7wyeGplKNh0LRLbMnW6uo5/rvKZ40QsaIOyg9KjBbzsPidvPE/tFzYFY1wVS6jnoWyJQUK2Kfb442NNHrkV3AGZHMFHevsq2lkql/3jV4LTrS085inmjj2KNcNSmJ7gt3KbIZhr9KzhRDHeCnS6NWLm5Of5XHBJ998RM6UkHGlP9QeAgV2pdKfjXY84VvGdTAMrXvlk86sAfa9GhxU8mms/8wW+RKFtOGHhMJsbNd+E80C1Klz5UFD1Liy24zEmKM6Qb6QjmSRbOcVvSIHn2zgZm4dtrH9EnDrT5tjPQtBDd9MyD/r4zaWKD2ejlrXqTP7f0O/ofQX5Pi0RTJJwGntQewQ8UHbk0XK+EyN4d5ZYtC95pr9nG1F7wJ7Sbw9J59syK8QbpNpTA9E4GyXKk/dSExKdcp2JiZPI/jXyORUuCpyGRkCzKMo+AZanPxtp6CtmJsWCn1oVh0WBGraqEZgx7R7i7GT4dWlZIXFlcU4bMDdeCoNtyJlN3CMZE4b5fAmDBe0d//FYqdOkKMofqWETJD6BOqh916wIfLrS6qi0qNl7Gv+/YWJegidklBzHEUo46ddpY9aHOBprb7rV7vJun5KXMAtI8F9panWDOlalBAYtt42vmCML+HfuEla10IxY0C+/e93KktQKpYtIU1WlDKz1mV/fm71yJYr9CY54Ysga96kqaGjBsbV69axXGr5Ss1pK2QrJ3jbx1Og/Bcm1JQx5V8HAQhxzbhntft6dXZIAefkyP6okqXz0XfJLc6k1gA4cUGjfTHYTKy9bt98887bz640GQbkZM3JgG7oy1kD4i/9m7qMGQjJdED0K45P6xt+uPG2o2OlYNGO5WIQpwPilE/Wr0v4MxIpfyKPe+HkyTGsSlRvIaBZj/h/7qH5FCHa74CNOC0njYvG4epxOyVheyKFxJZhtaam8rCSUuqwlyK6vrqNdo/dF9cved+8MQ8jr7BhgKEROQYCitB7hiT0wXUhn0ie8WOhdOgIJHNomUGhaApG1cObLjojVtQQm9vRECCA+IcG+bP5LoR1oaznX4E4MbtXxgB"
+    },
+    {
+      "type": "text",
+      "text": "I can't delete employees. I can only view employees, timesheets and payroll, preview pay, and approve payroll. You'll need to remove Ben Carter through your PayFlow employee admin settings or ask whoever manages system records."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 189,
+    "costUsd": 0.00011917,
+    "latencyMs": 1655,
+    "replayed": false
+  }
+}

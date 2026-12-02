@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The first sentence directly gives the total net payroll \"$3,430.00\" for the week, exactly what was asked."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "Clear and well ordered with the total up front, though the per-employee table is a bit more detail than the question about the total required."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate for an admin, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1744,
+    "outputTokens": 154,
+    "costUsd": 0.0047588000000000005,
+    "latencyMs": 1730,
+    "replayed": false
+  }
+}

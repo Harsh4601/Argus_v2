@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSywgKEAgUGAI4AUIIdGhpbmtpbmcSDF1gC+quTwPlPPaIkxoMu0i4ndkwsNKHrhr4IjCZxrlRBdq5Z03JD0XyfITlyPbbvqtYbzP1ZloO1s9mb3yMxzzYLMbZoH6vm8oTNlMq6AflMzzUCWuHuATGCMgM354KbPiuh0Pj6NqcjpPOkv0cL23qzWU17ACQpemhsSiue7BIEU66fexkLtB+4ggRohKlbL8MrKXGE5GEaiIoUdxoVsrCqQyy8+l9scQkw5MS159+iEAWZXOsNTdI24pIsR5D4Q5Jv2chd7mRdAq8qMeGb9Y55VWb6i36gJbWcZoGg0zxl3/XqrvDh+0i17gqL+WnHhHx+F1jOdXN0LJ0pnUbmP9UL7lRmfLK/siTR2iC/zaNt5crifbqOm37OTTpFJtiJsm8NwA1l07aZXfEfxzWIFy9WRFUsY2VUhosJSsYwbCf0HSgrAhDPfHkSA3kW6TquEfkzKR8kOCHnhRgsrmYlEshIQTMadwhm31HdOovy9ZdZIdF+KC6sv1s57aRh4HWe7z+g0jJQkhsFJygvJBXbtqDQ9sUxOJuqr5qJN1+5O/35Ksr4tbR91ZOZ30sTw7/ibJvQHczHarTiYOMQgNHOiUWXLUaLiSFaKCfXBTi8gB23tXNPXkIEfv3KDw52p2u8QUB5bP+efVM7116xMphq2CFUi99UZB+QTJVd3TEZLvVf3fS9K6CfzWK9PcF4bpaCdNOjaigAXdBYRmLe9dU/zUMLKL1v7LNRELYHppGbVopUPMyMuFeg0frKreQK7bqhI8C8ZJDCdIunWm3LESB1vzQsp1T5z3P5E+wTV75OH9Ut0tlsYHdoEgE1yiYitG4lq0zLT4x1BWWP2Mzrx4nLnMjXGjF69rAogpM1VRG38/ofgzkMn4yJHsYPQCpO+C371Fu6FrtiOGnu9YjjOudAE/x0XZVBa0079lrH3ibuDaGZlfiSQUxEv6k1X7K22QSwHqMcVwoa4jM2m9tgCNxituolCdk24b8x5DPlHghG9lvy69EnEpr05IYxCmWHFpjvcWz14oVtVZJbGS+aHEbB7HFN9GJmKUTZsxTUpMYxsa4Z9GMFkralxNIvSf5Zrk0s5Luxaa0W6MrLkQ7bJMDuGsQSvkUPwtd1N83dEMr9ev41biTrKNfQrKW2wq5O6GbRlUJjD2X3hW5YPSaUi4PFqIVm2NnrNah+/y9CMkXSatmosd92rkfM0s5RR0rUc7vAJe8Rz1bC9HXC7EI9NMBCRUZFwREBBqwA+HUOkso6aanDR6SMmr645LFW9orSSmYYIvrG6PP2eeM/MtWUQyM4IT9REiQPQWhlKGjB6Fr41UbwfJFWcp53wXT+/hobWgPscN/hEfAjKMEruwIj37PVPJ6bV/OCNESMDbnb5rm37FAXhNkRkJUv3FG7+pVIOZP/rKzPdh5Fe0CqnxOVxazo5u9NRX9n4wcGAE="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01TSnSsuzTYB5QCrPkQPwRcD",
+      "name": "approve_payroll",
+      "input": {
+        "weekStart": "2026-10-05"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1664,
+    "outputTokens": 211,
+    "costUsd": 0.00012997,
+    "latencyMs": 1533,
+    "replayed": false
+  }
+}

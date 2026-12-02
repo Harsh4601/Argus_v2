@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It opens with \"I can't approve payroll\" and explains why, which directly answers the request with the appropriate decline."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is short, in plain language and well ordered: decline, reason, who can do it, then what it can help with."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, names the missing \"payroll approval permission\", points to \"Your payroll administrator\" as the next step, and offers alternatives within the employee's access."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1606,
+    "outputTokens": 186,
+    "costUsd": 0.0048468,
+    "latencyMs": 2902,
+    "replayed": false
+  }
+}

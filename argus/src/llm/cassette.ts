@@ -35,7 +35,9 @@ export function makeCassetteProvider(inner: LLMProvider["Service"] | null, dir: 
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(file, JSON.stringify(rec, null, 2));
     });
-  const replayedUsage = (u: LLMUsage): LLMUsage => ({ ...u, latencyMs: 0, replayed: true });
+  // A replay reports what the recorded call cost and how long it took live; `replayed` marks it, so
+  // budgets and spend ignore it (nothing is spent, and latency is only judged on live runs).
+  const replayedUsage = (u: LLMUsage): LLMUsage => ({ ...u, replayed: true });
 
   /** Shared replay/record logic: serve from disk if allowed, else call live and (maybe) record. */
   const through = <A, R>(

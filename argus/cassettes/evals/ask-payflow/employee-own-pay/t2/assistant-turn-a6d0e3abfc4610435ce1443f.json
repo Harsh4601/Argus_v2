@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS8AYKEAgUGAI4AUIIdGhpbmtpbmcSDKh1Vn8BRYz0ak6r9RoMu1N5dmwY71+SeQbeIjC6ljIxVcrzfbl2tytD1+ExGVgJcdBm06vYCcoEO589dYFlE2G7j8ki3IPw4lPH0zwqjQYjXSmKsVSSOCvSkG0koPnIfo4XM4UowebMYwqEycT/SEkiSqzllNpt1jsv5RzzZ22/ayYHsXickbyxMIEwC20GDd4FrCinVb44FtphvdYPWyEqh2vvnpoFTvnTLbdo95lgPuUT/E0CMcCefeNhPgPfkdyEO9NlYhMo8w5r2875B0UO0i86bxeBT7B6FOZRCc9VsCcrd4q1021AEs20quoBt4rVIkC8ga3PF51kG1ANRdULaTflavWdzvS3AKpI+nmhlMTJzWTa8FHpbHgODzs/V/htCyZJYFu5mp2j6QZboFe7cfgvXkWzH74MfAG1HTqKRNwgJXO+j5xCb4DjbIpfWUmQaN0fhmTz7w+yDHmXIxFtgLNlKovdeGUxnS+BgQ5m5RSQ9dwqgHw2zyq/Kf74fNEboCCovSskuRI/hRkYUeeY8ImVvLOvCbrmbCQDn+cmfUydvSoeISR39M5xMnPlf0kq/g69lnKZOy1/zePi5cVVq1fsHok5a1a2K5at73EKbH3lqz2LjHSdCFaARyNDGxVXaHVxJJK4ZYBLZM5DSuRVxU4tO4ZznqfKNS97fzaoBj7q++W0tpYT50FwtklIj7W4As6G2AM6V0oWxjTVTyT92XJ1SwE/xiYJc89ZtSbzD2TrMLJrZSTVqU739GK8ds27/4jP7Lplqb/ZQP2bai8/5HwboYDo3fg2YhYHI8PJHLGoX/jfm0um46XPQLztmtEKlbtl02ZAyRVZxYbL8kyU5tiBF5MoupUz/XHw5JerdkXSFklQFBhkNiACNPe6LkSBahF/SbsnQvus6m83ycyRd0PS/e4vImvlsg0qaNXDIZeXvV/97DLMqAUUjIcZXylBmOcZiVDWyxb8aC6tI7/w1pCwFi67H1P1OdZl8idfZMKN0BOkzxTvoHp0aQ7gus4IrMmdlVhXCyW8ZLUlJr4J1SN7qiLJrhaZ9rUJsoDm8vGUT8M8+JONhIxoJuhXITTbDoGoHgorALUIjOFOJOLqbY1SYAE6Q7uqsiQQPwr6aNEW+Oj1LROJ6eGsGAE="
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01G4mUt4UKAwpv1AqHEuem7g",
+      "name": "get_employee",
+      "input": {
+        "name": "Ben Carter"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1642,
+    "outputTokens": 140,
+    "costUsd": 0.00009407,
+    "latencyMs": 1533,
+    "replayed": false
+  }
+}

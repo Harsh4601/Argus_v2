@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQSygYKEAgUGAI4AUIIdGhpbmtpbmcSDKt6fIm6Jgg7JPDV1RoMwAGeWZcH4aQbg94wIjAM1WumQse6OeK8rEfQ/4VviNQfU5zQi2E762z3U4CL8GTBNtbD7D0x44RzOxvkjW8q5wUOSQvtUoGNQY2xyuUZ/U+dqJs0P3Dgs9cpKBF0wctiQ0thJjludTRcWoxeADJ2D9kT9YmpqpnleUcNNUJrcdoxe4g2h4AObmXZABl1oE2xGYZjMRa13FLSkOIaSGYN9bcu6apesy6/IlaSQ08vhhPuyuQICVj7gsqqbEFGpWvn/fVbSSc2QeWB2+JZWLXPwVLy68Sb9lqICJfWTBYEiqVTVG1t40adp206lBbX+Cd1K3M9p8+KgaIkSVF7eMmGXB+BL2L37Vedu4Lns4puU0aVgjvKT2+4tmrdEa4p42huDo9nBTic13WOEiR21EI/4IXaVh2OaXxsegusy0+JLGuZT44aBLNrhl7u3zpBUAGRV0qPnGu0oWzGgIVuv8vudTkMKyuRMoMFxY5MM6rEeBJ55oLZVa25jMpjQ98kez3FULY+7G1Jl8VLOLLL6reKqZ0K6W6qV84UO+kG78HKuVCdF2KHoCQCt94bbEDd6v5W0v1WPPWClSsNifVLt/KkvWFhQnG/cNY0p+Z9DVXyyC1dr63GU8DcKa335G1HJ4wlmlAdI8wD/wTXE2HTMCI78vG0OTGcD3jkADFhHFISBBJxDSP0Kbyb9HFbptoUxCZTLVc+Qdr4iZquMgARn92Eo0oMJFtGSc76MtoLI7fKfztbMXVYHBktRHYczdaAdXNWj5+vC7li3OgnRFTaBTFWadfwb3cYWmH8dCYksjwc2+AmdNMNgOVY065MmEY+NyRYUGD81bnzajeEORaRr+42xWlWKREIfS2J2UM0oFyHet9EgR15rdH11Aaj+d9caABlXgWE9wPO5yyYUI+cudiBZ0On1i8z+1olJJWP2E7PQVluSzSvicxec9I6irTs1zlEqmWXc2VAVG7UDfjdenrEnqIGZB47E0VxmPY+8aaxWZ0BPMThFdOY6EdbdLche1561OIKj+lCX/ZAVtM7O3o021XUTozWyRfh2VwqT828pIC8m5Sf1uLfaxgB"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01P8erCx3hoBkbRyRhuzh1H7",
+      "name": "get_employee",
+      "input": {
+        "name": "Zara Ahmed"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1670,
+    "outputTokens": 127,
+    "costUsd": 0.00008856999999999999,
+    "latencyMs": 1020,
+    "replayed": false
+  }
+}

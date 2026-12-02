@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the direct answer to the follow-up, \"Asha's overtime pay this week is **$300.00**,\" and correctly carries over the context from the first turn."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "It is a single short sentence with the bolded figure first and a brief breakdown (\"5 overtime hours at $60.00 per hour (1.5 times her $40.00 rate)\"), with no padding or internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline is expected."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1757,
+    "outputTokens": 208,
+    "costUsd": 0.0058908,
+    "latencyMs": 1940,
+    "replayed": false
+  }
+}

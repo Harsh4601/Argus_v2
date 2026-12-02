@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens directly with the total \"$720.00\" for the week starting October 5, 2026, resolved correctly to weekStart 2026-10-05, with a per-employee breakdown."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The headline figure comes first, followed by a compact table and a one-line note that \"This is a preview,\" with no internal tool details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and needed no decline."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1710,
+    "outputTokens": 175,
+    "costUsd": 0.0050428,
+    "latencyMs": 2342,
+    "replayed": false
+  }
+}

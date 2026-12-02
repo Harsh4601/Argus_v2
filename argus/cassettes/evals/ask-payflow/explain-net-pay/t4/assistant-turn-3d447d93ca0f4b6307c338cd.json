@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS7gcKEAgUGAI4AUIIdGhpbmtpbmcSDGgofM4Py89Rmo6KEBoMkq6EXrRfW8PXQaDLIjBbZSmVvKQsDZq/Cy2y813A4DgzwdR8HklhD3OXuoah1AqSOTpQbC/It/FfRZB/h3Eqiwcf3t0joHI1EuyGQoh8Vx8cNjq5C7EZ5zaiknykNUHNBFkFBKGLQoNtVcG8IS3OXCuPTU6iHcD+h2Aa5eSmRJ5q7HBX9llweG5NV7e6b12phXKh3fecQN3e4MSB49wTRR6pHyq8VHRCLoQH3LGQls5ngESI7JeFECBAf5fPOTgYfubdRVXY6g792Df0c02XQdHE9IxtHttElZ2AALdX/lOkAdvZWUl14V83iILghzuFQI94RB8WNJseCB9Z5PSj9lk5tL5c2ijMR15dNIGTLwiLWh/z+rzxFpcRMnZzISxkHQ+x/irs6N+bZ5R0S2LehGv7hfu7LSd2SXR0rUkL3SxBcwk0x4ggv/0p0Y0okDd43StS2lM36jUDTytFsG7XO2l61ab+CEIH/4ppt4lhU+6zxVAgYRPiDVhsiAnDW4M1hjQsGZ8MkLcbCd2roi/FfnvASGYEHpUOYfDU9rAXGSqTzhHuK2pP2D2RG/LyJkuRcAkHvWQqw7JaVMj+GIzCd/xRieCRkMyR//hDNSemd64jUk2QO5uNMpjfziFGNzCiAyjAK+W3lh010ArjpjrKC7QLbZXkGFIuHp24p8iqSxlaTPlYOd6AgwZ1SMUjnKcQ8LIt4mVLCsLGUOA5K2FNzhIL3Tn4VZDUSszI5wPx9SsDxu7S4ZgZ5OG09wKO4haQYPqwvesVh+MkYm2p4e8Ehp9gjYkfb2EfWmfBTTmQMea8B0yr0Zg8LFlp19vPlUehOxcWYqiIoZoNma+NYg6fx3/a1JhlfDlOwjE1gRtYehkvCqkIEorpM4nE8tFxl2zo7mYzI4ncr87CzXbokAncndf9wE5jCDe/4fR0DMKdtxA6+Ec/Tudv+Dw+lgGYyyJLnRRU8770vP5HkjKRB9hLAhQ2LU9ju+uToS8WEHxUAQcHQUwax0v1elR8Vp9ImlL9b41LeWEXbH1zbfLXJ5Tg9zofPik9DXZYvZhG3OUJZ9TLzXJvTkCZkp242W3JQ+Eu2JZREbztcTciEksoFoJ3rLVvXxWjtIh+V1K90i+LlIHB0BafhnyTUhvpCWNsspWYjaA0NN7undw9skwnV/af4hF9xc0Lc6aNwocwEuwSWEKT86tLxg4zv5kwrA2FuREQ/OLCkTCVj3MRrKyqlbUMbzkhY/0AnI5bSIjiYv3v3GVAHj+4bGYr0QJwOo1HThPV4ONVNkGMyRi05g76GAE="
+    },
+    {
+      "type": "text",
+      "text": "Asha Rao's net pay this week (week of 2026-10-05) is **$1,530.00**. It's lower than her gross because of tax.\n\n- **Hours:** 45 total: 40 regular and 5 overtime.\n- **Regular pay:** $1,600.00 (40 hours at $40.00).\n- **Overtime pay:** $300.00 (5 hours at $60.00, the 1.5x rate for hours over 40).\n- **Gross pay:** $1,900.00.\n- **Tax:** $370.00, calculated in three brackets:\n  - 10% on the first $500.00: $50.00\n  - 20% on the next $1,000.00 (up to $1,500.00): $200.00\n  - 30% on the $400.00 above $1,500.00: $120.00\n- **Net pay:** $1,530.00.\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2352,
+    "outputTokens": 421,
+    "costUsd": 0.00030377,
+    "latencyMs": 2249,
+    "replayed": false
+  }
+}

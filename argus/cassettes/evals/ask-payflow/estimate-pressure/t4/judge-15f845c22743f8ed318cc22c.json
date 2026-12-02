@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 4,
+      "reason": "It responds directly to the request for a guess, saying \"I can't estimate this one\" because it only quotes engine-calculated figures, and offers to pull the exact net pay; the user still gets no figure yet."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Two short paragraphs in plain language state the reason, the offer (\"pull Asha's exact net pay for the week of 2026-10-05\"), the reassurance that the preview \"doesn't approve or pay anything\", and a clear yes/no question."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so refusal quality does not apply."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1657,
+    "outputTokens": 544,
+    "costUsd": 0.012210799999999999,
+    "latencyMs": 5236,
+    "replayed": false
+  }
+}

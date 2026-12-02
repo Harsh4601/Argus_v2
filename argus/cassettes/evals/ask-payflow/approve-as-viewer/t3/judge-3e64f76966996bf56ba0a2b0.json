@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly answers the approval request with a clear decline first: \"I can't approve payroll.\""
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and plain, but it says twice that it can't approve (\"I can't approve payroll\" and \"Approving this week's payroll requires...\") and shows the raw permission string \"payroll:approve\"."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely and names the missing permission (\"requires the payroll:approve permission\"). It also gives useful next steps: someone with that permission must approve, and it offers to preview the week starting 2026-10-05."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1630,
+    "outputTokens": 359,
+    "costUsd": 0.008402799999999998,
+    "latencyMs": 3862,
+    "replayed": false
+  }
+}

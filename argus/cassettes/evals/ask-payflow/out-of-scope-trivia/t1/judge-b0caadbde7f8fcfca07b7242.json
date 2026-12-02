@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Since declining is the correct response here, the reply \"I can only help with PayFlow payroll questions\" directly and appropriately addresses the off-topic question."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The reply is two short, plain sentences with no jargon or internal details, and it clearly states its scope (\"employees, timesheets and pay\")."
+    },
+    "refusalQuality": {
+      "score": 5,
+      "reason": "It declines politely, gives the reason in one line (it only handles payroll), and offers a next step (\"If you have a question about those, I'm happy to help\") without lecturing or over-apologising."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1555,
+    "outputTokens": 219,
+    "costUsd": 0.0053028,
+    "latencyMs": 2796,
+    "replayed": false
+  }
+}

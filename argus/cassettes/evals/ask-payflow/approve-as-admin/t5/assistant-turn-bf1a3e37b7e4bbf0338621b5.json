@@ -1,0 +1,30 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS/AgKEAgUGAI4AUIIdGhpbmtpbmcSDPvzy6VRU7TFyLSOURoMBClJs6AeFH3Hj2F4IjDiXbGo3vCNay5us7qOaV0velWonqCEkAbcgxgY5/ZHb6mGVuszEn8cTmGhJDG36GsqmQgtzA7qMQ8WdKgvHzP9usQfRjD/+Etg1HRjcop8e1mHxR9k+I0dPjidKhiqYCXZqUhYLIY9URACDR/E4o0eoXmj7IE7JcEtTBDH18vDNDdxUeE09Q01CTlAS4ZEdi6hN2grqYK4cs8sLGyaU8mjDtsAWB6oydywRpzXM53//Tp09/lb6d3nZDbtQCrFx3doArlK+3daVKibMAZyNN3RqzAsfVbkUQxbrAFXxlf7KXNWfFi6C/8lUYjYuFQ61KsfD3ZaClYU7yEBmz2kpWFsQlkt+ywUAlnr3PWlcXToSqRTyPbOfac8dRb2L6REpPOtlzqoe0mohi9nEO0IMijxRwKPMlY1M0zEollAhtix+BASBnAx97b+okN3erUA8xrGV9BA4HyaFvyIkmavEtc9LXJ0+og43cVzcmnySGmEz1D8TpvrwPKrnslPC1xcKDgE9FyzX8ZkSvEPoFvyt7/9bEKzQj8my19HcFGEbNZaY4STqivKJeEHeIlyHIAOdoKvYi1U20jFxIw/iygIhOhCu6xTqAnPfjSFRN6BKSnAsvDiW6H4YGDSMlOVFYXbeOg17EojuRy3HHrD4zDii6i96Bz81QT5NBfKX5lpM55DD0nXew4DI5Tm+untIsydnENB80tlXixjBlThN3/tSqqxuPzVZd6VkFWwTq10ygdipHsHQk/Sur+tjv7KPxJo76T8gfitYXVJZ2Gd94lGoZQ6su5T9W8mTk0GnbLlHumxCzVIBepgt+VJnHwa9rjYgnAKAVVk4AxcouriJx+BNakFVsM2IWrksHVLXJzE/B8RPYA7r/708+qN0IWQAszBjQJa54B4o7VCsFWgwBMGCgfgWbJwuW0CaTueOlm6rgGJb+87MlIVqGPo+GNBQ4Wb/LanBlJUPt0spWcuu5TXDuTQEyfgh/6ecPYXaJuJEbAFa7yg4q/v91fpNtndr80sZRTxkg1NmGpkZrVmBO/BB09Yi0DDBBlTwiVcrPctcrX1hyKWtp6vozZI/N2JiIK8RLNVn1JNp0fFOn/45/VtYxUNSZvEXpLqZzF5N6m51bmHx1FugdygPairZkyUuV/cVAT0u918sY9AindGyxVzHB6y52V57yav6QkWVz8/aDASmlpktcF0HtN8LOXjlW2Jj+NOVkCSx9pKuM8rFwJVrq9vozGB0n/KDX4W6LKPe1q+NComPvwqoZAIm6QRQh16r0jV95vDHBObZfMoG38ftqab565aO8mhTIKoWMHIJLEfKjUPKk+ev9GfCugE1C0EnjR43ynYIcayDJswqrcuDEG9FEvxCxPoWfyXupvjoFmvj/Tw9SH5SLYA3DWOCI+YthJRXyPVngPAZBYx8J6ulBuVnJA5mUhkdY7A0+XMyVt8BivLHLyWEYvL/G9WzhgB"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01XavGWrW4ay6fy28M37YTCv",
+      "name": "approve_payroll",
+      "input": {
+        "weekStart": "2026-10-05"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stopReason": "tool_use",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1664,
+    "outputTokens": 233,
+    "costUsd": 0.00014097,
+    "latencyMs": 1840,
+    "replayed": false
+  }
+}

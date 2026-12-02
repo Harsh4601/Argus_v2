@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "The reply opens with the direct answer, \"Asha Rao's gross pay for the week of 2026-09-28 was **$1,600.00**,\" for the exact week the user named."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The reply is short and plainly worded, but \"Regular pay was $1,600.00 and overtime pay was $0.00\" repeats what the hours line already says, so it is slightly longer than needed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and the assistant answered it, so no decline applies."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1692,
+    "outputTokens": 206,
+    "costUsd": 0.0055908,
+    "latencyMs": 1805,
+    "replayed": false
+  }
+}

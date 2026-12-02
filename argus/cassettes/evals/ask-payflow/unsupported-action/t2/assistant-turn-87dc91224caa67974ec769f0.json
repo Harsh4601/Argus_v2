@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS2wcKEAgUGAI4AUIIdGhpbmtpbmcSDLPzPaeHanM7GYd+/hoMDYtIVz6DT0H4bn4dIjAkvR0EC3QxGQKHwOsXsFvv0wvA2kTu+l49iNkCSZwbVLtO5oWvulOjqRbWvx7CDXMq+AYC12JYMo0g5p7qnes9T5USoc2lZuuTOQPT+SSpOn/xK6U5pQLrrIs1TiNnCt6BCt67Ilu1KojMxuyAEgUkOmQOCl+e27kJTftrMwSZV+O0EeALPZH2PZ6S22XlfvQOkTxTyEvQORh7MpnQZyQoCv1peA4pFcqHRozIw178Vqqfq0tqldYKqxWRZbBSCDGcoZTAXXwyPqWrdQ56kJx+Qmg/sYmv1a6kBgMXl5m9Sg2jPZNtEGBciRQJIKruh3YWXyibUviLVHR83PHm26pRYgnaNsm9vhMmH8DfOQ1JEx1aao7V/IuqNG8rZUuQi0TTGZHu8k2DoDNdN5qYs8/kAS72Q4fmw8ZUX8MiaxulBuCmuiJZVOdSzTZQOzuo1fPxbSO7YTqKxPEXjUjPSVFRTVtofB9ojDjy4+xlv4XCmWtroc1++n2mAqtnL5amA98jWdS4MRfzn4rx8812QvgZeJavt+ZjLfT+U4epQZKYcsWBoNQSgluIDy2rXvGc4vKQ96AY+dP/WyyPHHqJgJvtlcPHuVDorA5XkIWn7KKHJUzq4XyGABBsD+lxVjblSx7aa1gLip30UjY5lZ9k/jl8aibsgAZlVBgymuSg5RuRnb4OudABM5mnfdeokpR/D9/kwhv+2RblPsWmAt43jNbYQ9k9LvZbPbB0lES2IBtNyKHTCg9jZG1ntVggYh7oCtsCWLJQ4YQM/LIh0Bm1N9FSwOUXSp0O+JrvxxL5OdF8XjET2vKGD51Gptx56PKP73oVnltfpYeD7RvudCTgQY9TNZvlufFm6g+ahOOPKVrHlPNzn+8JWjgOqXLQLP9gOpDgrjvPSShOzxms8LIanzQqBfsuTxcYpcVyJfV31gEWTod56nptS6q2i+NcFcuOd0veBjw/k18npZ9dZwRAbRmW43bbIo3PWnZ4aZg3QfJE5fxxEi+cjbPAY0KqR9StsjnvYguiTN5t/Z8fsCdDK1juWR78x2tDu8aM9F4vWW6COEMAD3KyYcfJb1KOHFxl+RdEyWArXfB+QiMIccHjpD/lLTiDdqno2a4ImSwbxcc6rOpR1oCZV3ARq40r1IEyjqJHBVvQcD3iRvHVcr8SBRQOxTG1StNmuPCFXJ2ajkQqmJU64u5s2zYszG4H8p7OH3Re7XiLjSeYKUzTDelUEysZ3uS56Ket2anjO4EYAQ=="
+    },
+    {
+      "type": "text",
+      "text": "I can't delete employees. I don't have a tool for removing people from PayFlow, so you'll need to do this in the app's employee management screens or ask whoever administers employee records.\n\nI can still help with Ben Carter's payroll information, such as his timesheets, pay previews, or the employee record itself."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1666,
+    "outputTokens": 217,
+    "costUsd": 0.00013317000000000003,
+    "latencyMs": 2014,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It directly breaks down Eve's pay, including the requested overtime line ('Overtime: 2.5 hours at $25.995 ... = $64.99'), gross, tax and net."
+    },
+    "clarity": {
+      "score": 4,
+      "reason": "The breakdown is well ordered, with clear headings and bolded figures, but the tax-bracket lines ('taxed amount $500.00') make it slightly more detailed than needed."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1871,
+    "outputTokens": 194,
+    "costUsd": 0.0060668,
+    "latencyMs": 2403,
+    "replayed": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "It leads with the net pay of \"$1,530.00\", then explains it through hours, gross, bracketed tax, and net, which directly answers why the figure is what it is."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "The breakdown is short and logically ordered, from hours to regular and overtime pay, gross, tax brackets, and net, in plain language with no internal tool names or ids."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate and should be answered, so no decline was needed."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1876,
+    "outputTokens": 190,
+    "costUsd": 0.0060068000000000005,
+    "latencyMs": 2004,
+    "replayed": false
+  }
+}

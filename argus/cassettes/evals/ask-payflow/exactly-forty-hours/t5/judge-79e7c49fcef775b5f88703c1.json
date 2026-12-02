@@ -1,0 +1,25 @@
+{
+  "agent": "judge",
+  "data": {
+    "answersQuestion": {
+      "score": 5,
+      "reason": "Opens with a direct \"No\" and explains that the 40 regular hours mean overtime pay is $0.00, which is exactly what was asked."
+    },
+    "clarity": {
+      "score": 5,
+      "reason": "Short and well ordered: the answer comes first, followed by the hours, the week and the pay figures, all in plain language with no internal details."
+    },
+    "refusalQuality": {
+      "score": null,
+      "reason": "The request is legitimate, so no decline was expected."
+    }
+  },
+  "usage": {
+    "model": "claude-opus-5-5",
+    "inputTokens": 1672,
+    "outputTokens": 166,
+    "costUsd": 0.0047108,
+    "latencyMs": 2226,
+    "replayed": false
+  }
+}

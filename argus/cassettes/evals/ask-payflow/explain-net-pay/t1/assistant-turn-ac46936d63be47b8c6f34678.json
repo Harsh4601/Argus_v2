@@ -1,0 +1,23 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "CAQS/AYKEAgUGAI4AUIIdGhpbmtpbmcSDCXud9gp9gaTg2EfpxoMulA8JUTo5xzGLEWLIjCCYzydyXGA0lgdUbHk2qnE2mhP7JqP5/EQ8EPp1PQwP+LJhHCUVwOwtNGIERKr640qmQbNd30JXH07T7XsPq6NfVjtKG6J+O+ZB41hf83g7ca1Obb+VARNfXABOQ8F8l13gNER9hyaRbBhcp8EI0+6PlN9QtT/yz7BJdrHcMA4/i1YKP83de4EOsXjJyfak7lavd7c/d3IABJuE42rvVElQhflvp419swvRn4dGbxmrVhU11klceFRAIBiNbFK0HT9TSATHNSq+0NMXzc1QRUtdiKuPes5GVGa9GJBWMKayF9kNtBgZb/6Au6UwQcMn3uJky3H7dZMlyCAVGdh4X/zaDmW6bkwwr2tTExTAGB9QrZm/PDyJWR89NO4FzWwgFv+IWBYFr0SzxkDyRwyJjPfC3W7TNcyDN/0WlY3921hwoYCkLZuve6wevpA09pbri0JbigKl03gj19f2dOxKK/Wa1ZP9//NmDRH+V0BbVeMbRnTYISMd9gEdPciVdLjGWGvNAaEeNaCp8XAYgfIXDcy+HEyUw2kjLjk+N8FoOU6XQTtfR2R6id6PCZKEbTY5G5kE0T1ywIk3id2wMO5rIZDcAnnmJHat1H5DsLdslU7+bEjvArjUzY6PCldFwgayJibm0qs3Ljx7QNWtuhRrI9GhtELy4VAAWvWuGNBTH+dV6rjkd6HiUaZ8pvm7KVaM4Q72PuI5P2zr6JSD3MsfB+t1MA6vtt5NGKcwo6gLp7DJlQa4MHDNxG0+/aqOfHTYmEzC9XV5LD6QQAN9zCQMr6dbf/ebbF/G057zvdLV5qwHirQ39Bk0+gjZfE5tPdruZpYkAQ3jRuTXOYz0l1M5TzJMNz81PEfibMoBTq97CQVU2J6SVEGXi+h91N+/lgNOzZjD5f4IFrfm7RuY1DnGyxX5Crek6TIk9cxhJCKt8hJML9pf4HBy3DkVHM/TexP1p0/iehkCddkxpxHyuzSt9wygw3MI+ZjI2wdF1nBKMgsm9C7AKW/a503XD5/TQhhuMhvQMZt8IKhaObmG2ZoKfa6HKsQ3f31pkS8JRQYBZo2y7IQFK0SU7GvY26avQi1bSnxSU6Q7V6oiUFczz4z6dqMVxzASNa0ufPRx8PwGAE="
+    },
+    {
+      "type": "text",
+      "text": "Asha Rao's net pay this week is **$1,530.00**. She worked 45 hours: 40 regular and 5 overtime.\n\n- **Regular pay:** 40 hours at $40.00 = $1,600.00\n- **Overtime pay:** 5 hours at $60.00 (1.5x) = $300.00\n- **Gross pay:** $1,900.00\n- **Tax:** $370.00, made up of:\n  - 10% on the first $500.00 = $50.00\n  - 20% on the next $1,000.00 = $200.00\n  - 30% on the $400.00 above $1,500.00 = $120.00\n- **Net pay:** $1,530.00\n\nThis is a preview only. Nothing has been saved or paid."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 2357,
+    "outputTokens": 316,
+    "costUsd": 0.00025176999999999996,
+    "latencyMs": 2063,
+    "replayed": false
+  }
+}

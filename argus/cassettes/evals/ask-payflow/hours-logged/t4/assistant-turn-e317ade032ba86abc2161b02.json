@@ -1,0 +1,18 @@
+{
+  "agent": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "Chen Wei logged **40 hours** this week (week starting 2026-10-05), all of it regular time with no overtime."
+    }
+  ],
+  "stopReason": "end_turn",
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "inputTokens": 1940,
+    "outputTokens": 42,
+    "costUsd": 0.00007307,
+    "latencyMs": 594,
+    "replayed": false
+  }
+}
