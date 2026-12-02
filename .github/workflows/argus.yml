@@ -2,9 +2,9 @@ name: argus
 
 on:
   pull_request:
+  # Manual only (Actions → argus → Run workflow): benchmark + full live evals, ~$4-5 a run.
+  # To run them nightly again, add:  schedule: [{ cron: "30 2 * * *" }]
   workflow_dispatch:
-  schedule:
-    - cron: "30 2 * * *" # nightly: benchmark + full live evals
 
 permissions:
   contents: write

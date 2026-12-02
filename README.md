@@ -13,7 +13,7 @@ Argus started as an autonomous QA engine for deterministic code: when an end-to-
 | **AI feature under test** | *Ask PayFlow*: a chat assistant that answers payroll questions through tools (`get_employee`, `get_timesheet`, `preview_payroll`, and `approve_payroll`, which needs a permission). Every figure comes from the payroll engine; the model never does money math. Permissions are enforced in the tool layer for three roles. | `app/server/assistant/` |
 | **AI evals** | Workflow contract (zod) · 26 golden cases (happy, edge, negative: cent rounding, the 40h boundary, empty week, approval without permission, a colleague's pay, prompt injection hidden in an employee name, system-prompt extraction) · scoring in four layers, cheapest first · k trials per case with regression/unstable verdicts · cost, tokens, latency, rate-limit and fallback flags | `argus/src/evals/`, `argus/evals/ask-payflow/` |
 | **LLM-as-a-judge** | Only for subjective qualities (answers the question, clarity, refusal quality). Written rubric, structured output, Opus 5.5 grading Sonnet 5.5, pass/fail computed from scores in code. Calibrated against hand-labelled answers (agreement and Cohen's κ). | `argus/src/evals/judge.ts`, `calibration.ts` |
-| **Tiered CI** | Every PR: replay recorded runs, $0, gated against a baseline. PRs that touch the prompt, tools, model or evals: a live run with the judge. Nightly: full set, live, k=5. | `.github/workflows/argus.yml` |
+| **Tiered CI** | Every PR: replay recorded runs, $0, gated against a baseline. PRs that touch the prompt, tools, model or evals: a live run with the judge. Full set, live, k=5: on demand (built to run nightly; the schedule is off to control spend). | `.github/workflows/argus.yml` |
 | **Fallow** | Every PR gets a *clean-change score* (share of changed files that add no unused files/exports/types/dependencies or duplicated code) with a threshold. Argus's own healer/fixer patches that add clutter are rejected like a guardrail violation. | `argus/src/fallow.ts`, `agents/guard.ts` |
 | **Effect** | The LLM layer is an Effect program: typed errors (`BudgetExceeded`, `RateLimited`, `Refusal`, `MaxTokens`, `SchemaMismatch`, …), providers as swappable Layers, a retry policy for transient failures only, and the typed failure fed back to the model on retry. | `argus/src/llm/` |
 | **Dashboard** | Evals and Fallow sections added to the static dashboard: per-case trial marks, judge scores, cost per run and per CI tier, run history. | `argus/src/metrics/` |
@@ -63,7 +63,7 @@ The eval report and dashboard show the measured cost of a full run (assistant + 
 |---|---|---|
 | Every PR | typecheck · unit tests · pipeline contract test (scripted model) · evals replayed from cassettes, gated against `baseline.json` · Fallow clutter score · E2E with Argus triaging any failure | $0 for evals |
 | PR touching `app/server/assistant/`, `payroll.ts`, `argus/evals/`, `argus/src/evals/`, `argus/src/llm/` or `argus.config.json` | live evals with the judge, k=3 | see results |
-| Nightly | full golden set live, k=5, with the judge · the Argus benchmark | see results |
+| Manual (Actions → Run workflow; built to run nightly, scheduling is off to control spend) | full golden set live, k=5, with the judge · the Argus benchmark | see results |
 
 The gate fails only when things **get worse** than the stored baseline (mean pass rate, any case losing more than 2 of 5 trials, cost per trial up >50%, cases that error or lost their recordings), so known failures don't block every PR.
 
