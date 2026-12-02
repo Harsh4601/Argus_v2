@@ -2,7 +2,7 @@
 
 All runs: Claude Sonnet 5.5 via the Anthropic API, 12 scenarios, burn-in ×3, on a MacBook (2026-10-07). Raw results are in this folder (`v*.md`, `v*.json`).
 
-**Regression gate.** `npm run bench` exits 1 if any scenario aborts (for example a missing or invalid API key, or an exhausted budget) or if results fall below [`baseline.json`](baseline.json): triage accuracy and end-to-end resolved may drop at most 10 points (one scenario in 12), and false bug reports or masked bugs may not rise at all. A missing `ANTHROPIC_API_KEY` is caught before the run starts. Against the recorded runs, v3 passes the gate and v2 fails it.
+**Regression gate.** `npm run bench` exits 1 if any scenario aborts (for example a missing or invalid API key, or an exhausted budget) or if results fall below [`baseline.json`](baseline.json): triage accuracy and end-to-end resolved may drop at most 10 points (one scenario in 12), and false bug reports or masked bugs may not rise at all. A missing `ANTHROPIC_API_KEY` is caught before the run starts. Against the recorded runs, v3 and v4 pass the gate and v2 fails it.
 
 | Version | Resolved | Triage acc. | Fix | Heal | False bug reports | Cost | What changed before this run |
 |---|---|---|---|---|---|---|---|
