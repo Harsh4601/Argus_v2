@@ -9,7 +9,7 @@ import { makeTools } from "../assistant/tools.ts";
 // PayFlow's payroll tools as an MCP server. The tools are the same functions the assistant
 // always used (assistant/tools.ts); MCP is how they are reached. One server per caller: the
 // actor comes from the caller's token, so permissions are enforced here for every client
-// (the assistant, Claude Desktop, an IDE, a Lamatic flow), whatever the model asks for.
+// (the assistant, Claude Desktop, an IDE or any other MCP client), whatever the model asks for.
 
 /** Tools that change state. Advertised as destructive, so MCP clients can ask a human first. */
 const WRITE_TOOLS = new Set(["approve_payroll"]);
